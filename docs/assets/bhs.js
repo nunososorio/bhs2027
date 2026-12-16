@@ -2,124 +2,123 @@
   const THEME_KEY = "nso_catalog_theme";
   const TRACK_KEY = "bhs2027_pathway";
 
-  // ===== PERSONALIZED BIOMEDICAL PATHWAYS =====
   window.BHS_PATHWAYS = {
     oncology: {
       id: "oncology",
-      label: "Cancer Genomics & Precision Oncology",
+      label: "Cancer Genomics & Oncology",
       short: "Oncology",
-      question: "Which transcriptional programs drive drug resistance in glioblastoma / breast cancer cohorts (TCGA)?",
+      question: "Which transcriptional programs drive drug resistance in glioblastoma organoids (RNA-seq)?",
       pubmed_query: "spatial transcriptomics",
       recommended_nbs: ["01", "03", "06"],
       linux_example: "awk -F',' 'NR==1 || ($6 < 0.05 && ($2 > 1.5 || $2 < -1.5))' tcga_brca_deseq2.csv | head -n 15",
-      fastq_sample: `@TCGA_BRCA_TUMOR_R1 length=46\nATGGATTTATCTGCTCTTCGCGTTGAAGAAGTACAAAATGTCATTA\n+\nIIIIIIIIIIHHHHHGGGGGFFFFEEEDDDCCBB@@;;885522!!`,
+      fastq_sample: "@TCGA_BRCA_TUMOR_R1 length=46\nATGGATTTATCTGCTCTTCGCGTTGAAGAAGTACAAAATGTCATTA\n+\nIIIIIIIIIIHHHHHGGGGGFFFFEEEDDDCCBB@@;;885522!!",
       roleplay: {
-        client_name: "Dra. Sofia Mendes (Wet-Lab Oncology Researcher)",
-        client_brief: "Sequenced 12 bulk RNA-seq samples (6 drug-resistant vs. 6 sensitive glioblastoma organoids, paired-end 150 bp, Illumina NovaSeq). Wants a list of differentially expressed genes, pathway enrichment, and a publication-ready volcano plot for a grant deadline in 2 weeks.",
+        client_name: "Dra. Sofia Mendes (Oncology Wet-Lab)",
+        client_brief: "12 bulk RNA-seq samples (6 drug-resistant vs. 6 sensitive glioblastoma organoids, PE 150 bp). Needs DEGs, pathways, and a volcano plot for a grant in 2 weeks.",
         hidden_pitfalls: [
-          "Samples were processed in 2 separate sequencing batches (Batch A: 4 sensitive + 2 resistant; Batch B: 2 sensitive + 4 resistant) — severe confounding risk if batch is ignored!",
-          "Sample IDs in metadata CSV still contain hospital clinical codes (GDPR / pseudonymization check required before any cloud/web upload).",
-          "One resistant sample (R04) had RIN = 4.1 and high rRNA contamination."
+          "Batch confounding: Batch_A has 4 Sensitive + 2 Resistant; Batch_B has 2 Sensitive + 4 Resistant.",
+          "Sample R04 thawed during transport: RIN = 4.1 and 28.4% rRNA contamination.",
+          "patient_code column still contains hospital/DOB codes (GDPR/pseudonymization issue)."
         ],
-        bioinf_brief: "Act as a Next-Gen Bioinformatician partnering with AI. Interview Sofia first (no AI yet!) to uncover batch design, RIN/QC flags, and clinical privacy rules before designing a reproducible STAR/Salmon → DESeq2 pipeline.",
-        folder_tree: `project_gbm_rnaseq/\n├── raw_data/\n│   ├── S01_R1.fastq.gz ... R06_R2.fastq.gz   # 12 paired-end samples (Batch A & B)\n├── metadata/\n│   ├── sample_sheet.csv                      # sample_id, condition, batch, RIN, patient_code\n├── lab_methods/\n│   ├── wetlab_extraction_protocol.txt        # TruSeq Stranded mRNA, NovaSeq 6000\n└── reference_papers/\n    ├── Love_2014_DESeq2_GenomeBiol.pdf\n    └── Patro_2017_Salmon_NatMethods.pdf`,
-        gold_standards: "FastQC + MultiQC → fastp → Salmon/STAR → tximport → DESeq2 (~ batch + condition) → fgsea / clusterProfiler",
+        bioinf_brief: "Interview Sofia without AI first to uncover batch design, RIN/QC flags, and privacy rules before building a STAR/Salmon -> DESeq2 pilot.",
+        folder_tree: "project_gbm_rnaseq/\n├── S01_pilot_reads.fastq         # 40 reads (3' tail decay + Q31 '@' trap)\n├── sample_sheet.csv              # 12 samples (batch, RIN, clinical IDs)\n├── pilot_counts_matrix.csv       # 30 GBM + batch artifact genes\n└── wetlab_extraction_protocol.txt",
         bundle_zip: "data/roleplay/oncology/oncology_roleplay_data.zip",
         data_files: [
           { name: "sample_sheet.csv", path: "data/roleplay/oncology/sample_sheet.csv", note: "12 samples (batch, RIN, clinical IDs)" },
-          { name: "pilot_counts_matrix.csv", path: "data/roleplay/oncology/pilot_counts_matrix.csv", note: "30 GBM genes × 12 samples" },
-          { name: "S01_pilot_reads.fastq", path: "data/roleplay/oncology/S01_pilot_reads.fastq", note: "40 pilot reads (3' tail QC)" },
-          { name: "wetlab_extraction_protocol.txt", path: "data/roleplay/oncology/wetlab_extraction_protocol.txt", note: "Lab protocol & batch notes" }
+          { name: "pilot_counts_matrix.csv", path: "data/roleplay/oncology/pilot_counts_matrix.csv", note: "30 genes × 12 samples" },
+          { name: "S01_pilot_reads.fastq", path: "data/roleplay/oncology/S01_pilot_reads.fastq", note: "40 pilot reads" },
+          { name: "wetlab_extraction_protocol.txt", path: "data/roleplay/oncology/wetlab_extraction_protocol.txt", note: "Lab notes" }
         ],
-        pilot_task: "Generate a Bash/Python pilot script for 1 sample (S01) running QC + pseudo-alignment summary, plus a Python script checking sample_sheet.csv for RIN < 6 and batch imbalance."
+        gold_standards: "FastQC + fastp -> Salmon/STAR -> DESeq2 (~ batch + condition) -> fgsea",
+        pilot_task: "Write a pilot script checking sample_sheet.csv (RIN < 6, batch imbalance, clinical IDs) and inspecting S01_pilot_reads.fastq."
       }
     },
     infectious: {
       id: "infectious",
-      label: "Infectious Diseases & Pathogen Genomics",
-      short: "Infectious / AMR",
-      question: "How do we detect antimicrobial resistance (AMR) mutations and transmission clusters from M. tuberculosis WGS?",
+      label: "Infectious Diseases & AMR",
+      short: "Infectious",
+      question: "How do we detect AMR mutations and transmission clusters from M. tuberculosis WGS?",
       pubmed_query: "metagenomics",
       recommended_nbs: ["01", "02", "03"],
-      linux_example: "grep -v '^#' mtb_sample01.vcf | awk '$6 >= 30 {print $1, $2, $4, $5, $6}' | head -n 15",
-      fastq_sample: `@MTB_H37RV_RPOB_READ1 length=46\nGCGAGCTGATCCAAAACCAGATCCGGGTCGGCATGTCGCGGATGGA\n+\nIIIIIIIIIIIIHHHHGGGGFFFFEEEEDDDCCCBB@@==6633!!`,
+      linux_example: "grep -v '^#' MTB01_pilot_variants.vcf | awk '$6 >= 30 {print $1, $2, $4, $5, $6}'",
+      fastq_sample: "@MTB_H37RV_RPOB_READ1 length=46\nGCGAGCTGATCCAAAACCAGATCCGGGTCGGCATGTCGCGGATGGA\n+\nIIIIIIIIIIIIHHHHGGGGFFFFEEEEDDDCCCBB@@==6633!!",
       roleplay: {
-        client_name: "Dr. Miguel Ferreira (Clinical Microbiologist)",
-        client_brief: "Has Illumina MiSeq WGS reads from 16 Mycobacterium tuberculosis clinical isolates collected across Northern Portugal. Wants to identify rifampicin/isoniazid resistance mutations (rpoB, katG, inhA) and check whether 4 patients belong to the same transmission cluster.",
+        client_name: "Dr. Miguel Ferreira (Clinical Microbiology)",
+        client_brief: "16 M. tuberculosis MiSeq WGS isolates from Northern Portugal. Wants RIF/INH resistance calls (rpoB, katG, inhA) and transmission clustering.",
         hidden_pitfalls: [
-          "Isolate MTB_09 is a mixed infection / heteroresistant sample (minor allele frequency ~18%) — default hard-calling filters will miss the resistance SNP!",
-          "Fastq files include 12% human host DNA contamination that must be filtered before public ENA/SRA deposition.",
-          "Repetitive PE/PPE genes in M. tuberculosis cause false-positive SNPs in phylogenetic trees if not masked."
+          "Heteroresistance: rpoB H445Y is present at minor allele frequency AF = 0.18 (hard filters drop it!).",
+          "Sputum samples MTB01 (12.4%) and MTB05 (14.1%) contain human host DNA (must deplete before ENA/SRA).",
+          "Repetitive PE/PPE genes (pe_ppe_mask.bed) generate false-positive SNPs in phylogenies."
         ],
-        bioinf_brief: "Act as a Next-Gen Bioinformatician partnering with AI. Interview Miguel to clarify reference genome (H37Rv), heteroresistance thresholds, host depletion, and clinical turnaround requirements before scripting.",
-        folder_tree: `project_mtb_amr/\n├── raw_data/\n│   ├── MTB01_R1.fastq.gz ... MTB16_R2.fastq.gz\n├── reference/\n│   ├── H37Rv.fasta & pe_ppe_mask.bed\n├── metadata/\n│   ├── isolates_phenotypes.tsv               # isolate_id, DST_RIF, DST_INH, collection_date\n└── reference_papers/\n    ├── WHO_2023_MTB_Mutation_Catalogue.pdf\n    └── Phelan_2019_TBProfiler_GenomeMed.pdf`,
-        gold_standards: "FastQC + fastp → Host depletion (Kraken2/Bowtie2) → BWA-MEM2 → Samtools/BCFtools or TB-Profiler → PE/PPE masking → IQ-TREE2",
+        bioinf_brief: "Interview Miguel without AI first to clarify H37Rv reference, heteroresistance thresholds, host depletion, and PE/PPE masking.",
+        folder_tree: "project_mtb_amr/\n├── isolates_phenotypes.tsv       # 16 isolates (DST, depth, host DNA%)\n├── MTB01_pilot_variants.vcf      # rpoB S450L, AF=0.18 H445Y, PE/PPE traps\n├── pe_ppe_mask.bed               # Repetitive loci to mask\n└── lab_sequencing_notes.txt",
         bundle_zip: "data/roleplay/infectious/infectious_roleplay_data.zip",
         data_files: [
-          { name: "isolates_phenotypes.tsv", path: "data/roleplay/infectious/isolates_phenotypes.tsv", note: "16 isolates (DST, depth, host DNA%)" },
-          { name: "MTB01_pilot_variants.vcf", path: "data/roleplay/infectious/MTB01_pilot_variants.vcf", note: "H37Rv VCF (rpoB, katG, AF=0.18, PE/PPE)" },
-          { name: "pe_ppe_mask.bed", path: "data/roleplay/infectious/pe_ppe_mask.bed", note: "Repetitive PE/PPE mask regions" },
-          { name: "lab_sequencing_notes.txt", path: "data/roleplay/infectious/lab_sequencing_notes.txt", note: "MiSeq & WHO catalogue notes" }
+          { name: "isolates_phenotypes.tsv", path: "data/roleplay/infectious/isolates_phenotypes.tsv", note: "16 isolates (DST, host DNA%)" },
+          { name: "MTB01_pilot_variants.vcf", path: "data/roleplay/infectious/MTB01_pilot_variants.vcf", note: "VCF with AF=0.18 & PE/PPE" },
+          { name: "pe_ppe_mask.bed", path: "data/roleplay/infectious/pe_ppe_mask.bed", note: "Mask regions" },
+          { name: "lab_sequencing_notes.txt", path: "data/roleplay/infectious/lab_sequencing_notes.txt", note: "Lab notes" }
         ],
-        pilot_task: "Generate a reproducible pilot script for 1 isolate (MTB01) to check read quality, map to H37Rv, and flag variants in rpoB with depth ≥ 20x and allele frequency ≥ 10%."
+        gold_standards: "FastQC + fastp -> Host depletion -> BWA-MEM2 -> BCFtools / TB-Profiler -> PE/PPE mask -> IQ-TREE2",
+        pilot_task: "Write a pilot script filtering MTB01_pilot_variants.vcf (QUAL >= 30, DP >= 20, AF >= 0.10) while masking pe_ppe_mask.bed."
       }
     },
     singlecell: {
       id: "singlecell",
-      label: "Single-Cell, Immunology & Neuroscience",
+      label: "Single-Cell & Neuro-Immuno",
       short: "Single-Cell",
-      question: "Which immune or neural subpopulations shift state between healthy controls and disease in 10x scRNA-seq?",
+      question: "Which immune subpopulations shift state in 10x scRNA-seq without falling for pseudoreplication?",
       pubmed_query: "single-cell",
       recommended_nbs: ["03", "04", "05"],
       linux_example: "zcat barcodes.tsv.gz | wc -l && zcat features.tsv.gz | grep -i '^MT-' | head -n 10",
-      fastq_sample: `@10X_PBMC_CELLBC_UMI length=46\nAAACCCAAGAAACACTATGCTAGCTAGCGGTTAACCTAGCATCGAT\n+\nIIIIIIIIIIIIIIIHHHHHHHGGGGGGFFFFEEEDDDCCBB;;!!`,
+      fastq_sample: "@10X_PBMC_CELLBC_UMI length=46\nAAACCCAAGAAACACTATGCTAGCTAGCGGTTAACCTAGCATCGAT\n+\nIIIIIIIIIIIIIIIHHHHHHHGGGGGGFFFFEEEDDDCCBB;;!!",
       roleplay: {
-        client_name: "Dra. Inês Carvalho (Neuroimmunology Postdoc)",
-        client_brief: "Ran 10x Genomics 3' scRNA-seq on 4 mouse brain immune-cell libraries (2 WT, 2 neuroinflammation model). Already has Cell Ranger filtered matrices and wants UMAP clusters, cell-type annotation, and microglia activation markers.",
+        client_name: "Dra. Inês Carvalho (Neuroimmunology)",
+        client_brief: "4 mouse brain 10x scRNA-seq libraries (2 WT, 2 neuroinflammation). Wants UMAP clusters, cell types, and microglia activation markers.",
         hidden_pitfalls: [
-          "Library 3 had prolonged tissue dissociation on ice → 38% high-mitochondrial stressed cells and elevated ambient RNA.",
-          "She wants to run differential expression treating 4,000 individual cells as independent replicates (pseudoreplication pitfall instead of pseudobulk / biological replicate awareness!).",
-          "Doublet rate is ~7% because 12,000 cells were loaded per lane."
+          "DIS1 sat 95 min on ice during dissociation -> 38% stressed high-mitochondrial cells (pct_counts_mt > 20%).",
+          "Overloading 12,000 cells/lane created ~7% doublets co-expressing Tmem119 + Gfap.",
+          "n = 2 mice per condition: testing 4,000 cells as independent replicates causes severe pseudoreplication."
         ],
-        bioinf_brief: "Act as a Next-Gen Bioinformatician partnering with AI. Interview Inês to uncover dissociation quality, mitochondrial % cutoffs, doublet detection, and why biological replicates (n=2 per group) limit statistical claims.",
-        folder_tree: `project_neuro_scrna/\n├── cellranger_outputs/\n│   ├── WT1/filtered_feature_bc_matrix.h5 ... DIS2/\n│   └── WT1/web_summary.html\n├── metadata/\n│   ├── library_qc_notes.csv                  # lib_id, condition, dissociation_min, loaded_cells\n└── reference_papers/\n    ├── Heumos_2023_scBestPractices_NatRevGenet.pdf\n    └── Wolf_2018_Scanpy_GenomeBiol.pdf`,
-        gold_standards: "Cell Ranger QC → Scanpy/AnnData QC (MT%, n_genes, Scrublet doublets) → Normalize + HVG → PCA → Harmony/scVI → Leiden + UMAP → Marker annotation & Pseudobulk DE",
+        bioinf_brief: "Interview Inês without AI first to uncover dissociation stress, doublet rates, and biological replicate limits before scripting Scanpy QC.",
+        folder_tree: "project_neuro_scrna/\n├── library_qc_notes.csv          # 4 libraries (dissociation min, MT%, doublets)\n├── pilot_cells_qc.csv            # 200 cells (WT1 vs DIS1 QC + markers)\n└── experiment_summary.txt",
         bundle_zip: "data/roleplay/singlecell/singlecell_roleplay_data.zip",
         data_files: [
-          { name: "library_qc_notes.csv", path: "data/roleplay/singlecell/library_qc_notes.csv", note: "4 libraries (dissociation time, MT%, doublets)" },
-          { name: "pilot_cells_qc.csv", path: "data/roleplay/singlecell/pilot_cells_qc.csv", note: "200 cells (WT1 vs DIS1 QC + markers)" },
-          { name: "experiment_summary.txt", path: "data/roleplay/singlecell/experiment_summary.txt", note: "10x v3.1 & replicate notes" }
+          { name: "library_qc_notes.csv", path: "data/roleplay/singlecell/library_qc_notes.csv", note: "4 libraries QC summary" },
+          { name: "pilot_cells_qc.csv", path: "data/roleplay/singlecell/pilot_cells_qc.csv", note: "200 cells QC + markers" },
+          { name: "experiment_summary.txt", path: "data/roleplay/singlecell/experiment_summary.txt", note: "Lab notes" }
         ],
-        pilot_task: "Generate a Scanpy/Python pilot script for 1 sample (WT1) computing QC metrics (pct_counts_mt, total_counts), filtering low-quality droplets, and justifying thresholds."
+        gold_standards: "Cell Ranger QC -> Scanpy QC (MT%, doublets) -> PCA -> Harmony/scVI -> Leiden + UMAP -> Pseudobulk DE",
+        pilot_task: "Write a Python pilot script on pilot_cells_qc.csv comparing WT1 vs DIS1 MT% and doublet scores, and justifying cutoffs."
       }
     },
     proteomics: {
       id: "proteomics",
-      label: "Clinical Proteomics & Biomarker Discovery",
+      label: "Clinical Proteomics & Biomarkers",
       short: "Proteomics",
-      question: "Which serum proteins discriminate early-stage responders vs. non-responders in LC-MS/MS DIA proteomics?",
+      question: "Which plasma proteins discriminate responders vs. non-responders in DIA-NN LC-MS/MS?",
       pubmed_query: "clinical proteomics",
       recommended_nbs: ["01", "03", "07"],
-      linux_example: "head -n 1 pg_matrix.tsv | tr '\\t' '\\n' | nl && wc -l pg_matrix.tsv",
-      fastq_sample: `>ALB_HUMAN_PEPTIDE_TRYPTIC_DEMO\nDAHKSEVAHRFKDLGEENFKALVLIAFAQYLQQCPFEDHVKLVNEV`,
+      linux_example: "head -n 1 diann_pg_matrix.tsv | tr '\\t' '\\n' | nl && wc -l diann_pg_matrix.tsv",
+      fastq_sample: ">ALB_HUMAN_PEPTIDE_TRYPTIC_DEMO\nDAHKSEVAHRFKDLGEENFKALVLIAFAQYLQQCPFEDHVKLVNEV",
       roleplay: {
-        client_name: "Dr. Ricardo Lopes (Clinical Proteomics Researcher)",
-        client_brief: "Collected 40 human plasma samples (20 responders, 20 non-responders) analyzed by DIA-NN LC-MS/MS. Has a protein-group intensity matrix (pg_matrix.tsv) and wants a 5-protein diagnostic signature with ROC-AUC > 0.90.",
+        client_name: "Dr. Ricardo Lopes (Clinical Proteomics)",
+        client_brief: "40 human plasma DIA-NN LC-MS/MS samples (20 responders, 20 non-responders). Wants a 5-protein diagnostic signature with ROC-AUC > 0.90.",
         hidden_pitfalls: [
-          "35% of proteins have missing values (MNAR — left-censored below detection limit); naive mean imputation or zero-filling will severely distort fold-changes!",
-          "Data leakage risk if feature selection (top 5 proteins) is done on all 40 patients *before* cross-validation.",
-          "Hemolysis occurred in 3 plasma tubes (elevated HBA1/HBB hemoglobin contaminants)."
+          "Intensities are raw linear scale (must log2-transform!) and ~29% are left-censored MNAR missing values.",
+          "3 tubes (P07, P19, P33) have erythrocyte hemolysis (~42x HBA1/HBB/CA1 spike).",
+          "Selecting top 5 proteins across all 40 patients BEFORE cross-validation causes data leakage."
         ],
-        bioinf_brief: "Act as a Next-Gen Bioinformatician partnering with AI. Interview Ricardo to clarify missingness mechanisms (MNAR vs MAR), hemolysis QC markers, log2 normalization, and strict train/test separation to avoid overfitting.",
-        folder_tree: `project_plasma_dia/\n├── processed_ms/\n│   ├── diann_pg_matrix.tsv                   # 850 protein groups × 40 samples\n├── metadata/\n│   ├── clinical_cohort.csv                   # sample_id, response, age, sex, hemolysis_flag\n└── reference_papers/\n    ├── Demichev_2020_DIANN_NatMethods.pdf\n    └── Lazar_2016_MissingValues_JProteomeRes.pdf`,
-        gold_standards: "Contaminant/hemolysis QC → log2 transform → Median/VSN normalization → Left-censored imputation (MinProb/QRILC) → limma empirical Bayes + FDR → Nested CV biomarker validation",
+        bioinf_brief: "Interview Ricardo without AI first to uncover hemolysis flags, MNAR missingness, log2 scaling, and strict CV separation.",
+        folder_tree: "project_plasma_dia/\n├── clinical_cohort.csv           # 40 patients (response, hemolysis)\n├── diann_pg_matrix.tsv           # 50 proteins × 40 samples (raw linear + NA)\n└── ms_acquisition_notes.txt",
         bundle_zip: "data/roleplay/proteomics/proteomics_roleplay_data.zip",
         data_files: [
-          { name: "clinical_cohort.csv", path: "data/roleplay/proteomics/clinical_cohort.csv", note: "40 patients (response, hemolysis)" },
-          { name: "diann_pg_matrix.tsv", path: "data/roleplay/proteomics/diann_pg_matrix.tsv", note: "50 proteins × 40 samples (raw linear + MNAR NA)" },
-          { name: "ms_acquisition_notes.txt", path: "data/roleplay/proteomics/ms_acquisition_notes.txt", note: "DIA-NN & leakage notes" }
+          { name: "clinical_cohort.csv", path: "data/roleplay/proteomics/clinical_cohort.csv", note: "40 patients metadata" },
+          { name: "diann_pg_matrix.tsv", path: "data/roleplay/proteomics/diann_pg_matrix.tsv", note: "50 proteins × 40 samples" },
+          { name: "ms_acquisition_notes.txt", path: "data/roleplay/proteomics/ms_acquisition_notes.txt", note: "Lab notes" }
         ],
-        pilot_task: "Generate a Python/Pandas pilot script inspecting missingness per protein/sample, flagging HBA1/HBB hemolysis outliers, and comparing raw vs. log2 intensity distributions."
+        gold_standards: "Hemolysis QC -> log2 + Median norm -> MNAR imputation (MinProb/QRILC) -> limma + FDR -> Nested CV",
+        pilot_task: "Write a Pandas pilot script inspecting NA% per protein, flagging HBA1/HBB hemolysis outliers, and comparing raw vs. log2 distributions."
       }
     }
   };
@@ -144,16 +143,14 @@
     const sel = document.getElementById("navPathwaySelect");
     if (sel) sel.value = pw.id;
     document.querySelectorAll("[data-pw-field]").forEach(el => {
-      const key = el.dataset.pwField;
-      if (pw[key] !== undefined) el.textContent = pw[key];
+      if (pw[el.dataset.pwField] !== undefined) el.textContent = pw[el.dataset.pwField];
     });
     document.querySelectorAll("[data-pw-code]").forEach(el => {
-      const key = el.dataset.pwCode;
-      if (pw[key] !== undefined) el.textContent = pw[key];
+      if (pw[el.dataset.pwCode] !== undefined) el.textContent = pw[el.dataset.pwCode];
     });
   }
 
-  // ===== THEME TOGGLE =====
+  // Theme toggle
   const themeBtn = document.getElementById("themeToggle");
   function applyTheme(dark) {
     document.body.classList.toggle("dark", dark);
@@ -163,14 +160,11 @@
   if (themeBtn) themeBtn.addEventListener("click", () => applyTheme(!document.body.classList.contains("dark")));
   try { if (localStorage.getItem(THEME_KEY) === "dark") applyTheme(true); } catch (_) {}
 
-  // ===== PERSISTENT CHECKLISTS =====
+  // Persistent checklists
   document.querySelectorAll("input[type='checkbox'][data-check-key]").forEach(cb => {
     const key = "bhs2027_chk_" + cb.dataset.checkKey;
     try {
-      if (localStorage.getItem(key) === "1") {
-        cb.checked = true;
-        cb.closest("label")?.classList.add("done");
-      }
+      if (localStorage.getItem(key) === "1") { cb.checked = true; cb.closest("label")?.classList.add("done"); }
     } catch (_) {}
     cb.addEventListener("change", () => {
       cb.closest("label")?.classList.toggle("done", cb.checked);
@@ -178,30 +172,44 @@
     });
   });
 
-  // ===== AI-FREE MICRO-EVIDENCE PERSISTENCE & EXPORT =====
+  // Micro-evidence local draft storage + Export + Optional Teacher Form link from course-data.json
   const MICRO_DEFS = [
     { key: "me_day1", label: "Class 1 (Feb 8) — Linux Manual Foundations" },
-    { key: "me_day2", label: "Class 2 (Feb 10) — AI Failure Mode & Role-Play Defense" },
-    { key: "me_day3", label: "Class 3 (Feb 11) — FASTQ/Phred & Database Governance" },
-    { key: "me_day46", label: "Classes 4–6 (Feb 12–17) — Omics Scaling & Dimensionality Reduction" },
+    { key: "me_day2", label: "Class 2 (Feb 10) — AI Audit & Role-Play Defense" },
+    { key: "me_day3", label: "Class 3 (Feb 11) — FASTQ/Phred & Governance" },
+    { key: "me_day46", label: "Classes 4–6 (Feb 12–17) — Omics & PCA vs UMAP" },
     { key: "me_pres", label: "Presentations (Feb 22) — Peer Critique & Synthesis" }
   ];
   window.BHS_MICRO_DEFS = MICRO_DEFS;
 
   document.querySelectorAll("textarea[data-micro-key]").forEach(ta => {
-    const key = "bhs2027_" + ta.dataset.microKey;
-    const statusEl = document.querySelector(`[data-micro-status="${ta.dataset.microKey}"]`);
+    const mKey = ta.dataset.microKey;
+    const key = "bhs2027_" + mKey;
+    const statusEl = document.querySelector(`[data-micro-status="${mKey}"]`);
+    const paintWords = (val) => {
+      const w = (val || "").trim().split(/\s+/).filter(Boolean).length;
+      if (statusEl) statusEl.textContent = w ? `Draft saved in browser (${w} words)` : "Draft saved locally";
+    };
     try {
       const saved = localStorage.getItem(key);
-      if (saved) {
-        ta.value = saved;
-        if (statusEl) statusEl.textContent = `Saved locally (${saved.trim().split(/\s+/).filter(Boolean).length} words)`;
-      }
+      if (saved) { ta.value = saved; paintWords(saved); }
     } catch (_) {}
     ta.addEventListener("input", () => {
       try { localStorage.setItem(key, ta.value); } catch (_) {}
-      const words = ta.value.trim().split(/\s+/).filter(Boolean).length;
-      if (statusEl) statusEl.textContent = words ? `Saved locally (${words} words)` : "Not started yet";
+      paintWords(ta.value);
+    });
+  });
+
+  document.querySelectorAll("[data-copy-micro]").forEach(btn => {
+    btn.addEventListener("click", async () => {
+      const ta = document.querySelector(`textarea[data-micro-key="${btn.dataset.copyMicro}"]`);
+      if (!ta || !ta.value.trim()) return;
+      try {
+        await navigator.clipboard.writeText(ta.value.trim());
+        const orig = btn.textContent;
+        btn.textContent = "Copied!";
+        setTimeout(() => { btn.textContent = orig; }, 1200);
+      } catch (_) {}
     });
   });
 
@@ -209,69 +217,69 @@
     const pw = window.getActivePathway();
     const lines = [
       "# BHS 2027 — AI-Free Micro-Evidence Portfolio",
-      `Personalized Pathway: ${pw.label}`,
+      `Pathway: ${pw.label}`,
       `Exported: ${new Date().toISOString().slice(0, 16).replace("T", " ")} UTC`,
       ""
     ];
-    let done = 0;
     MICRO_DEFS.forEach(m => {
       let val = "";
       try { val = (localStorage.getItem("bhs2027_" + m.key) || "").trim(); } catch (_) {}
-      if (val) done += 1;
-      lines.push(`## ${m.label}`);
-      lines.push(val || "_(Not completed yet)_");
-      lines.push("");
+      lines.push(`## ${m.label}`, val || "_(Not completed)_", "");
     });
-    const blob = new Blob([lines.join("\n")], { type: "text/markdown;charset=utf-8" });
     const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
+    a.href = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/markdown;charset=utf-8" }));
     a.download = `BHS2027_MicroEvidences_${pw.id}.md`;
     a.click();
-    return done;
   };
 
-  // ===== NAVBAR PATHWAY SELECTOR =====
-  const navSel = document.getElementById("navPathwaySelect");
-  if (navSel) {
-    navSel.addEventListener("change", () => window.setActivePathway(navSel.value));
+  // Auto-wire optional teacher submission form URL from course-data.json if configured
+  const formBtns = document.querySelectorAll("[data-micro-form-link]");
+  if (formBtns.length) {
+    fetch("course-data.json", { cache: "no-store" })
+      .then(r => r.ok ? r.json() : null)
+      .then(d => {
+        if (d && d.micro_evidence_form_url) {
+          formBtns.forEach(a => {
+            a.href = d.micro_evidence_form_url;
+            a.style.display = "inline-flex";
+          });
+        }
+      }).catch(() => {});
   }
+
+  // Navbar track selector
+  const navSel = document.getElementById("navPathwaySelect");
+  if (navSel) navSel.addEventListener("change", () => window.setActivePathway(navSel.value));
   syncPathwayUI();
 
-  // ===== UNIVERSAL QR CODE MODAL =====
+  // QR modal
   const qrBtn = document.getElementById("qrBtn");
   if (qrBtn) {
     const modal = document.createElement("div");
     modal.className = "qr-backdrop";
     modal.innerHTML = `
       <div class="qr-dialog" role="dialog" aria-modal="true" aria-label="Classroom QR Code">
-        <div style="font-size:0.72rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);">Classroom Quick Access</div>
-        <h3 style="font-family:var(--font-serif);font-size:1.18rem;margin-top:0.25rem;" id="qrTitle"></h3>
+        <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);">Classroom QR</div>
+        <h3 style="font-family:var(--font-serif);font-size:1.12rem;margin-top:0.2rem;" id="qrTitle"></h3>
         <img id="qrImg" alt="QR Code">
-        <div id="qrUrl" style="font-family:var(--font-mono);font-size:0.74rem;color:var(--ink-muted);word-break:break-all;margin-bottom:0.9rem;"></div>
+        <div id="qrUrl" style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);word-break:break-all;margin-bottom:0.85rem;"></div>
         <div style="display:flex;justify-content:center;gap:0.5rem;">
           <button class="btn" id="qrCopy" type="button">Copy URL</button>
           <button class="btn primary" id="qrClose" type="button">Close</button>
         </div>
-      </div>
-    `;
+      </div>`;
     document.body.appendChild(modal);
-
     qrBtn.addEventListener("click", () => {
       const url = window.location.href;
       document.getElementById("qrTitle").textContent = document.title;
       document.getElementById("qrUrl").textContent = url;
-      document.getElementById("qrImg").src =
-        "https://api.qrserver.com/v1/create-qr-code/?size=280x280&margin=6&data=" + encodeURIComponent(url);
+      document.getElementById("qrImg").src = "https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=6&data=" + encodeURIComponent(url);
       modal.classList.add("open");
     });
     modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
     modal.querySelector("#qrClose").addEventListener("click", () => modal.classList.remove("open"));
     modal.querySelector("#qrCopy").addEventListener("click", async e => {
-      try {
-        await navigator.clipboard.writeText(window.location.href);
-        e.target.textContent = "Copied!";
-        setTimeout(() => { e.target.textContent = "Copy URL"; }, 1200);
-      } catch (_) {}
+      try { await navigator.clipboard.writeText(window.location.href); e.target.textContent = "Copied!"; setTimeout(() => { e.target.textContent = "Copy URL"; }, 1200); } catch (_) {}
     });
     document.addEventListener("keydown", e => { if (e.key === "Escape") modal.classList.remove("open"); });
   }

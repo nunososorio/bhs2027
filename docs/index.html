@@ -3,53 +3,48 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BHS 2027 · Course Map &amp; Personalized Pathways — UMinho</title>
-<meta name="description" content="Class-by-class hub for the 18th Bioinformatics in Health Sciences (BHS 2027) course at Escola de Medicina, Universidade do Minho.">
+<title>BHS 2027 · Bioinformatics in Health Sciences — UMinho</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/bhs.css">
+<link rel="stylesheet" href="assets/bhs.css?v=4">
 </head>
 <body>
 <nav class="topnav">
   <div class="wrap topnav-inner">
-    <a class="nav-brand" href="index.html">
-      <span class="brand-badge">BHS 2027</span>
-      <span>Course Map</span>
-    </a>
+    <a class="nav-brand" href="index.html"><span class="brand-badge">BHS 2027</span></a>
     <div class="nav-links">
-        <a href="index.html" class="active">Course Map</a>
-        <a href="day1.html" class="">Class 1 · Feb 8</a>
-        <a href="day2.html" class="">Class 2 · Feb 10 (AI Role-Play)</a>
-        <a href="day3.html" class="">Class 3 · Feb 11</a>
-        <a href="day4-6.html" class="">Classes 4–6 · Feb 12–17</a>
-        <a href="presentations.html" class="">Presentations & Exam · Feb 22–26</a>
+        <a href="index.html" class="active">Map</a>
+        <a href="day1.html" class="">Class 1</a>
+        <a href="day2.html" class="">Class 2 · AI Role-Play</a>
+        <a href="day3.html" class="">Class 3</a>
+        <a href="day4-6.html" class="">Classes 4–6</a>
+        <a href="presentations.html" class="">Presentations</a>
     </div>
     <div class="nav-right">
-      <select class="nav-select" id="navPathwaySelect" title="Select your personalized biomedical pathway" aria-label="Personalized Pathway">
-        <option value="oncology">Track: Oncology</option>
-        <option value="infectious">Track: Infectious / AMR</option>
-        <option value="singlecell">Track: Single-Cell</option>
-        <option value="proteomics">Track: Proteomics</option>
+      <select class="nav-select" id="navPathwaySelect" title="Personalized biomedical track" aria-label="Pathway">
+        <option value="oncology">Oncology</option>
+        <option value="infectious">Infectious</option>
+        <option value="singlecell">Single-Cell</option>
+        <option value="proteomics">Proteomics</option>
       </select>
-      <button class="nav-btn" id="qrBtn" type="button" title="Project QR code for this class">QR</button>
+      <button class="nav-btn" id="qrBtn" type="button" title="Project QR code">QR</button>
       <button class="nav-btn" id="themeToggle" type="button">Dark</button>
     </div>
   </div>
 </nav>
 
 <header class="hero">
-  <div class="wrap">
-    <div class="eyebrow">18th Edition &middot; Feb 8–26, 2027 &middot; Room G2.02 (SR) &middot; UMinho</div>
-    <h1>Bioinformatics in Health Sciences (BHS 2027)</h1>
-    <p class="lead">
-      Every session in one structured course map: explicit learning objectives, AI traffic-light policy, contextual classroom tools, AI-free micro-evidences, and personalized biomedical pathways.
-    </p>
-    <div class="hero-pills">
-      <a class="cta-btn primary" href="day1.html">Start Class 1 (Feb 8) &rarr;</a>
-      <a class="cta-btn" href="day2.html">New: Class 2 AI Role-Play Lab</a>
-      <button class="cta-btn" id="btnIcsHero" type="button">Download Schedule (.ics)</button>
-      <button class="cta-btn" id="btnExportPortfolio" type="button">Export My Micro-Evidences (.md)</button>
+  <div class="wrap hero-row">
+    <div>
+      <div class="eyebrow">18th Edition &middot; Feb 8–26, 2027 &middot; Room G2.02 (SR) &middot; UMinho</div>
+      <h1>Bioinformatics in Health Sciences</h1>
+      <p class="lead">One page per class — clear objectives, AI policy, contextual tools, and AI-free micro-evidences.</p>
+    </div>
+    <div class="hero-actions">
+      <a class="cta-btn primary" href="day1.html">Open Class 1 &rarr;</a>
+      <button class="cta-btn" id="btnIcsHero" type="button">Export .ics</button>
+      <button class="cta-btn" id="btnExportHero" type="button">Micro-Evidences (.md)</button>
     </div>
   </div>
 </header>
@@ -57,154 +52,91 @@
 <main class="content">
   <div class="wrap">
 
-    <!-- PERSONALIZED PATHWAY SELECTOR -->
+    <!-- COMPACT 1-LINE PERSONALIZED PATHWAY SWITCHER -->
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-bottom:1.5rem;padding:0.8rem 1.05rem;">
+      <div>
+        <strong style="font-size:0.86rem;">Your Track:</strong>
+        <span data-pw-field="question" style="font-size:0.83rem;color:var(--ink-muted);margin-left:0.3rem;"></span>
+      </div>
+      <div class="pill-bar" style="margin:0;" id="pwPills">
+        <button class="pill" data-pick-pw="oncology" type="button">Oncology</button>
+        <button class="pill" data-pick-pw="infectious" type="button">Infectious / AMR</button>
+        <button class="pill" data-pick-pw="singlecell" type="button">Single-Cell</button>
+        <button class="pill" data-pick-pw="proteomics" type="button">Proteomics</button>
+      </div>
+    </div>
+
+    <!-- 5 CLEAN CLASS CARDS (ZERO REDUNDANCY) -->
     <section class="block">
       <div class="block-head">
-        <h2>1. Choose Your Personal Biomedical Pathway</h2>
-        <span class="block-tag">Common core competencies &middot; Domain-tailored examples &amp; personas</span>
-      </div>
-      <div class="grid-4" id="pathwayCards">
-        <button class="card card-link accent-top c-crimson" type="button" data-pick-pw="oncology" style="text-align:left;cursor:pointer;">
-          <div>
-            <span class="kicker">Track A</span>
-            <h3>Cancer Genomics &amp; Oncology</h3>
-            <p>TCGA RNA-seq, drug-resistance organoids, batch confounding &amp; clinical pseudonymization.</p>
-          </div>
-          <div class="card-foot"><span>DESeq2 · TCGA · Spatial</span><span class="pw-state">Select</span></div>
-        </button>
-
-        <button class="card card-link accent-top c-teal" type="button" data-pick-pw="infectious" style="text-align:left;cursor:pointer;">
-          <div>
-            <span class="kicker">Track B</span>
-            <h3>Infectious Diseases &amp; AMR</h3>
-            <p><em>M. tuberculosis</em> WGS, heteroresistance SNP calling, host depletion &amp; phylogenomics.</p>
-          </div>
-          <div class="card-foot"><span>VCF · TB-Profiler · /tb.html</span><span class="pw-state">Select</span></div>
-        </button>
-
-        <button class="card card-link accent-top c-blue" type="button" data-pick-pw="singlecell" style="text-align:left;cursor:pointer;">
-          <div>
-            <span class="kicker">Track C</span>
-            <h3>Single-Cell &amp; Neuro-Immuno</h3>
-            <p>10x scRNA-seq, Cell Ranger QC, Scanpy/AnnData, doublets &amp; pseudobulk pitfalls.</p>
-          </div>
-          <div class="card-foot"><span>Scanpy · UMAP · /dr/</span><span class="pw-state">Select</span></div>
-        </button>
-
-        <button class="card card-link accent-top c-amber" type="button" data-pick-pw="proteomics" style="text-align:left;cursor:pointer;">
-          <div>
-            <span class="kicker">Track D</span>
-            <h3>Clinical Proteomics &amp; Biomarkers</h3>
-            <p>DIA-NN plasma LC-MS/MS, left-censored missing values, hemolysis QC &amp; leakage-free ROC.</p>
-          </div>
-          <div class="card-foot"><span>Pandas · DIA · Biomarkers</span><span class="pw-state">Select</span></div>
-        </button>
-      </div>
-    </section>
-
-    <!-- CLASS-BY-CLASS MAP -->
-    <section class="block">
-      <div class="block-head">
-        <h2>2. Class-by-Class Cockpit</h2>
-        <span class="block-tag">Each tool lives strictly in the class where it is used</span>
+        <h2>Classes</h2>
+        <span class="block-tag" id="microBadgeTop">Micro-evidences: 0 / 5 drafted</span>
       </div>
       <div class="grid-3">
         <a class="card card-link accent-top c-crimson" href="day1.html">
           <div>
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.4rem;">
-              <span class="kicker">Class 1 · Feb 8</span>
-              <span class="ai-badge ai-no">Sem IA</span>
-            </div>
-            <h3>Welcome, Setup &amp; Manual Linux</h3>
-            <p>Fullscreen Welcome Slides launcher, MSc/PhD Grade Calculator, Web Server Group Registration, and Day-1 Unix Command Lab.</p>
+            <div style="display:flex;justify-content:space-between;align-items:center;"><span class="kicker">Class 1 · Feb 8</span><span class="ai-badge ai-no">Sem IA</span></div>
+            <h3>Welcome, Setup &amp; Linux</h3>
+            <p>Welcome Slides, Grade Calculator, Web Server Group Registration &amp; Manual Linux Lab.</p>
           </div>
-          <div class="card-foot"><span>09:30–18:00 · Micro-Evidence #1</span><span>Open Class 1 &rarr;</span></div>
+          <div class="card-foot"><span>09:30–18:00</span><span>Open &rarr;</span></div>
         </a>
 
         <a class="card card-link accent-top c-ok" href="day2.html">
           <div>
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.4rem;">
-              <span class="kicker">Class 2 · Feb 10</span>
-              <span class="ai-badge ai-agentic">IA Agêntica &rarr; Sem IA</span>
-            </div>
-            <h3>Role-Play: Wet-Lab &times; Bioinformatician+AI</h3>
-            <p>Live consultation, audio transcript to requirements, 1-sample pilot scripts, parallel non-functional audit, paper Methods &amp; critical defense.</p>
+            <div style="display:flex;justify-content:space-between;align-items:center;"><span class="kicker">Class 2 · Feb 10</span><span class="ai-badge ai-agentic">IA Agêntica</span></div>
+            <h3>Wet-Lab &times; Bioinfo+AI Role-Play</h3>
+            <p>Recorded consultation, real pilot datasets, parallel AI agents, critical audit &amp; oral defense.</p>
           </div>
-          <div class="card-foot"><span>09:30–18:00 · Micro-Evidence #2</span><span>Open Class 2 &rarr;</span></div>
+          <div class="card-foot"><span>09:30–18:00</span><span>Open &rarr;</span></div>
         </a>
 
         <a class="card card-link accent-top c-amber" href="day3.html">
           <div>
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.4rem;">
-              <span class="kicker">Class 3 · Feb 11</span>
-              <span class="ai-badge ai-assisted">Manual &rarr; IA</span>
-            </div>
-            <h3>Biological Sequences &amp; Databases</h3>
-            <p>Interactive FASTA/FASTQ &amp; Phred-33 inspector (adapted to your pathway) plus NCBI, Ensembl, UniProt, TCGA &amp; Galaxy workflows.</p>
+            <div style="display:flex;justify-content:space-between;align-items:center;"><span class="kicker">Class 3 · Feb 11</span><span class="ai-badge ai-assisted">Manual &rarr; IA</span></div>
+            <h3>Sequences &amp; Databases</h3>
+            <p>Interactive FASTQ/Phred-33 inspector and public databases (NCBI, Ensembl, UniProt, TCGA).</p>
           </div>
-          <div class="card-foot"><span>09:30–13:00 · Micro-Evidence #3</span><span>Open Class 3 &rarr;</span></div>
+          <div class="card-foot"><span>09:30–13:00</span><span>Open &rarr;</span></div>
         </a>
 
         <a class="card card-link accent-top c-teal" href="day4-6.html">
           <div>
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.4rem;">
-              <span class="kicker">Classes 4–6 · Feb 12, 15, 17</span>
-              <span class="ai-badge ai-assisted">IA Assistida</span>
-            </div>
-            <h3>Cloud, Omics Explorer, Python &amp; ICVS</h3>
-            <p>Embedded live <code class="inline">/omics/</code> PubMed Trends app, 7 curated Colab notebooks (Pandas, Scanpy, Game On!), ICVS cases &amp; Proteomics.</p>
+            <div style="display:flex;justify-content:space-between;align-items:center;"><span class="kicker">Classes 4–6 · Feb 12, 15, 17</span><span class="ai-badge ai-assisted">IA Assistida</span></div>
+            <h3>Cloud, Omics &amp; Python</h3>
+            <p>Embedded <code class="inline">/omics/</code> PubMed explorer, 7 Colab notebooks, ICVS cases &amp; Proteomics.</p>
           </div>
-          <div class="card-foot"><span>3 Days · Micro-Evidence #4</span><span>Open Classes 4–6 &rarr;</span></div>
+          <div class="card-foot"><span>3 Days</span><span>Open &rarr;</span></div>
         </a>
 
         <a class="card card-link accent-top c-blue" href="presentations.html">
           <div>
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.4rem;">
-              <span class="kicker">Feb 16, 18, 22 &amp; 26</span>
-              <span class="ai-badge ai-no">Avaliação Sem IA</span>
-            </div>
-            <h3>Workdays, Presentations &amp; Final Exam</h3>
-            <p>Pre-presentation audit, <strong>15+15 min Presentation Day Timer</strong> (Feb 22), live claimed teams board, and Final Exam Self-Check Quiz.</p>
+            <div style="display:flex;justify-content:space-between;align-items:center;"><span class="kicker">Feb 16, 18, 22 &amp; 26</span><span class="ai-badge ai-no">Avaliação</span></div>
+            <h3>Presentations &amp; Exam</h3>
+            <p>Workday checklist, Feb 22 <strong>15+15 min Timer</strong>, live roster &amp; Final Exam quiz.</p>
           </div>
-          <div class="card-foot"><span>Micro-Evidence #5 + Quiz</span><span>Open Eval Hub &rarr;</span></div>
+          <div class="card-foot"><span>Capstone + Exam</span><span>Open &rarr;</span></div>
         </a>
-
-        <div class="card accent-top c-teal" style="display:flex;flex-direction:column;justify-content:space-between;gap:0.65rem;">
-          <div>
-            <span class="kicker">Programmatic Assessment</span>
-            <h3>My AI-Free Micro-Evidences</h3>
-            <p>Short AI-free reflections captured across each class to document your own reasoning (supports the 20% Participation grade).</p>
-            <div id="microSummaryList" style="margin-top:0.65rem;display:grid;gap:0.35rem;font-size:0.8rem;"></div>
-          </div>
-          <div class="card-foot">
-            <span id="microCountBadge">0 / 5 completed</span>
-            <button class="btn primary" id="btnExportCard" type="button" style="padding:0.3rem 0.65rem;font-size:0.75rem;">Export .md</button>
-          </div>
-        </div>
       </div>
     </section>
 
-    <!-- COMPLETE OFFICIAL 20-SESSION CHRONOGRAM -->
+    <!-- OFFICIAL 20-SESSION CHRONOGRAM -->
     <section class="block" id="chronogram">
       <div class="block-head">
-        <h2>3. Official Chronogram (20 Sessions · Room G2.02)</h2>
-        <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;">
+        <h2>Official Chronogram (20 Sessions · Room G2.02)</h2>
+        <div style="display:flex;align-items:center;gap:0.55rem;flex-wrap:wrap;">
           <span class="block-tag">PHDBCS-EABICS · MBIOMED-BAB · PEIB-BICS · PERIB-BICS</span>
           <button class="btn" id="btnIcsTable" type="button">Export .ics</button>
         </div>
       </div>
-      <div class="card table-wrap">
+      <div class="card table-wrap" style="padding:0.4rem 0.6rem;">
         <table class="bhs-table">
           <thead>
-            <tr>
-              <th>Date</th>
-              <th>Time</th>
-              <th>Session Title</th>
-              <th>AI Policy</th>
-              <th>Class Page</th>
-            </tr>
+            <tr><th>Date</th><th>Time</th><th>Session</th><th>AI</th><th>Class</th></tr>
           </thead>
-          <tbody id="chronoBody"></tbody>
+          <tbody id="chronoBody">
+            <tr><td colspan="5" style="text-align:center;color:var(--ink-muted);padding:1rem;">Loading schedule...</td></tr>
+          </tbody>
         </table>
       </div>
     </section>
@@ -214,102 +146,78 @@
 
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <div>BHS 2027 (18th Edition) &middot; Room G2.02 (SR) &middot; Escola de Medicina, Universidade do Minho &middot; Nuno S. Osório &amp; Bruno Costa</div>
+    <div>BHS 2027 &middot; Room G2.02 (SR) &middot; Escola de Medicina, Universidade do Minho</div>
     <div>
-      <a href="https://github.com/nunososorio/bhs2027" target="_blank" rel="noopener">GitHub Repo</a> &middot;
-      <a href="https://nunososorio.github.io/omics/">Omics Explorer</a> &middot;
-      <a href="https://nunososorio.github.io/dr/">Dimensionality Reduction</a> &middot;
-      <a href="https://nunososorio.github.io/">Main Catalog</a>
+      <a href="https://github.com/nunososorio/bhs2027" target="_blank" rel="noopener">GitHub</a> &middot;
+      <a href="https://nunososorio.github.io/omics/">/omics/</a> &middot;
+      <a href="https://nunososorio.github.io/dr/">/dr/</a> &middot;
+      <a href="https://nunososorio.github.io/">Catalog</a>
     </div>
   </div>
 </footer>
-<script src="assets/bhs.js"></script>
+<script src="assets/bhs.js?v=4"></script>
 <script>
 (() => {
   let courseData = null;
 
-  function paintPathways() {
-    const active = window.getActivePathway().id;
-    document.querySelectorAll("[data-pick-pw]").forEach(btn => {
-      const isAct = btn.dataset.pickPw === active;
-      btn.classList.toggle("highlight-track", isAct);
-      const st = btn.querySelector(".pw-state");
-      if (st) st.textContent = isAct ? "Active ✓" : "Select";
-    });
-  }
-
-  document.querySelectorAll("[data-pick-pw]").forEach(btn => {
-    btn.addEventListener("click", () => window.setActivePathway(btn.dataset.pickPw));
-  });
-  window.addEventListener("bhs:pathway-changed", paintPathways);
-  paintPathways();
-
-  function paintMicroSummary() {
-    const defs = window.BHS_MICRO_DEFS || [];
-    let done = 0;
-    const html = defs.map(m => {
-      let txt = "";
-      try { txt = (localStorage.getItem("bhs2027_" + m.key) || "").trim(); } catch (_) {}
-      const ok = txt.length > 10;
-      if (ok) done += 1;
-      return `<div style="display:flex;justify-content:space-between;gap:0.4rem;"><span>${ok ? "✅" : "⬜"} ${m.label.split("—")[0].trim()}</span><span style="font-family:var(--font-mono);color:var(--ink-faint);">${ok ? txt.split(/\s+/).length + "w" : "—"}</span></div>`;
-    }).join("");
-    document.getElementById("microSummaryList").innerHTML = html;
-    document.getElementById("microCountBadge").textContent = `${done} / ${defs.length} completed`;
-  }
-  paintMicroSummary();
-
-  document.getElementById("btnExportPortfolio").addEventListener("click", () => window.exportMicroEvidencePortfolio());
-  document.getElementById("btnExportCard").addEventListener("click", () => window.exportMicroEvidencePortfolio());
-
+  // 1. Always load chronogram independently (never blocked by other UI code!)
   function aiBadge(pol) {
     if (pol === "no-ai") return `<span class="ai-badge ai-no">Sem IA</span>`;
     if (pol === "agentic") return `<span class="ai-badge ai-agentic">IA Agêntica</span>`;
     return `<span class="ai-badge ai-assisted">IA Assistida</span>`;
   }
 
-  function downloadIcs() {
-    if (!courseData) return;
-    const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//UMinho//BHS2027//EN", "CALSCALE:GREGORIAN", "X-WR-CALNAME:BHS 2027"];
-    courseData.chronogram.forEach((s, i) => {
-      const d = s.date.replace(/-/g, "");
-      const st = s.start.replace(":", "") + "00";
-      const en = s.end.replace(":", "") + "00";
-      lines.push(
-        "BEGIN:VEVENT",
-        `UID:bhs2027-s${i+1}@nunososorio.github.io`,
-        `DTSTART;TZID=Europe/Lisbon:${d}T${st}`,
-        `DTEND;TZID=Europe/Lisbon:${d}T${en}`,
-        `SUMMARY:BHS 2027 — ${s.title}`,
-        `DESCRIPTION:Portal: ${courseData.portal_url}${s.module}`,
-        "LOCATION:Room G2.02 (SR) - Escola de Medicina, Universidade do Minho",
-        "END:VEVENT"
-      );
-    });
-    lines.push("END:VCALENDAR");
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([lines.join("\r\n") + "\r\n"], { type: "text/calendar;charset=utf-8" }));
-    a.download = "BHS2027_Official_Schedule.ics";
-    a.click();
-  }
-
-  document.getElementById("btnIcsHero").addEventListener("click", downloadIcs);
-  document.getElementById("btnIcsTable").addEventListener("click", downloadIcs);
-
-  fetch("course-data.json", { cache: "no-store" })
-    .then(r => r.json())
+  fetch("course-data.json?v=4", { cache: "no-store" })
+    .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(data => {
       courseData = data;
-      document.getElementById("chronoBody").innerHTML = data.chronogram.map(s => `
+      document.getElementById("chronoBody").innerHTML = (data.chronogram || []).map(s => `
         <tr>
-          <td style="white-space:nowrap;"><strong>${s.date_label}</strong><div style="font-size:0.71rem;color:var(--ink-faint);">${s.day}</div></td>
-          <td style="white-space:nowrap;font-family:var(--font-mono);font-size:0.79rem;">${s.start}–${s.end}</td>
+          <td style="white-space:nowrap;"><strong>${s.date_label}</strong></td>
+          <td style="white-space:nowrap;font-family:var(--font-mono);font-size:0.78rem;">${s.start}–${s.end}</td>
           <td>${s.title}</td>
           <td>${aiBadge(s.ai_policy)}</td>
           <td style="white-space:nowrap;"><a href="${s.module}" style="color:var(--accent);font-weight:600;text-decoration:none;">${s.module_label} &rarr;</a></td>
         </tr>
       `).join("");
+    })
+    .catch(err => {
+      document.getElementById("chronoBody").innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--err);padding:1rem;">Could not load course-data.json (${err.message}).</td></tr>`;
     });
+
+  function downloadIcs() {
+    if (!courseData) return;
+    const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//UMinho//BHS2027//EN", "CALSCALE:GREGORIAN", "X-WR-CALNAME:BHS 2027"];
+    courseData.chronogram.forEach((s, i) => {
+      const d = s.date.replace(/-/g, ""), st = s.start.replace(":", "") + "00", en = s.end.replace(":", "") + "00";
+      lines.push("BEGIN:VEVENT", `UID:bhs2027-s${i+1}@nunososorio.github.io`, `DTSTART;TZID=Europe/Lisbon:${d}T${st}`, `DTEND;TZID=Europe/Lisbon:${d}T${en}`, `SUMMARY:BHS 2027 — ${s.title}`, `DESCRIPTION:Portal: ${courseData.portal_url}${s.module}`, "LOCATION:Room G2.02 (SR) - Escola de Medicina, Universidade do Minho", "END:VEVENT");
+    });
+    lines.push("END:VCALENDAR");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([lines.join("\r\n") + "\r\n"], { type: "text/calendar;charset=utf-8" }));
+    a.download = "BHS2027_Schedule.ics";
+    a.click();
+  }
+  document.getElementById("btnIcsHero").addEventListener("click", downloadIcs);
+  document.getElementById("btnIcsTable").addEventListener("click", downloadIcs);
+
+  // 2. Pathway pill switcher (guarded)
+  if (typeof window.getActivePathway === "function") {
+    const paintPills = () => {
+      const act = window.getActivePathway().id;
+      document.querySelectorAll("[data-pick-pw]").forEach(b => b.classList.toggle("active", b.dataset.pickPw === act));
+    };
+    document.querySelectorAll("[data-pick-pw]").forEach(b => b.addEventListener("click", () => window.setActivePathway(b.dataset.pickPw)));
+    window.addEventListener("bhs:pathway-changed", paintPills);
+    paintPills();
+  }
+
+  // 3. Micro-evidence counter & export
+  const defs = window.BHS_MICRO_DEFS || [];
+  let done = 0;
+  defs.forEach(m => { try { if ((localStorage.getItem("bhs2027_" + m.key) || "").trim().length > 10) done += 1; } catch (_) {} });
+  document.getElementById("microBadgeTop").textContent = `Micro-evidences drafted locally: ${done} / ${defs.length}`;
+  document.getElementById("btnExportHero").addEventListener("click", () => window.exportMicroEvidencePortfolio?.());
 })();
 </script>
 </body>
