@@ -22,6 +22,63 @@
   .st-ok { background: var(--ok-soft); color: var(--ok); }
   .st-dup { background: var(--err-soft); color: var(--err); }
   .st-pend { background: var(--amber-soft); color: var(--amber); }
+
+  /* Picker panel */
+  .picker-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 1.15rem;
+    align-items: start;
+  }
+  .field-label {
+    display: block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 0.35rem;
+  }
+  .form-ctrl {
+    width: 100%;
+    padding: 0.58rem 0.78rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--rule-strong);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 0.88rem;
+    outline: none;
+  }
+  .form-ctrl:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  select.form-ctrl option:disabled { color: var(--ink-faint); }
+
+  .preview-box {
+    background: var(--surface-subtle);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius-md);
+    padding: 1rem 1.1rem;
+    display: grid;
+    gap: 0.65rem;
+  }
+  .preview-box.taken { border-left-color: var(--err); }
+  .preview-row { font-size: 0.84rem; color: var(--ink-muted); word-break: break-word; }
+  .preview-row strong { color: var(--ink); }
+  .preview-row a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .preview-row a:hover { text-decoration: underline; }
+
+  .prefill-mini {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 0.65rem;
+    margin-top: 0.25rem;
+  }
+  .btn.disabled-link {
+    opacity: 0.48;
+    pointer-events: none;
+  }
+
   .timer-box {
     display: flex;
     flex-direction: column;
@@ -45,6 +102,10 @@
   .timer-clock.over { color: #F87171; }
   .timer-bar { width: 100%; max-width: 520px; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.12); overflow: hidden; }
   .timer-fill { height: 100%; background: #14B8A6; width: 0%; transition: width 0.3s linear; }
+
+  @media (max-width: 900px) {
+    .picker-grid, .prefill-mini { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
@@ -76,11 +137,11 @@
     <div class="eyebrow">Group Capstone &middot; Master 40% &middot; PhD 50%</div>
     <h1>Web Server Project &amp; Live Registry</h1>
     <p class="lead">
-      Form a team of <strong>4–5 members</strong>, choose a published bioinformatics web server from <strong>Nucleic Acids Research Vol. 54, Issue W1 (July 2026)</strong>, test it on novel data, and register directly in this repository with automatic duplicate detection.
+      Form a team of <strong>4–5 members</strong>, select an available article from the <strong>Nucleic Acids Research Web Server Issue</strong> dropdown below (Name, Paper DOI, and Live URL are prefilled automatically), test it on novel data, and claim it directly in this repository.
     </p>
     <div class="hero-pills">
-      <a class="cta-btn primary" href="https://github.com/nunososorio/bhs2027/issues/new?template=webserver-registration.yml" target="_blank" rel="noopener">Register Team &amp; Claim Paper on GitHub &#8599;</a>
-      <a class="cta-btn" href="https://academic.oup.com/nar/issue/54/W1" target="_blank" rel="noopener">Browse NAR Vol. 54, Issue W1 (2026) &#8599;</a>
+      <a class="cta-btn primary" href="#picker">Choose &amp; Claim a Web Server &darr;</a>
+      <a class="cta-btn" id="heroNarLink" href="https://academic.oup.com/nar/issue/54/W1" target="_blank" rel="noopener">Browse NAR Web Server Issue &#8599;</a>
       <a class="cta-btn" href="#timer">Presentation Timer (15+15 min)</a>
     </div>
   </div>
@@ -99,7 +160,7 @@
         <div class="card accent-top c-amber">
           <span class="kicker">Step 1</span>
           <h3>Choose Team &amp; Server</h3>
-          <p>Form a group of <strong>4–5 members</strong> and pick an unclaimed web server from <a href="https://academic.oup.com/nar/issue/54/W1" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;">NAR Vol. 54 W1</a>.</p>
+          <p>Form a group of <strong>4–5 members</strong> and pick an unclaimed web server from the official NAR dropdown below.</p>
         </div>
         <div class="card accent-top c-teal">
           <span class="kicker">Step 2</span>
@@ -119,19 +180,93 @@
       </div>
     </section>
 
+    <!-- INTERACTIVE NAR DROPDOWN PICKER & AUTO-PREFILL -->
+    <section class="block" id="picker">
+      <div class="block-head">
+        <h2>1. Choose Your NAR Web Server (Auto-Prefill Registration)</h2>
+        <span class="block-tag" id="catalogMeta">Loading NAR Web Server catalog...</span>
+      </div>
+
+      <div class="card">
+        <div class="picker-grid">
+          <div style="display:grid;gap:0.85rem;">
+            <div>
+              <label class="field-label" for="wsFilter">Filter articles by name or topic</label>
+              <input id="wsFilter" class="form-ctrl" type="search" placeholder="e.g., protein, CRISPR, single-cell, microbiome, docking...">
+            </div>
+
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.35rem;">
+                <label class="field-label" for="wsSelect" style="margin:0;">Select a published Web Server article</label>
+                <label style="display:inline-flex;align-items:center;gap:0.35rem;font-size:0.76rem;color:var(--ink-muted);cursor:pointer;">
+                  <input id="hideTakenToggle" type="checkbox" style="accent-color:var(--accent);"> Hide taken
+                </label>
+              </div>
+              <select id="wsSelect" class="form-ctrl" size="9" aria-label="Choose a NAR Web Server">
+                <option value="">Loading official NAR Web Server list...</option>
+              </select>
+              <div id="pickerStats" style="font-size:0.76rem;color:var(--ink-faint);margin-top:0.38rem;"></div>
+            </div>
+
+            <div class="prefill-mini">
+              <div>
+                <label class="field-label" for="quickTeam">Team Name (optional prefill)</label>
+                <input id="quickTeam" class="form-ctrl" type="text" placeholder="e.g., SeqExplorers">
+              </div>
+              <div>
+                <label class="field-label" for="quickTrack">Degree Track</label>
+                <select id="quickTrack" class="form-ctrl">
+                  <option value="Master (MSc)">Master (MSc)</option>
+                  <option value="PhD">PhD</option>
+                  <option value="Mixed (Master + PhD)">Mixed (Master + PhD)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- PREFILLED PREVIEW + CLAIM CTA -->
+          <div class="preview-box" id="previewBox">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+              <span class="kicker c-teal" id="previewStatus">Select an Article</span>
+              <span id="previewPages" style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-faint);"></span>
+            </div>
+
+            <h3 id="previewName" style="margin-top:0;font-size:1.22rem;">No web server selected yet</h3>
+            <div class="preview-row" id="previewTitle">Pick any available web server from the dropdown menu on the left to inspect its paper link, live server URL, and launch the prefilled GitHub registration form.</div>
+
+            <div class="preview-row" id="previewPaperRow" style="display:none;">
+              <strong>NAR Paper URL:</strong> <a id="previewPaperLink" href="#" target="_blank" rel="noopener"></a>
+            </div>
+            <div class="preview-row" id="previewServerRow" style="display:none;">
+              <strong>Live Web Server URL:</strong> <span id="previewServerVal"></span>
+            </div>
+
+            <div style="margin-top:0.35rem;padding-top:0.75rem;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:0.55rem;align-items:center;">
+              <a id="btnClaimSelected" class="btn primary disabled-link" href="#" target="_blank" rel="noopener" style="flex:1;justify-content:center;padding:0.62rem 1rem;font-size:0.86rem;">
+                Select a Web Server to Claim &#8599;
+              </a>
+            </div>
+            <p style="font-size:0.74rem;color:var(--ink-faint);margin:0;">
+              Clicking Claim opens the GitHub registration form with <strong>Web Server Name</strong>, <strong>NAR Paper URL</strong>, and <strong>Live Server URL</strong> already filled in. Just add your 4–5 team members (First Name + Initial) and submit.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- LIVE GITHUB ISSUES CLAIMED BOARD -->
     <section class="block" id="registry">
       <div class="block-head">
-        <h2>Live Registered Teams &amp; Claimed Web Servers</h2>
+        <h2>2. Live Registered Teams &amp; Claimed Web Servers</h2>
         <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;">
           <button class="btn" id="btnRefreshClaims" type="button">Refresh Live Board</button>
-          <a class="btn primary" href="https://github.com/nunososorio/bhs2027/issues/new?template=webserver-registration.yml" target="_blank" rel="noopener">+ Claim a Web Server &#8599;</a>
+          <a class="btn" href="https://github.com/nunososorio/bhs2027/issues?q=is%3Aopen+label%3Awebserver-claim" target="_blank" rel="noopener">Open in GitHub Issues &#8599;</a>
         </div>
       </div>
 
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-bottom:0.9rem;">
-          <input id="claimSearch" type="search" placeholder="Check if a web server is already claimed..." style="flex:1 1 260px;max-width:420px;padding:0.5rem 0.75rem;border:1px solid var(--rule-strong);border-radius:8px;background:var(--bg);color:var(--ink);font-size:0.86rem;">
+          <input id="claimSearch" type="search" placeholder="Search registered teams or claimed web servers..." style="flex:1 1 260px;max-width:420px;padding:0.5rem 0.75rem;border:1px solid var(--rule-strong);border-radius:8px;background:var(--bg);color:var(--ink);font-size:0.86rem;">
           <span id="claimStatusMsg" style="font-size:0.8rem;color:var(--ink-muted);">Loading live claims from GitHub...</span>
         </div>
 
@@ -151,10 +286,6 @@
             </tbody>
           </table>
         </div>
-
-        <p style="margin-top:0.85rem;font-size:0.78rem;color:var(--ink-faint);">
-          <strong>How registration works:</strong> Submitting the GitHub Issue form reserves your web server immediately and triggers an automated GitHub Action that checks for duplicates and validates team size. Use First Name + Last Initial (or GitHub handle) for privacy.
-        </p>
       </div>
     </section>
 
@@ -211,16 +342,169 @@
   const bodyEl = document.getElementById("claimsBody");
   const msgEl = document.getElementById("claimStatusMsg");
   const searchEl = document.getElementById("claimSearch");
+
+  const wsFilter = document.getElementById("wsFilter");
+  const wsSelect = document.getElementById("wsSelect");
+  const hideTakenToggle = document.getElementById("hideTakenToggle");
+  const pickerStats = document.getElementById("pickerStats");
+  const catalogMeta = document.getElementById("catalogMeta");
+  const heroNarLink = document.getElementById("heroNarLink");
+  const quickTeam = document.getElementById("quickTeam");
+  const quickTrack = document.getElementById("quickTrack");
+
+  const previewBox = document.getElementById("previewBox");
+  const previewStatus = document.getElementById("previewStatus");
+  const previewPages = document.getElementById("previewPages");
+  const previewName = document.getElementById("previewName");
+  const previewTitle = document.getElementById("previewTitle");
+  const previewPaperRow = document.getElementById("previewPaperRow");
+  const previewPaperLink = document.getElementById("previewPaperLink");
+  const previewServerRow = document.getElementById("previewServerRow");
+  const previewServerVal = document.getElementById("previewServerVal");
+  const btnClaim = document.getElementById("btnClaimSelected");
+
+  let catalog = [];
   let allClaims = [];
+  let takenByName = new Map(); // norm(name) -> claim object
+  let takenByUrl = new Map();  // normUrl(url) -> claim object
+  let selectedServer = null;
 
   function esc(s) {
     return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
   }
 
+  function norm(s) {
+    return String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  }
+
+  function normUrl(s) {
+    return String(s || "").toLowerCase().replace(/^https?:\/\//, "").replace(/\/$/, "").trim();
+  }
+
   function parseField(md, heading) {
     const re = new RegExp("###\\s*" + heading + "\\s*\\r?\\n+([\\s\\S]*?)(?=\\r?\\n###\\s|$)", "i");
     const m = (md || "").match(re);
-    return m ? m[1].trim() : "";
+    const val = m ? m[1].trim() : "";
+    return /^_no response_$/i.test(val) ? "" : val;
+  }
+
+  function findClaimForServer(srv) {
+    if (!srv) return null;
+    return takenByName.get(norm(srv.name)) || (srv.paper_url ? takenByUrl.get(normUrl(srv.paper_url)) : null) || null;
+  }
+
+  function buildPrefilledIssueUrl(srv) {
+    const params = new URLSearchParams();
+    params.set("template", "webserver-registration.yml");
+    const team = quickTeam.value.trim();
+    const track = quickTrack.value;
+    params.set("title", `[WS Claim] ${srv.name} — ${team || "<Team Name>"}`);
+    params.set("server_name", srv.name);
+    if (srv.paper_url) params.set("nar_url", srv.paper_url);
+    if (srv.server_url) params.set("server_url", srv.server_url);
+    if (team) params.set("team_name", team);
+    if (track) params.set("track", track);
+    return `https://github.com/${REPO}/issues/new?${params.toString()}`;
+  }
+
+  function renderPreview() {
+    if (!selectedServer) {
+      previewBox.classList.remove("taken");
+      previewStatus.textContent = "Select an Article";
+      previewStatus.className = "kicker c-teal";
+      previewPages.textContent = "";
+      previewName.textContent = "No web server selected yet";
+      previewTitle.textContent = "Pick any available web server from the dropdown menu on the left to inspect its paper link, live server URL, and launch the prefilled GitHub registration form.";
+      previewPaperRow.style.display = "none";
+      previewServerRow.style.display = "none";
+      btnClaim.classList.add("disabled-link");
+      btnClaim.textContent = "Select a Web Server to Claim ↗";
+      btnClaim.href = "#";
+      return;
+    }
+
+    const srv = selectedServer;
+    const claim = findClaimForServer(srv);
+    previewPages.textContent = srv.pages ? `pp. ${srv.pages}` : "";
+    previewName.textContent = srv.name;
+    previewTitle.textContent = srv.title;
+
+    if (srv.paper_url) {
+      previewPaperRow.style.display = "block";
+      previewPaperLink.href = srv.paper_url;
+      previewPaperLink.textContent = srv.paper_url + " ↗";
+    } else {
+      previewPaperRow.style.display = "none";
+    }
+
+    previewServerRow.style.display = "block";
+    if (srv.server_url) {
+      previewServerVal.innerHTML = `<a href="${esc(srv.server_url)}" target="_blank" rel="noopener">${esc(srv.server_url)} &#8599;</a> <span style="font-size:0.75rem;color:var(--ok);">(auto-prefilled)</span>`;
+    } else {
+      previewServerVal.innerHTML = `<span style="color:var(--ink-faint);">Not listed in abstract — open the NAR paper above to verify the server URL and paste it on GitHub.</span>`;
+    }
+
+    if (claim) {
+      previewBox.classList.add("taken");
+      previewStatus.textContent = `TAKEN · ${claim.team || "#" + claim.number}`;
+      previewStatus.className = "kicker c-crimson";
+      btnClaim.classList.add("disabled-link");
+      btnClaim.textContent = `Already Claimed by ${claim.team || "Another Team"}`;
+      btnClaim.href = "#";
+    } else {
+      previewBox.classList.remove("taken");
+      previewStatus.textContent = "Available to Claim";
+      previewStatus.className = "kicker c-teal";
+      btnClaim.classList.remove("disabled-link");
+      btnClaim.textContent = `Register & Claim "${srv.name}" on GitHub ↗`;
+      btnClaim.href = buildPrefilledIssueUrl(srv);
+    }
+  }
+
+  function renderDropdown() {
+    if (!catalog.length) return;
+    const q = wsFilter.value.trim().toLowerCase();
+    const hideTaken = hideTakenToggle.checked;
+
+    let takenTotal = 0;
+    catalog.forEach(s => { if (findClaimForServer(s)) takenTotal += 1; });
+
+    const filtered = catalog.filter(s => {
+      const isTaken = Boolean(findClaimForServer(s));
+      if (hideTaken && isTaken) return false;
+      if (!q) return true;
+      return `${s.name} ${s.title}`.toLowerCase().includes(q);
+    });
+
+    const prevSelectedName = selectedServer ? selectedServer.name : "";
+    wsSelect.innerHTML = "";
+
+    if (!filtered.length) {
+      const opt = document.createElement("option");
+      opt.value = "";
+      opt.disabled = true;
+      opt.textContent = "No matching web servers found.";
+      wsSelect.appendChild(opt);
+    } else {
+      filtered.forEach(s => {
+        const claim = findClaimForServer(s);
+        const opt = document.createElement("option");
+        opt.value = s.name;
+        const shortSub = s.title.length > 72 ? s.title.slice(0, 70) + "…" : s.title;
+        if (claim) {
+          opt.textContent = `[TAKEN · ${claim.team || "#" + claim.number}] ${s.name}`;
+          opt.disabled = true;
+        } else {
+          opt.textContent = `${s.name} — ${shortSub}`;
+        }
+        if (s.name === prevSelectedName && !claim) opt.selected = true;
+        wsSelect.appendChild(opt);
+      });
+    }
+
+    const availTotal = catalog.length - takenTotal;
+    pickerStats.textContent = `Showing ${filtered.length} of ${catalog.length} articles · ${availTotal} available · ${takenTotal} taken`;
+    renderPreview();
   }
 
   function renderClaims() {
@@ -231,22 +515,26 @@
     });
 
     if (!allClaims.length) {
-      bodyEl.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:1.6rem;color:var(--ink-muted);">No teams registered yet for BHS 2027 — click <strong>+ Claim a Web Server</strong> above to be the first!</td></tr>`;
+      bodyEl.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:1.6rem;color:var(--ink-muted);">No teams registered yet for BHS 2027 — choose a web server in the dropdown above to be the first!</td></tr>`;
       return;
     }
     if (!list.length) {
-      bodyEl.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:1.4rem;color:var(--ok);font-weight:600;">No existing team has claimed "${esc(searchEl.value)}" yet — looks available!</td></tr>`;
+      bodyEl.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:1.4rem;color:var(--ok);font-weight:600;">No registered team matches "${esc(searchEl.value)}".</td></tr>`;
       return;
     }
 
     bodyEl.innerHTML = list.map(c => {
+      const catMatch = catalog.find(s => norm(s.name) === norm(c.server));
+      const narUrl = c.nar || (catMatch ? catMatch.paper_url : "");
+      const srvUrl = c.srvUrl || (catMatch ? catMatch.server_url : "");
+
       const badge = c.isDup
         ? `<span class="status-pill st-dup">Duplicate</span>`
         : c.isConfirmed
           ? `<span class="status-pill st-ok">Confirmed</span>`
           : `<span class="status-pill st-pend">Registered</span>`;
-      const narLink = c.nar && /^https?:\/\//i.test(c.nar) ? `<a href="${esc(c.nar)}" target="_blank" rel="noopener" style="color:var(--accent);">NAR Paper &#8599;</a>` : "";
-      const srvLink = c.srvUrl && /^https?:\/\//i.test(c.srvUrl) ? `<a href="${esc(c.srvUrl)}" target="_blank" rel="noopener" style="color:var(--accent);">Server &#8599;</a>` : "";
+      const narLink = narUrl && /^https?:\/\//i.test(narUrl) ? `<a href="${esc(narUrl)}" target="_blank" rel="noopener" style="color:var(--accent);">NAR Paper &#8599;</a>` : "";
+      const srvLink = srvUrl && /^https?:\/\//i.test(srvUrl) ? `<a href="${esc(srvUrl)}" target="_blank" rel="noopener" style="color:var(--accent);">Server &#8599;</a>` : "";
       return `
         <tr>
           <td>${badge}</td>
@@ -260,6 +548,22 @@
         </tr>
       `;
     }).join("");
+  }
+
+  async function loadCatalog() {
+    try {
+      const res = await fetch("nar-webservers.json", { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const json = await res.json();
+      catalog = json.servers || [];
+      catalogMeta.textContent = `${json.label || "NAR Web Server Issue"} · ${catalog.length} articles`;
+      if (json.issue_url) heroNarLink.href = json.issue_url;
+      renderDropdown();
+      renderClaims();
+    } catch (err) {
+      catalogMeta.textContent = `Catalog not generated yet (${err.message})`;
+      wsSelect.innerHTML = `<option value="" disabled>Run scripts/fetch_nar_webservers.py to populate all NAR articles</option>`;
+    }
   }
 
   async function loadClaims() {
@@ -286,16 +590,37 @@
             isConfirmed: labels.includes("confirmed")
           };
         });
+
+      takenByName.clear();
+      takenByUrl.clear();
+      allClaims.forEach(c => {
+        if (c.isDup) return; // Don't let duplicate error issues mask the original team
+        if (c.server) takenByName.set(norm(c.server), c);
+        if (c.nar) takenByUrl.set(normUrl(c.nar), c);
+      });
+
       msgEl.textContent = `${allClaims.length} team(s) registered live`;
+      renderDropdown();
       renderClaims();
     } catch (err) {
-      msgEl.textContent = `Could not reach GitHub API (${err.message}). View directly on GitHub Issues.`;
+      msgEl.textContent = `Could not reach GitHub API (${err.message}).`;
       bodyEl.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:1.4rem;"><a class="btn" href="https://github.com/${REPO}/issues?q=is%3Aopen+label%3Awebserver-claim" target="_blank" rel="noopener">View Claimed Papers on GitHub Issues &#8599;</a></td></tr>`;
     }
   }
 
+  wsSelect.addEventListener("change", () => {
+    const val = wsSelect.value;
+    selectedServer = catalog.find(s => s.name === val) || null;
+    renderPreview();
+  });
+  wsFilter.addEventListener("input", renderDropdown);
+  hideTakenToggle.addEventListener("change", renderDropdown);
+  quickTeam.addEventListener("input", renderPreview);
+  quickTrack.addEventListener("change", renderPreview);
   searchEl.addEventListener("input", renderClaims);
   document.getElementById("btnRefreshClaims").addEventListener("click", loadClaims);
+
+  loadCatalog();
   loadClaims();
 
   // ===== 15+15 MIN CLASSROOM TIMER =====

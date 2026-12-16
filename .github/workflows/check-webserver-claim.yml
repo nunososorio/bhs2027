@@ -12,29 +12,50 @@ jobs:
     if: contains(github.event.issue.labels.*.name, 'webserver-claim')
     runs-on: ubuntu-latest
     steps:
-      - name: Check for duplicate web server claims and team size
+      - name: Checkout repository catalog
+        uses: actions/checkout@v4
+
+      - name: Check for duplicate claims, resolve official NAR links, and verify team size
         uses: actions/github-script@v7
         with:
           script: |
+            const fs = require("fs");
             const issue = context.payload.issue;
             const body = issue.body || "";
 
             function extractField(heading) {
-              const re = new RegExp(`###\s*${heading}\s*\n+([\s\S]*?)(?=\n###\s|$)`, "i");
+              const re = new RegExp(`###\\s*${heading}\\s*\\r?\\n+([\\s\\S]*?)(?=\\r?\\n###\\s|$)`, "i");
               const m = body.match(re);
-              return m ? m[1].trim() : "";
+              const val = m ? m[1].trim() : "";
+              return /^_no response_$/i.test(val) ? "" : val;
             }
 
+            const norm = s => (s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+            const normUrl = s => (s || "").toLowerCase().replace(/^https?:\/\//, "").replace(/\/$/, "").trim();
+
+            let catalog = [];
+            try {
+              const raw = JSON.parse(fs.readFileSync("docs/nar-webservers.json", "utf8"));
+              catalog = raw.servers || [];
+            } catch (_) {}
+
             const serverName = extractField("Web Server Name");
-            const narUrl = extractField("NAR Paper URL or DOI");
-            const membersRaw = extractField("Team Members \(4–5 members\)") || extractField("Team Members");
+            let narUrl = extractField("NAR Paper URL or DOI");
+            let serverUrl = extractField("Live Web Server URL");
+            const membersRaw = extractField("Team Members \\(4–5 members\\)") || extractField("Team Members");
             const memberCount = membersRaw
               .split(/\r?\n/)
               .map(l => l.replace(/^[-*\d.\s]+/, "").trim())
               .filter(Boolean).length;
 
-            const norm = s => (s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
-            const normUrl = s => (s || "").toLowerCase().replace(/^https?:\/\//, "").replace(/\/$/, "").trim();
+            const match = catalog.find(s =>
+              (serverName && norm(s.name) === norm(serverName)) ||
+              (narUrl && s.paper_url && normUrl(s.paper_url) === normUrl(narUrl))
+            );
+            if (match) {
+              if (!narUrl && match.paper_url) narUrl = match.paper_url;
+              if (!serverUrl && match.server_url) serverUrl = match.server_url;
+            }
 
             const openIssues = await github.paginate(github.rest.issues.listForRepo, {
               owner: context.repo.owner,
@@ -49,12 +70,12 @@ jobs:
               if (other.number === issue.number) continue;
               if (other.created_at > issue.created_at) continue;
               const ob = other.body || "";
-              const mName = ob.match(/###\s*Web Server Name\s*\n+([\s\S]*?)(?=\n###\s|$)/i);
-              const mUrl = ob.match(/###\s*NAR Paper URL or DOI\s*\n+([\s\S]*?)(?=\n###\s|$)/i);
+              const mName = ob.match(/###\s*Web Server Name\s*\r?\n+([\s\S]*?)(?=\r?\n###\s|$)/i);
+              const mUrl = ob.match(/###\s*NAR Paper URL or DOI\s*\r?\n+([\s\S]*?)(?=\r?\n###\s|$)/i);
               const oName = mName ? mName[1].trim() : "";
               const oUrl = mUrl ? mUrl[1].trim() : "";
               if ((serverName && norm(serverName) === norm(oName)) ||
-                  (narUrl && normUrl(narUrl) === normUrl(oUrl))) {
+                  (narUrl && oUrl && !/^_no response_$/i.test(oUrl) && normUrl(narUrl) === normUrl(oUrl))) {
                 duplicateOf = other;
                 break;
               }
@@ -62,7 +83,7 @@ jobs:
 
             const notes = [];
             if (duplicateOf) {
-              notes.push(`⚠️ **Duplicate detected:** **${serverName || narUrl}** was already claimed earlier in #${duplicateOf.number}. Please edit this issue with a different NAR Web Server paper (or close it and submit a new claim).`);
+              notes.push(`⚠️ **Duplicate detected:** **${serverName || narUrl}** was already claimed earlier in #${duplicateOf.number}. Please edit this issue to pick an available web server from the [BHS 2027 Web Server Picker](https://nunososorio.github.io/bhs2027/webserver-project.html).`);
               await github.rest.issues.addLabels({
                 owner: context.repo.owner,
                 repo: context.repo.repo,
@@ -79,12 +100,15 @@ jobs:
               });
             }
 
-            if (memberCount < 4 || memberCount > 5) {
-              notes.push(`ℹ️ **Team size note:** Detected **${memberCount}** member line(s). Standard BHS teams have **4–5 members** — please update if needed or confirm with instructors.`);
+            if (match) {
+              const linkParts = [];
+              if (match.paper_url) linkParts.push(`[NAR Paper](${match.paper_url})`);
+              if (match.server_url) linkParts.push(`[Live Web Server](${match.server_url})`);
+              notes.push(`📄 **Official NAR entry matched:** *${match.title}*` + (linkParts.length ? ` — ${linkParts.join(" · ")}` : ""));
             }
 
-            if (narUrl && !/academic\.oup\.com\/nar|doi\.org\/10\.1093\/nar/i.test(narUrl)) {
-              notes.push(`ℹ️ **NAR URL check:** Please verify the paper is from the *Nucleic Acids Research* Web Server Issue (Vol. 54, W1).`);
+            if (memberCount < 4 || memberCount > 5) {
+              notes.push(`ℹ️ **Team size note:** Detected **${memberCount}** member line(s). Standard BHS teams have **4–5 members** — please update if needed or confirm with instructors.`);
             }
 
             await github.rest.issues.createComment({

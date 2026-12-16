@@ -1,5 +1,5 @@
 name: Register Web Server Project Team
-description: Claim a published NAR Web Server paper for your BHS 2027 group (4–5 members).
+description: Claim a published NAR Vol. 54 Issue W1 (2026) Web Server paper for your BHS 2027 group (4–5 members).
 title: "[WS Claim] <Web Server Name> — <Team Name>"
 labels: ["webserver-claim"]
 body:
@@ -7,9 +7,66 @@ body:
     attributes:
       value: |
         ### BHS 2027 — Web Server Project Registration
-        1. Check the **[Live Claimed Board](https://nunososorio.github.io/bhs2027/webserver-project.html)** first to ensure your paper has not been claimed by another group.
-        2. Pick a web server from **[NAR Vol. 54, Issue W1 (July 2026)](https://academic.oup.com/nar/issue/54/W1)**.
-        3. **Privacy note:** Because this is a public course repository, list team members using **First Name + Last Initial** or **GitHub handle** (do not include student ID numbers or personal emails).
+        1. Best workflow: select your paper on the **[BHS 2027 Web Server Picker](https://nunososorio.github.io/bhs2027/webserver-project.html)** first so availability is checked and the **Web Server Name**, **NAR Paper URL**, and **Live Server URL** are prefilled automatically.
+        2. Official issue: **[NAR Vol. 54, Issue W1 (2026)](https://academic.oup.com/nar/issue/54/W1)** (29 web servers listed).
+        3. **Privacy note:** Because this is a public repository, list team members using **First Name + Last Initial** or **@github-handle** (no student ID numbers or personal emails).
+
+  - type: dropdown
+    id: server_name
+    attributes:
+      label: Web Server Name
+      description: Choose a published web server from NAR Vol. 54, Issue W1 (2026). Prefilled automatically when launched from the BHS 2027 portal.
+      options:
+        - "ARTEM server"
+        - "Atomic Charge Calculator III"
+        - "BilboMD"
+        - "CATVariant"
+        - "CB-Dock3"
+        - "ChIP-Atlas 2025 update"
+        - "ChromoMapperWeb"
+        - "Comparative structural analysis of protein complexes with SPICE"
+        - "DNAviWEB"
+        - "FABIAN-variant 2026"
+        - "FoldDelay web server"
+        - "GEAR Genomics"
+        - "HERA"
+        - "HMMER web server"
+        - "LiMeNEx"
+        - "Microbe Decoder uncovers functional traits of microbes in mic..."
+        - "PhaBOX2"
+        - "PLATE-VS"
+        - "PrimerWeaver"
+        - "PROPTIMUS LIVE"
+        - "PythiaStudio"
+        - "RegRegSEA"
+        - "RNA motifs, RNA structure, and motif context analyzed by RNAa..."
+        - "SGGly"
+        - "ShapeRNA"
+        - "SNPnexus"
+        - "SPSignal"
+        - "SynCraft"
+        - "xBind"
+        - "Other (specify in Notes below)"
+    validations:
+      required: true
+
+  - type: input
+    id: nar_url
+    attributes:
+      label: NAR Paper URL or DOI
+      description: Auto-prefilled from the BHS 2027 portal (or auto-resolved from the official list if left blank).
+      placeholder: https://doi.org/10.1093/nar/...
+    validations:
+      required: false
+
+  - type: input
+    id: server_url
+    attributes:
+      label: Live Web Server URL
+      description: Auto-prefilled from the paper abstract when available. Please verify it opens in your browser before claiming.
+      placeholder: https://...
+    validations:
+      required: false
 
   - type: input
     id: team_name
@@ -41,33 +98,6 @@ body:
         João S.
         Maria R.
         Tiago F.
-    validations:
-      required: true
-
-  - type: input
-    id: server_name
-    attributes:
-      label: Web Server Name
-      description: Exact short name of the bioinformatics web server.
-      placeholder: e.g., CATVariant / PockFlex / PrimerWeaver
-    validations:
-      required: true
-
-  - type: input
-    id: nar_url
-    attributes:
-      label: NAR Paper URL or DOI
-      description: Link to the article in Nucleic Acids Research (Vol. 54, Issue W1, July 2026).
-      placeholder: https://academic.oup.com/nar/article/54/W1/...
-    validations:
-      required: true
-
-  - type: input
-    id: server_url
-    attributes:
-      label: Live Web Server URL
-      description: Confirm that the web server opens and is currently online before claiming.
-      placeholder: https://...
     validations:
       required: true
 

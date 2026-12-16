@@ -1,0 +1,274 @@
+{
+  "journal": "Nucleic Acids Research",
+  "volume": "54",
+  "issue": "W1",
+  "year": 2026,
+  "label": "Nucleic Acids Research · Vol. 54, Issue W1 (July 2026)",
+  "issue_url": "https://academic.oup.com/nar/issue/54/W1",
+  "source": "Crossref REST API",
+  "fetched_at": "2026-12-16T21:57:43Z",
+  "count": 29,
+  "servers": [
+    {
+      "name": "ARTEM server",
+      "title": "ARTEM server: an online tool for nucleic acid 3D motif searches, 3D structure superposition and structure-based alignment",
+      "paper_url": "https://doi.org/10.1093/nar/gkag428",
+      "server_url": "https://artemserver.genesilico.pl/",
+      "doi": "10.1093/nar/gkag428",
+      "pmid": "",
+      "pages": "W177-W183"
+    },
+    {
+      "name": "Atomic Charge Calculator III",
+      "title": "Atomic Charge Calculator III: a modern platform for calculating partial atomic charges",
+      "paper_url": "https://doi.org/10.1093/nar/gkag379",
+      "server_url": "https://acc.biodata.ceitec.cz",
+      "doi": "10.1093/nar/gkag379",
+      "pmid": "",
+      "pages": "W211-W215"
+    },
+    {
+      "name": "BilboMD",
+      "title": "BilboMD: a web-accessible SAXS and AlphaFold-guided modeling pipeline",
+      "paper_url": "https://doi.org/10.1093/nar/gkag377",
+      "server_url": "https://bilbomd.bl1231.als.lbl.gov",
+      "doi": "10.1093/nar/gkag377",
+      "pmid": "",
+      "pages": "W216-W225"
+    },
+    {
+      "name": "CATVariant",
+      "title": "CATVariant: a web server for integrated protein variant interpretation across sequence, structure, population, and clinical evidence",
+      "paper_url": "https://doi.org/10.1093/nar/gkag518",
+      "server_url": "https://catvariant.khoa.ngo",
+      "doi": "10.1093/nar/gkag518",
+      "pmid": "",
+      "pages": "W226-W237"
+    },
+    {
+      "name": "CB-Dock3",
+      "title": "CB-Dock3: an enhanced web server for protein–ligand blind docking",
+      "paper_url": "https://doi.org/10.1093/nar/gkag417",
+      "server_url": "https://cadd.labshare.cn/cb-dock3/",
+      "doi": "10.1093/nar/gkag417",
+      "pmid": "",
+      "pages": "W238-W245"
+    },
+    {
+      "name": "ChIP-Atlas 2025 update",
+      "title": "ChIP-Atlas 2025 update: 10-year anniversary of a data-mining platform for exploring epigenomic landscape",
+      "paper_url": "https://doi.org/10.1093/nar/gkag378",
+      "server_url": "https://chip-atlas.org/",
+      "doi": "10.1093/nar/gkag378",
+      "pmid": "",
+      "pages": "W77-W84"
+    },
+    {
+      "name": "ChromoMapperWeb",
+      "title": "ChromoMapperWeb: evaluate genome alignments and track assembly steps within an interactive graphic environment",
+      "paper_url": "https://doi.org/10.1093/nar/gkag506",
+      "server_url": "https://chromomapperweb.ceinge.unina.it/",
+      "doi": "10.1093/nar/gkag506",
+      "pmid": "",
+      "pages": "W85-W95"
+    },
+    {
+      "name": "Comparative structural analysis of protein complexes with SPICE",
+      "title": "Comparative structural analysis of protein complexes with SPICE",
+      "paper_url": "https://doi.org/10.1093/nar/gkag415",
+      "server_url": "https://spice.cs.ucr.edu",
+      "doi": "10.1093/nar/gkag415",
+      "pmid": "",
+      "pages": "W321-W326"
+    },
+    {
+      "name": "DNAviWEB",
+      "title": "DNAviWEB: sequencing-free clinical screening of liquid biopsies",
+      "paper_url": "https://doi.org/10.1093/nar/gkag446",
+      "server_url": "https://dnavi.sc.hpi.de/",
+      "doi": "10.1093/nar/gkag446",
+      "pmid": "",
+      "pages": "W33-W40"
+    },
+    {
+      "name": "FABIAN-variant 2026",
+      "title": "FABIAN-variant 2026: improved prediction of the effects of DNA variants on transcription factor binding",
+      "paper_url": "https://doi.org/10.1093/nar/gkag449",
+      "server_url": "https://fabianapp.org/variant26/",
+      "doi": "10.1093/nar/gkag449",
+      "pmid": "",
+      "pages": "W96-W104"
+    },
+    {
+      "name": "FoldDelay web server",
+      "title": "FoldDelay web server: an online tool to quantify translation-driven delays in protein native contact formation",
+      "paper_url": "https://doi.org/10.1093/nar/gkag402",
+      "server_url": "https://folddelay.switchlab.org",
+      "doi": "10.1093/nar/gkag402",
+      "pmid": "",
+      "pages": "W266-W271"
+    },
+    {
+      "name": "GEAR Genomics",
+      "title": "GEAR Genomics: a user-friendly, open-source web platform enabling interactive genomic analysis for molecular biologists",
+      "paper_url": "https://doi.org/10.1093/nar/gkag445",
+      "server_url": "https://www.gear-genomics.com/",
+      "doi": "10.1093/nar/gkag445",
+      "pmid": "",
+      "pages": "W184-W187"
+    },
+    {
+      "name": "HERA",
+      "title": "HERA: a web server for host element reference-based aligner",
+      "paper_url": "https://doi.org/10.1093/nar/gkag448",
+      "server_url": "https://web.ccb.uni-saarland.de/hera/",
+      "doi": "10.1093/nar/gkag448",
+      "pmid": "",
+      "pages": "W154-W159"
+    },
+    {
+      "name": "HMMER web server",
+      "title": "HMMER web server: 2026 update",
+      "paper_url": "https://doi.org/10.1093/nar/gkag373",
+      "server_url": "https://www.ebi.ac.uk/Tools/hmmer",
+      "doi": "10.1093/nar/gkag373",
+      "pmid": "",
+      "pages": "W272-W278"
+    },
+    {
+      "name": "LiMeNEx",
+      "title": "LiMeNEx: an interactive webserver on lipid biochemical gene-regulatory network",
+      "paper_url": "https://doi.org/10.1093/nar/gkag384",
+      "server_url": "https://limenex.raylab.iiitd.edu.in/",
+      "doi": "10.1093/nar/gkag384",
+      "pmid": "",
+      "pages": "W374-W383"
+    },
+    {
+      "name": "Microbe Decoder uncovers functional traits of microbes in mic...",
+      "title": "Microbe Decoder uncovers functional traits of microbes in microbiome datasets",
+      "paper_url": "https://doi.org/10.1093/nar/gkag515",
+      "server_url": "https://www.microbe-decoder.org/",
+      "doi": "10.1093/nar/gkag515",
+      "pmid": "",
+      "pages": "W160-W168"
+    },
+    {
+      "name": "PhaBOX2",
+      "title": "PhaBOX2: an enhanced web server for discovering and analyzing viral contigs in metagenomic data",
+      "paper_url": "https://doi.org/10.1093/nar/gkag382",
+      "server_url": "https://phage.ee.cityu.edu.hk/",
+      "doi": "10.1093/nar/gkag382",
+      "pmid": "",
+      "pages": "W169-W176"
+    },
+    {
+      "name": "PLATE-VS",
+      "title": "PLATE-VS: a web server for protein–ligand assay curation and cross-target virtual screening datasets",
+      "paper_url": "https://doi.org/10.1093/nar/gkag509",
+      "server_url": "https://www.drugbench.org/",
+      "doi": "10.1093/nar/gkag509",
+      "pmid": "",
+      "pages": "W49-W56"
+    },
+    {
+      "name": "PrimerWeaver",
+      "title": "PrimerWeaver: an integrated web server for primer design in molecular biology workflows",
+      "paper_url": "https://doi.org/10.1093/nar/gkag399",
+      "server_url": "https://ignea.lab.mcgill.ca/primerweaver",
+      "doi": "10.1093/nar/gkag399",
+      "pmid": "",
+      "pages": "W137-W144"
+    },
+    {
+      "name": "PROPTIMUS LIVE",
+      "title": "PROPTIMUS LIVE: local constrained α-carbon optimization of proteins",
+      "paper_url": "https://doi.org/10.1093/nar/gkag511",
+      "server_url": "https://proptimus.ceitec.cz/live",
+      "doi": "10.1093/nar/gkag511",
+      "pmid": "",
+      "pages": "W301-W305"
+    },
+    {
+      "name": "PythiaStudio",
+      "title": "PythiaStudio: a one-stop protein engineering platform powered by Pythia model suite",
+      "paper_url": "https://doi.org/10.1093/nar/gkag408",
+      "server_url": "https://pythiastudio.wulab.xyz",
+      "doi": "10.1093/nar/gkag408",
+      "pmid": "",
+      "pages": "W306-W313"
+    },
+    {
+      "name": "RegRegSEA",
+      "title": "RegRegSEA: a web server for regulatory region set enrichment analysis of epigenomic data",
+      "paper_url": "https://doi.org/10.1093/nar/gkag454",
+      "server_url": "https://web.ccb.uni-saarland.de/regregsea/",
+      "doi": "10.1093/nar/gkag454",
+      "pmid": "",
+      "pages": "W117-W124"
+    },
+    {
+      "name": "RNA motifs, RNA structure, and motif context analyzed by RNAa...",
+      "title": "RNA motifs, RNA structure, and motif context analyzed by RNAanalyzer3",
+      "paper_url": "https://doi.org/10.1093/nar/gkag392",
+      "server_url": "https://rnaanalyzer.bioapps.biozentrum.uni-wuerzburg.de",
+      "doi": "10.1093/nar/gkag392",
+      "pmid": "",
+      "pages": "W188-W195"
+    },
+    {
+      "name": "SGGly",
+      "title": "SGGly: a web server for whole-protein, structure-guided analysis of candidate N-linked glycosylation sites",
+      "paper_url": "https://doi.org/10.1093/nar/gkag507",
+      "server_url": "https://biosig.lab.uq.edu.au/sggly/",
+      "doi": "10.1093/nar/gkag507",
+      "pmid": "",
+      "pages": "W314-W320"
+    },
+    {
+      "name": "ShapeRNA",
+      "title": "ShapeRNA: an integrated web server for RNA secondary structure, ensemble, and functional analysis",
+      "paper_url": "https://doi.org/10.1093/nar/gkag387",
+      "server_url": "https://shaperna.com",
+      "doi": "10.1093/nar/gkag387",
+      "pmid": "",
+      "pages": "W196-W205"
+    },
+    {
+      "name": "SNPnexus",
+      "title": "SNPnexus: an enhanced web platform for large-scale and multi-sample variant analysis (2025 update)",
+      "paper_url": "https://doi.org/10.1093/nar/gkag461",
+      "server_url": "https://snpnexus.org/",
+      "doi": "10.1093/nar/gkag461",
+      "pmid": "",
+      "pages": "W125-W130"
+    },
+    {
+      "name": "SPSignal",
+      "title": "SPSignal: a web tool for structure-assisted prediction of nuclear localization and nuclear export signals in proteins",
+      "paper_url": "https://doi.org/10.1093/nar/gkag421",
+      "server_url": "https://sps.cragenomica.es",
+      "doi": "10.1093/nar/gkag421",
+      "pmid": "",
+      "pages": "W327-W336"
+    },
+    {
+      "name": "SynCraft",
+      "title": "SynCraft: an integrated web server for ADMET-aware retrosynthesis and molecular design",
+      "paper_url": "https://doi.org/10.1093/nar/gkag463",
+      "server_url": "https://syncraft.denglab.org",
+      "doi": "10.1093/nar/gkag463",
+      "pmid": "",
+      "pages": "W57-W64"
+    },
+    {
+      "name": "xBind",
+      "title": "xBind: an integrated webserver for large language model-enabled cross-molecular protein binding site prediction",
+      "paper_url": "https://doi.org/10.1093/nar/gkag425",
+      "server_url": "https://fusion.cs.vt.edu/xBind",
+      "doi": "10.1093/nar/gkag425",
+      "pmid": "",
+      "pages": "W337-W342"
+    }
+  ]
+}
