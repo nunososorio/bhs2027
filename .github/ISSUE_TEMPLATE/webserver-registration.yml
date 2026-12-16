@@ -1,0 +1,81 @@
+name: Register Web Server Project Team
+description: Claim a published NAR Web Server paper for your BHS 2027 group (4–5 members).
+title: "[WS Claim] <Web Server Name> — <Team Name>"
+labels: ["webserver-claim"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### BHS 2027 — Web Server Project Registration
+        1. Check the **[Live Claimed Board](https://nunososorio.github.io/bhs2027/webserver-project.html)** first to ensure your paper has not been claimed by another group.
+        2. Pick a web server from **[NAR Vol. 54, Issue W1 (July 2026)](https://academic.oup.com/nar/issue/54/W1)**.
+        3. **Privacy note:** Because this is a public course repository, list team members using **First Name + Last Initial** or **GitHub handle** (do not include student ID numbers or personal emails).
+
+  - type: input
+    id: team_name
+    attributes:
+      label: Team Name
+      description: Give your group a short, memorable name.
+      placeholder: e.g., Team Alpha / SeqExplorers
+    validations:
+      required: true
+
+  - type: dropdown
+    id: track
+    attributes:
+      label: Degree Track
+      options:
+        - Master (MSc)
+        - PhD
+        - Mixed (Master + PhD)
+    validations:
+      required: true
+
+  - type: textarea
+    id: members
+    attributes:
+      label: Team Members (4–5 members)
+      description: List one member per line using First Name + Last Initial (or @github-handle).
+      placeholder: |
+        Ana M. (@anam)
+        João S.
+        Maria R.
+        Tiago F.
+    validations:
+      required: true
+
+  - type: input
+    id: server_name
+    attributes:
+      label: Web Server Name
+      description: Exact short name of the bioinformatics web server.
+      placeholder: e.g., CATVariant / PockFlex / PrimerWeaver
+    validations:
+      required: true
+
+  - type: input
+    id: nar_url
+    attributes:
+      label: NAR Paper URL or DOI
+      description: Link to the article in Nucleic Acids Research (Vol. 54, Issue W1, July 2026).
+      placeholder: https://academic.oup.com/nar/article/54/W1/...
+    validations:
+      required: true
+
+  - type: input
+    id: server_url
+    attributes:
+      label: Live Web Server URL
+      description: Confirm that the web server opens and is currently online before claiming.
+      placeholder: https://...
+    validations:
+      required: true
+
+  - type: textarea
+    id: novel_data
+    attributes:
+      label: Planned Novel Dataset (Not from the Tutorial)
+      description: Briefly describe which public database (NCBI, UniProt, TCGA, etc.) or own dataset you plan to test.
+      placeholder: e.g., BRCA1 variants retrieved from ClinVar / UniProt
+    validations:
+      required: false

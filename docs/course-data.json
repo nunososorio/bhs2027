@@ -1,0 +1,223 @@
+{
+  "edition": "18th Edition",
+  "year": 2027,
+  "code": "BHS 2027",
+  "title": "Bioinformatics in Health Sciences",
+  "institution": "Escola de Medicina · Universidade do Minho",
+  "repo": "nunososorio/bhs2027",
+  "portal_url": "https://nunososorio.github.io/bhs2027/",
+  "nar_issue": {
+    "label": "Nucleic Acids Research · Vol. 54, Issue W1 (July 2026)",
+    "url": "https://academic.oup.com/nar/issue/54/W1",
+    "previous_url": "https://academic.oup.com/nar/issue/53/w1"
+  },
+  "coordinators": [
+    {
+      "name": "Nuno S. Osório",
+      "email": "nosorio@med.uminho.pt",
+      "role": "Course Coordinator"
+    },
+    {
+      "name": "Bruno Costa",
+      "email": "bfmcosta@med.uminho.pt",
+      "role": "Course Coordinator"
+    }
+  ],
+  "evaluation": {
+    "master": [
+      {
+        "label": "Web Server Project (Presentation & Discussion)",
+        "weight": 40,
+        "color": "#B45309"
+      },
+      {
+        "label": "Final Exam",
+        "weight": 40,
+        "color": "#1D4ED8"
+      },
+      {
+        "label": "Attendance & Participation",
+        "weight": 20,
+        "color": "#0F766E"
+      }
+    ],
+    "phd": [
+      {
+        "label": "Web Server Project (Presentation & Discussion)",
+        "weight": 50,
+        "color": "#B45309"
+      },
+      {
+        "label": "Final Exam",
+        "weight": 30,
+        "color": "#1D4ED8"
+      },
+      {
+        "label": "Attendance & Participation",
+        "weight": 20,
+        "color": "#0F766E"
+      }
+    ]
+  },
+  "webserver_project": {
+    "team_size": "4–5 members",
+    "presentation_minutes": 15,
+    "discussion_minutes": 15,
+    "presentation_date_label": "Day 8 · Feb 22, 2027 (provisional)",
+    "registration_mode": "github_issues",
+    "optional_sheet_url": ""
+  },
+  "dates_note": "Provisional Feb 2027 schedule mirroring the 2026 weekday structure — edit dates in docs/course-data.json once finalized.",
+  "chronogram": [
+    {
+      "day": "Day 1",
+      "date": "2027-02-08",
+      "date_label": "8 Feb 2027",
+      "start": "09:30",
+      "end": "10:30",
+      "title": "Course Welcoming Session",
+      "module": "welcome.html",
+      "module_label": "Welcome Deck"
+    },
+    {
+      "day": "Day 1",
+      "date": "2027-02-08",
+      "date_label": "8 Feb 2027",
+      "start": "10:45",
+      "end": "13:00",
+      "title": "Linux Command Line: The Engine Under the Hood",
+      "module": "linux-ai.html",
+      "module_label": "Linux & AI"
+    },
+    {
+      "day": "Day 1",
+      "date": "2027-02-08",
+      "date_label": "8 Feb 2027",
+      "start": "14:30",
+      "end": "18:00",
+      "title": "Biomedical Data Analysis: Real-world Linux Applications",
+      "module": "linux-ai.html",
+      "module_label": "Linux & AI"
+    },
+    {
+      "day": "Day 2",
+      "date": "2027-02-09",
+      "date_label": "9 Feb 2027",
+      "start": "09:30",
+      "end": "13:00",
+      "title": "The AI Leap: Automating Code Writing with Basic Prompts",
+      "module": "linux-ai.html#ai-lab",
+      "module_label": "AI Lab"
+    },
+    {
+      "day": "Day 2",
+      "date": "2027-02-09",
+      "date_label": "9 Feb 2027",
+      "start": "14:30",
+      "end": "18:00",
+      "title": "Critical Reflection & Round Table: Defining the Modern Bioinformatician",
+      "module": "linux-ai.html#ai-lab",
+      "module_label": "Round Table"
+    },
+    {
+      "day": "Day 3",
+      "date": "2027-02-11",
+      "date_label": "11 Feb 2027",
+      "start": "09:30",
+      "end": "11:00",
+      "title": "Biological Sequences: The Data We Are Mastering",
+      "module": "sequences-webservers.html",
+      "module_label": "FASTQ Lab"
+    },
+    {
+      "day": "Day 3",
+      "date": "2027-02-11",
+      "date_label": "11 Feb 2027",
+      "start": "11:30",
+      "end": "13:00",
+      "title": "Public Online Sequence Databases and Webservers",
+      "module": "webserver-project.html",
+      "module_label": "WS Project"
+    },
+    {
+      "day": "Day 4",
+      "date": "2027-02-12",
+      "date_label": "12 Feb 2027",
+      "start": "09:30",
+      "end": "12:30",
+      "title": "Introduction to Cloud Computing: Jupyter, Colab & Galaxy",
+      "module": "omics-python.html",
+      "module_label": "Omics & Colab"
+    },
+    {
+      "day": "Day 4",
+      "date": "2027-02-12",
+      "date_label": "12 Feb 2027",
+      "start": "12:30",
+      "end": "13:00",
+      "title": "Theme Wrap-up Discussion",
+      "module": "omics-python.html",
+      "module_label": "Discussion"
+    },
+    {
+      "day": "Day 5",
+      "date": "2027-02-15",
+      "date_label": "15 Feb 2027",
+      "start": "09:30",
+      "end": "12:30",
+      "title": "The Fundamentals: Python Language",
+      "module": "omics-python.html#colab-hub",
+      "module_label": "Python Colab"
+    },
+    {
+      "day": "Day 5",
+      "date": "2027-02-15",
+      "date_label": "15 Feb 2027",
+      "start": "14:00",
+      "end": "16:30",
+      "title": "Practical Integrative Exercises: \"Game On!\"",
+      "module": "omics-python.html#colab-hub",
+      "module_label": "Game On!"
+    },
+    {
+      "day": "Day 6",
+      "date": "2027-02-17",
+      "date_label": "17 Feb 2027",
+      "start": "09:30",
+      "end": "13:00",
+      "title": "Bioinformatics in Practice at ICVS: Selected Examples",
+      "module": "omics-python.html",
+      "module_label": "ICVS Cases"
+    },
+    {
+      "day": "Day 6",
+      "date": "2027-02-17",
+      "date_label": "17 Feb 2027",
+      "start": "14:30",
+      "end": "18:00",
+      "title": "Applications of Proteomics to Biological Questions",
+      "module": "omics-python.html",
+      "module_label": "Proteomics"
+    },
+    {
+      "day": "Day 7",
+      "date": "2027-02-22",
+      "date_label": "22 Feb 2027",
+      "start": "09:30",
+      "end": "13:00",
+      "title": "Web Server Presentations (15 min Talk + 15 min Discussion)",
+      "module": "webserver-project.html#timer",
+      "module_label": "Presentations"
+    },
+    {
+      "day": "Day 8",
+      "date": "2027-02-26",
+      "date_label": "26 Feb 2027",
+      "start": "09:30",
+      "end": "11:00",
+      "title": "Final Exam",
+      "module": "practice-quiz.html",
+      "module_label": "Self-Check"
+    }
+  ]
+}

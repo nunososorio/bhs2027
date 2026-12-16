@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web Server Project &amp; Live Registry · BHS 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/bhs.css">
+<style>
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.16rem 0.52rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .st-ok { background: var(--ok-soft); color: var(--ok); }
+  .st-dup { background: var(--err-soft); color: var(--err); }
+  .st-pend { background: var(--amber-soft); color: var(--amber); }
+  .timer-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, #0F1724 0%, #152232 100%);
+    color: #F8FAFC;
+    border-radius: var(--radius-md);
+    text-align: center;
+  }
+  .timer-clock {
+    font-family: var(--font-mono);
+    font-size: clamp(2.8rem, 6vw, 4.4rem);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #5EEAD4;
+    line-height: 1;
+  }
+  .timer-clock.warn { color: #F59E0B; }
+  .timer-clock.over { color: #F87171; }
+  .timer-bar { width: 100%; max-width: 520px; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.12); overflow: hidden; }
+  .timer-fill { height: 100%; background: #14B8A6; width: 0%; transition: width 0.3s linear; }
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <div class="wrap topnav-inner">
+    <a class="nav-brand" href="index.html">
+      <span class="brand-badge">BHS 2027</span>
+      <span>Bioinformatics</span>
+    </a>
+    <div class="nav-links">
+        <a href="index.html" class="">Overview</a>
+        <a href="welcome.html" class="">Welcome Slides</a>
+        <a href="linux-ai.html" class="">Linux & AI</a>
+        <a href="sequences-webservers.html" class="">Sequences</a>
+        <a href="webserver-project.html" class="active">Web Server Project</a>
+        <a href="omics-python.html" class="">Omics & Python</a>
+        <a href="practice-quiz.html" class="">Quiz</a>
+    </div>
+    <div class="nav-right">
+      <button class="nav-btn" id="qrBtn" type="button" title="Project QR code for this page">QR</button>
+      <a class="nav-btn" href="https://nunososorio.github.io/" title="Back to Main Catalog">&larr; Catalog</a>
+      <button class="nav-btn" id="themeToggle" type="button">Dark</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Group Capstone &middot; Master 40% &middot; PhD 50%</div>
+    <h1>Web Server Project &amp; Live Registry</h1>
+    <p class="lead">
+      Form a team of <strong>4–5 members</strong>, choose a published bioinformatics web server from <strong>Nucleic Acids Research Vol. 54, Issue W1 (July 2026)</strong>, test it on novel data, and register directly in this repository with automatic duplicate detection.
+    </p>
+    <div class="hero-pills">
+      <a class="cta-btn primary" href="https://github.com/nunososorio/bhs2027/issues/new?template=webserver-registration.yml" target="_blank" rel="noopener">Register Team &amp; Claim Paper on GitHub &#8599;</a>
+      <a class="cta-btn" href="https://academic.oup.com/nar/issue/54/W1" target="_blank" rel="noopener">Browse NAR Vol. 54, Issue W1 (2026) &#8599;</a>
+      <a class="cta-btn" href="#timer">Presentation Timer (15+15 min)</a>
+    </div>
+  </div>
+</header>
+
+<main class="content">
+  <div class="wrap">
+
+    <!-- OFFICIAL 4-STEP INSTRUCTIONS -->
+    <section class="block">
+      <div class="block-head">
+        <h2>Project Instructions</h2>
+        <span class="block-tag">15 min Talk + 15 min Discussion</span>
+      </div>
+      <div class="grid-4">
+        <div class="card accent-top c-amber">
+          <span class="kicker">Step 1</span>
+          <h3>Choose Team &amp; Server</h3>
+          <p>Form a group of <strong>4–5 members</strong> and pick an unclaimed web server from <a href="https://academic.oup.com/nar/issue/54/W1" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;">NAR Vol. 54 W1</a>.</p>
+        </div>
+        <div class="card accent-top c-teal">
+          <span class="kicker">Step 2</span>
+          <h3>Understand Deeply</h3>
+          <p>Explain the biological problem solved, methodology, strengths, limitations, and competing alternatives from the paper &amp; manual.</p>
+        </div>
+        <div class="card accent-top c-blue">
+          <span class="kicker">Step 3</span>
+          <h3>Test with Novel Data</h3>
+          <p>Run the server with <strong>your own or public database data</strong> (NCBI, UniProt, TCGA) — <em>not</em> the built-in tutorial example.</p>
+        </div>
+        <div class="card accent-top c-crimson">
+          <span class="kicker">Step 4</span>
+          <h3>Present &amp; Defend</h3>
+          <p>Deliver a crisp <strong>15 min oral presentation</strong> followed by <strong>15 min live Q&amp;A / discussion</strong> with instructors and peers.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE GITHUB ISSUES CLAIMED BOARD -->
+    <section class="block" id="registry">
+      <div class="block-head">
+        <h2>Live Registered Teams &amp; Claimed Web Servers</h2>
+        <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;">
+          <button class="btn" id="btnRefreshClaims" type="button">Refresh Live Board</button>
+          <a class="btn primary" href="https://github.com/nunososorio/bhs2027/issues/new?template=webserver-registration.yml" target="_blank" rel="noopener">+ Claim a Web Server &#8599;</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-bottom:0.9rem;">
+          <input id="claimSearch" type="search" placeholder="Check if a web server is already claimed..." style="flex:1 1 260px;max-width:420px;padding:0.5rem 0.75rem;border:1px solid var(--rule-strong);border-radius:8px;background:var(--bg);color:var(--ink);font-size:0.86rem;">
+          <span id="claimStatusMsg" style="font-size:0.8rem;color:var(--ink-muted);">Loading live claims from GitHub...</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="bhs-table">
+            <thead>
+              <tr>
+                <th>Status</th>
+                <th>Web Server</th>
+                <th>Team &amp; Track</th>
+                <th>Members</th>
+                <th>Links</th>
+              </tr>
+            </thead>
+            <tbody id="claimsBody">
+              <tr><td colspan="5" style="color:var(--ink-muted);text-align:center;padding:1.6rem;">Fetching live registrations from GitHub Issues...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p style="margin-top:0.85rem;font-size:0.78rem;color:var(--ink-faint);">
+          <strong>How registration works:</strong> Submitting the GitHub Issue form reserves your web server immediately and triggers an automated GitHub Action that checks for duplicates and validates team size. Use First Name + Last Initial (or GitHub handle) for privacy.
+        </p>
+      </div>
+    </section>
+
+    <!-- SELF-AUDIT CHECKLIST + CLASSROOM PRESENTATION TIMER -->
+    <section class="block" id="timer">
+      <div class="grid-2">
+        <div class="card">
+          <div class="block-head" style="margin-bottom:0.75rem;">
+            <h2 style="font-size:1.18rem;">Pre-Presentation Team Audit</h2>
+            <span class="block-tag">Saved locally</span>
+          </div>
+          <ul class="checklist">
+            <li><label><input type="checkbox" data-check-key="ws1"><span><strong>No duplicate paper:</strong> Confirmed our GitHub claim shows <code class="inline">confirmed</code> status.</span></label></li>
+            <li><label><input type="checkbox" data-check-key="ws2"><span><strong>Novel dataset run:</strong> Tested with external/own data (not just clicking "Load Example").</span></label></li>
+            <li><label><input type="checkbox" data-check-key="ws3"><span><strong>Critical evaluation:</strong> Documented at least 2 real limitations and 1 alternative tool/pipeline.</span></label></li>
+            <li><label><input type="checkbox" data-check-key="ws4"><span><strong>Data privacy check:</strong> Evaluated whether clinical/identifiable data can safely be uploaded.</span></label></li>
+            <li><label><input type="checkbox" data-check-key="ws5"><span><strong>Rehearsed timing:</strong> Slides fit cleanly inside <strong>15 minutes</strong> (with backup screenshots if server lags).</span></label></li>
+          </ul>
+        </div>
+
+        <div class="timer-box">
+          <div style="font-family:var(--font-mono);font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;color:#5EEAD4;" id="timerPhaseLabel">Presentation Day Classroom Timer · Oral Talk (15:00)</div>
+          <div class="timer-clock" id="timerClock">15:00</div>
+          <div class="timer-bar"><div class="timer-fill" id="timerFill"></div></div>
+          <div style="display:flex;gap:0.45rem;flex-wrap:wrap;justify-content:center;">
+            <button class="cta-btn primary" id="tStart" type="button">Start</button>
+            <button class="cta-btn" id="tPause" type="button">Pause</button>
+            <button class="cta-btn" id="tTalk" type="button">Oral Talk (15m)</button>
+            <button class="cta-btn" id="tDisc" type="button">Discussion (15m)</button>
+          </div>
+          <div style="font-size:0.75rem;color:#94A3B8;">Turns amber at 2 min remaining &middot; soft chime at 00:00</div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <div>BHS 2027 (18th Edition) &middot; Escola de Medicina, Universidade do Minho &middot; Coordinators: Nuno S. Osório &amp; Bruno Costa</div>
+    <div>
+      <a href="https://github.com/nunososorio/bhs2027" target="_blank" rel="noopener">GitHub Repo</a> &middot;
+      <a href="welcome.html">Welcome Deck</a> &middot;
+      <a href="https://nunososorio.github.io/omics/">Omics Explorer</a> &middot;
+      <a href="https://nunososorio.github.io/">Catalog</a>
+    </div>
+  </div>
+</footer>
+<script src="assets/bhs.js"></script>
+<script>
+(() => {
+  const REPO = "nunososorio/bhs2027";
+  const bodyEl = document.getElementById("claimsBody");
+  const msgEl = document.getElementById("claimStatusMsg");
+  const searchEl = document.getElementById("claimSearch");
+  let allClaims = [];
+
+  function esc(s) {
+    return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+
+  function parseField(md, heading) {
+    const re = new RegExp("###\\s*" + heading + "\\s*\\r?\\n+([\\s\\S]*?)(?=\\r?\\n###\\s|$)", "i");
+    const m = (md || "").match(re);
+    return m ? m[1].trim() : "";
+  }
+
+  function renderClaims() {
+    const q = searchEl.value.trim().toLowerCase();
+    const list = allClaims.filter(c => {
+      if (!q) return true;
+      return `${c.server} ${c.team} ${c.members} ${c.nar}`.toLowerCase().includes(q);
+    });
+
+    if (!allClaims.length) {
+      bodyEl.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:1.6rem;color:var(--ink-muted);">No teams registered yet for BHS 2027 — click <strong>+ Claim a Web Server</strong> above to be the first!</td></tr>`;
+      return;
+    }
+    if (!list.length) {
+      bodyEl.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:1.4rem;color:var(--ok);font-weight:600;">No existing team has claimed "${esc(searchEl.value)}" yet — looks available!</td></tr>`;
+      return;
+    }
+
+    bodyEl.innerHTML = list.map(c => {
+      const badge = c.isDup
+        ? `<span class="status-pill st-dup">Duplicate</span>`
+        : c.isConfirmed
+          ? `<span class="status-pill st-ok">Confirmed</span>`
+          : `<span class="status-pill st-pend">Registered</span>`;
+      const narLink = c.nar && /^https?:\/\//i.test(c.nar) ? `<a href="${esc(c.nar)}" target="_blank" rel="noopener" style="color:var(--accent);">NAR Paper &#8599;</a>` : "";
+      const srvLink = c.srvUrl && /^https?:\/\//i.test(c.srvUrl) ? `<a href="${esc(c.srvUrl)}" target="_blank" rel="noopener" style="color:var(--accent);">Server &#8599;</a>` : "";
+      return `
+        <tr>
+          <td>${badge}</td>
+          <td><strong>${esc(c.server || c.title)}</strong></td>
+          <td><strong>${esc(c.team || "—")}</strong><div style="font-size:0.74rem;color:var(--ink-faint);">${esc(c.track)}</div></td>
+          <td style="font-size:0.8rem;color:var(--ink-muted);white-space:pre-line;">${esc(c.members || "—")}</td>
+          <td style="white-space:nowrap;font-size:0.78rem;display:flex;gap:0.55rem;flex-wrap:wrap;">
+            ${narLink} ${srvLink}
+            <a href="${esc(c.issueUrl)}" target="_blank" rel="noopener" style="color:var(--ink-faint);">#${c.number}</a>
+          </td>
+        </tr>
+      `;
+    }).join("");
+  }
+
+  async function loadClaims() {
+    msgEl.textContent = "Fetching live registrations from GitHub...";
+    try {
+      const res = await fetch(`https://api.github.com/repos/${REPO}/issues?labels=webserver-claim&state=open&per_page=100`, { cache: "no-store" });
+      if (!res.ok) throw new Error(`GitHub API HTTP ${res.status}`);
+      const issues = await res.json();
+      allClaims = issues
+        .filter(i => !i.pull_request)
+        .map(i => {
+          const labels = (i.labels || []).map(l => l.name);
+          return {
+            number: i.number,
+            title: i.title,
+            issueUrl: i.html_url,
+            team: parseField(i.body, "Team Name"),
+            track: parseField(i.body, "Degree Track"),
+            members: parseField(i.body, "Team Members \\(4–5 members\\)") || parseField(i.body, "Team Members"),
+            server: parseField(i.body, "Web Server Name"),
+            nar: parseField(i.body, "NAR Paper URL or DOI"),
+            srvUrl: parseField(i.body, "Live Web Server URL"),
+            isDup: labels.includes("duplicate-claim"),
+            isConfirmed: labels.includes("confirmed")
+          };
+        });
+      msgEl.textContent = `${allClaims.length} team(s) registered live`;
+      renderClaims();
+    } catch (err) {
+      msgEl.textContent = `Could not reach GitHub API (${err.message}). View directly on GitHub Issues.`;
+      bodyEl.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:1.4rem;"><a class="btn" href="https://github.com/${REPO}/issues?q=is%3Aopen+label%3Awebserver-claim" target="_blank" rel="noopener">View Claimed Papers on GitHub Issues &#8599;</a></td></tr>`;
+    }
+  }
+
+  searchEl.addEventListener("input", renderClaims);
+  document.getElementById("btnRefreshClaims").addEventListener("click", loadClaims);
+  loadClaims();
+
+  // ===== 15+15 MIN CLASSROOM TIMER =====
+  let totalSec = 15 * 60;
+  let remaining = totalSec;
+  let timerId = null;
+  const clockEl = document.getElementById("timerClock");
+  const fillEl = document.getElementById("timerFill");
+  const phaseEl = document.getElementById("timerPhaseLabel");
+
+  function beep() {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = 660;
+      gain.gain.setValueAtTime(0.18, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.65);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(); osc.stop(ctx.currentTime + 0.65);
+    } catch (_) {}
+  }
+
+  function paintTimer() {
+    const abs = Math.abs(remaining);
+    const m = String(Math.floor(abs / 60)).padStart(2, "0");
+    const s = String(abs % 60).padStart(2, "0");
+    clockEl.textContent = (remaining < 0 ? "-" : "") + `${m}:${s}`;
+    clockEl.className = "timer-clock" + (remaining <= 0 ? " over" : remaining <= 120 ? " warn" : "");
+    const pct = Math.min(100, Math.max(0, ((totalSec - remaining) / totalSec) * 100));
+    fillEl.style.width = `${pct}%`;
+  }
+
+  function resetPhase(mins, label) {
+    clearInterval(timerId); timerId = null;
+    totalSec = mins * 60;
+    remaining = totalSec;
+    phaseEl.textContent = label;
+    paintTimer();
+  }
+
+  document.getElementById("tStart").addEventListener("click", () => {
+    if (timerId) return;
+    timerId = setInterval(() => {
+      remaining -= 1;
+      if (remaining === 0) beep();
+      paintTimer();
+    }, 1000);
+  });
+  document.getElementById("tPause").addEventListener("click", () => { clearInterval(timerId); timerId = null; });
+  document.getElementById("tTalk").addEventListener("click", () => resetPhase(15, "Presentation Day Classroom Timer · Oral Talk (15:00)"));
+  document.getElementById("tDisc").addEventListener("click", () => resetPhase(15, "Presentation Day Classroom Timer · Discussion & Q&A (15:00)"));
+  paintTimer();
+})();
+</script>
+</body>
+</html>

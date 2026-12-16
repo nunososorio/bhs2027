@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sequences &amp; Web Servers · BHS 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/bhs.css">
+<style>
+  textarea.seq-box {
+    width: 100%;
+    min-height: 150px;
+    padding: 0.8rem 0.9rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--rule-strong);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    line-height: 1.5;
+    resize: vertical;
+  }
+  .phred-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    margin-top: 0.75rem;
+    font-family: var(--font-mono);
+  }
+  .base-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 24px;
+    padding: 0.25rem 0.18rem;
+    border-radius: 5px;
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+  .q-high { background: var(--ok-soft); color: var(--ok); border: 1px solid rgba(16,185,129,0.35); }
+  .q-mid { background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(245,158,11,0.35); }
+  .q-low { background: var(--err-soft); color: var(--err); border: 1px solid rgba(239,68,68,0.35); }
+  .q-val { font-size: 0.62rem; font-weight: 500; opacity: 0.85; }
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <div class="wrap topnav-inner">
+    <a class="nav-brand" href="index.html">
+      <span class="brand-badge">BHS 2027</span>
+      <span>Bioinformatics</span>
+    </a>
+    <div class="nav-links">
+        <a href="index.html" class="">Overview</a>
+        <a href="welcome.html" class="">Welcome Slides</a>
+        <a href="linux-ai.html" class="">Linux & AI</a>
+        <a href="sequences-webservers.html" class="active">Sequences</a>
+        <a href="webserver-project.html" class="">Web Server Project</a>
+        <a href="omics-python.html" class="">Omics & Python</a>
+        <a href="practice-quiz.html" class="">Quiz</a>
+    </div>
+    <div class="nav-right">
+      <button class="nav-btn" id="qrBtn" type="button" title="Project QR code for this page">QR</button>
+      <a class="nav-btn" href="https://nunososorio.github.io/" title="Back to Main Catalog">&larr; Catalog</a>
+      <button class="nav-btn" id="themeToggle" type="button">Dark</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Module 2 &middot; Day 3</div>
+    <h1>Biological Sequences, Databases &amp; Web Servers</h1>
+    <p class="lead">
+      Decode FASTA/FASTQ formats and Phred quality scores in real time, explore reference biological databases, and structure your group NAR Web Server presentation.
+    </p>
+    <div class="hero-pills">
+      <a class="cta-btn primary" href="#fastq-lab">Interactive FASTQ / Phred Lab</a>
+      <a class="cta-btn" href="webserver-project.html">NAR Web Server Project Rubric</a>
+      <a class="cta-btn" href="https://nunososorio.github.io/tb.html" target="_blank" rel="noopener">M. tuberculosis Variant Tutorial &#8599;</a>
+    </div>
+  </div>
+</header>
+
+<main class="content">
+  <div class="wrap">
+
+    <section class="block" id="fastq-lab">
+      <div class="block-head">
+        <h2>Interactive FASTA / FASTQ &amp; Phred-33 Quality Inspector</h2>
+        <span class="block-tag">Runs 100% locally in browser</span>
+      </div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.6rem;">
+          <span style="font-size:0.84rem;color:var(--ink-muted);">Paste a FASTQ record (4 lines) or FASTA sequence below:</span>
+          <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+            <button class="btn" id="btnSampleFastq" type="button">Load Sample FASTQ</button>
+            <button class="btn" id="btnSampleFasta" type="button">Load Sample FASTA</button>
+            <button class="btn primary" id="btnAnalyzeSeq" type="button">Inspect Sequence</button>
+          </div>
+        </div>
+        <textarea class="seq-box" id="seqInput">@SIM_READ_001 length=44
+ATGGCTAGCGTACGATCGATGCTAGCTAGCATCGATCGTAGCTA
++
+IIIIIIIIIIHHHHHGGGGGFFFFEEEDDDCCBB@@;;5522!!
+</textarea>
+        <div class="grid-4" style="margin-top:0.9rem;" id="seqMetrics">
+          <div class="card" style="padding:0.75rem 0.9rem;box-shadow:none;background:var(--surface-subtle);">
+            <div style="font-size:0.68rem;font-weight:700;text-transform:uppercase;color:var(--ink-faint);">Format &amp; Length</div>
+            <div id="mLen" style="font-family:var(--font-serif);font-size:1.25rem;font-weight:700;">—</div>
+          </div>
+          <div class="card" style="padding:0.75rem 0.9rem;box-shadow:none;background:var(--surface-subtle);">
+            <div style="font-size:0.68rem;font-weight:700;text-transform:uppercase;color:var(--ink-faint);">GC Content</div>
+            <div id="mGc" style="font-family:var(--font-serif);font-size:1.25rem;font-weight:700;">—</div>
+          </div>
+          <div class="card" style="padding:0.75rem 0.9rem;box-shadow:none;background:var(--surface-subtle);">
+            <div style="font-size:0.68rem;font-weight:700;text-transform:uppercase;color:var(--ink-faint);">Mean Phred Q</div>
+            <div id="mMeanQ" style="font-family:var(--font-serif);font-size:1.25rem;font-weight:700;">—</div>
+          </div>
+          <div class="card" style="padding:0.75rem 0.9rem;box-shadow:none;background:var(--surface-subtle);">
+            <div style="font-size:0.68rem;font-weight:700;text-transform:uppercase;color:var(--ink-faint);">Bases Q &ge; 30</div>
+            <div id="mQ30" style="font-family:var(--font-serif);font-size:1.25rem;font-weight:700;">—</div>
+          </div>
+        </div>
+        <div id="revCompOut" style="margin-top:0.8rem;font-size:0.8rem;color:var(--ink-muted);word-break:break-all;"></div>
+        <div id="phredStrip" class="phred-strip"></div>
+        <p style="font-size:0.76rem;color:var(--ink-faint);margin-top:0.7rem;">
+          Phred-33 formula: <code class="inline">Q = ASCII(char) - 33</code>, error probability <code class="inline">P = 10^(-Q/10)</code>. Green: Q &ge; 30 (&le;0.1% error) &middot; Amber: Q 20–29 &middot; Red: Q &lt; 20.
+        </p>
+      </div>
+    </section>
+
+    <section class="block" id="nar-project">
+      <div class="block-head">
+        <h2>NAR Web Server Group Presentation (2027 Edition)</h2>
+        <span class="block-tag">Nucleic Acids Research · Web Server Issue</span>
+      </div>
+      <div class="grid-2">
+        <div class="card accent-top c-amber">
+          <span class="kicker">Project Workflow</span>
+          <h3>How to Evaluate a Bioinformatics Web Server</h3>
+          <ol style="margin:0.75rem 0 0 1.2rem;font-size:0.88rem;color:var(--ink-muted);display:grid;gap:0.45rem;">
+            <li><strong>Select a recent NAR Web Server paper</strong> (2025–2026 issue) assigned to your group.</li>
+            <li><strong>Biological Problem:</strong> Define the exact research bottleneck the server solves and its target users.</li>
+            <li><strong>Live or Reproducible Demo:</strong> Run both the provided example dataset and a modified/real test case.</li>
+            <li><strong>Critical Audit:</strong> Check data privacy (clinical/patient data?), uptime, documentation, export formats, and versioned code availability.</li>
+            <li><strong>Peer Q&amp;A:</strong> Compare it against at least one alternative tool or local Python/R workflow.</li>
+          </ol>
+        </div>
+
+        <div class="card accent-top c-teal">
+          <span class="kicker">Core Reference Databases</span>
+          <h3>Essential Portals for Health Sciences</h3>
+          <div style="display:grid;gap:0.5rem;margin-top:0.75rem;">
+            <a class="btn" href="https://www.ncbi.nlm.nih.gov/" target="_blank" rel="noopener" style="justify-content:space-between;"><span><strong>NCBI</strong> (PubMed, GenBank, SRA, BLAST)</span><span>ncbi.nlm.nih.gov &#8599;</span></a>
+            <a class="btn" href="https://www.ensembl.org/" target="_blank" rel="noopener" style="justify-content:space-between;"><span><strong>Ensembl</strong> (Genome Browser &amp; VEP)</span><span>ensembl.org &#8599;</span></a>
+            <a class="btn" href="https://www.uniprot.org/" target="_blank" rel="noopener" style="justify-content:space-between;"><span><strong>UniProt</strong> (Protein Sequences &amp; Function)</span><span>uniprot.org &#8599;</span></a>
+            <a class="btn" href="https://portal.gdc.cancer.gov/" target="_blank" rel="noopener" style="justify-content:space-between;"><span><strong>TCGA / GDC Portal</strong> (Cancer Genomics)</span><span>portal.gdc.cancer.gov &#8599;</span></a>
+            <a class="btn" href="https://usegalaxy.eu/" target="_blank" rel="noopener" style="justify-content:space-between;"><span><strong>Galaxy Europe</strong> (Browser Workflows)</span><span>usegalaxy.eu &#8599;</span></a>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:1.1rem;display:flex;gap:0.65rem;flex-wrap:wrap;">
+        <a class="btn" href="linux-ai.html">&larr; Previous: Linux &amp; AI</a>
+        <a class="btn primary" href="omics-python.html">Next: Omics &amp; Python Lab &rarr;</a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <div>BHS 2027 (18th Edition) &middot; Escola de Medicina, Universidade do Minho &middot; Coordinators: Nuno S. Osório &amp; Bruno Costa</div>
+    <div>
+      <a href="https://github.com/nunososorio/bhs2027" target="_blank" rel="noopener">GitHub Repo</a> &middot;
+      <a href="welcome.html">Welcome Deck</a> &middot;
+      <a href="https://nunososorio.github.io/omics/">Omics Explorer</a> &middot;
+      <a href="https://nunososorio.github.io/">Catalog</a>
+    </div>
+  </div>
+</footer>
+<script src="assets/bhs.js"></script>
+<script>
+(() => {
+  const elIn = document.getElementById("seqInput");
+  const elLen = document.getElementById("mLen");
+  const elGc = document.getElementById("mGc");
+  const elMeanQ = document.getElementById("mMeanQ");
+  const elQ30 = document.getElementById("mQ30");
+  const elRev = document.getElementById("revCompOut");
+  const elStrip = document.getElementById("phredStrip");
+
+  const SAMPLE_FASTQ = `@SIM_READ_001 length=44
+ATGGCTAGCGTACGATCGATGCTAGCTAGCATCGATCGTAGCTA
++
+IIIIIIIIIIHHHHHGGGGGFFFFEEEDDDCCBB@@;;5522!!`;
+
+  const SAMPLE_FASTA = `>BRCA1_fragment_demo Homo sapiens
+ATGGATTTATCTGCTCTTCGCGTTGAAGAAGTACAAAATGTCATTAATGCTATGCAGAAAATCTTAGAGTGTCCC`;
+
+  const COMP = { A:"T", T:"A", C:"G", G:"C", N:"N", a:"t", t:"a", c:"g", g:"c", n:"n" };
+
+  function inspect() {
+    const lines = elIn.value.trim().split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+    if (!lines.length) return;
+    let fmt = "Plain", seq = "", qual = "";
+    if (lines[0].startsWith("@") && lines.length >= 4 && lines[2].startsWith("+")) {
+      fmt = "FASTQ";
+      seq = lines[1].toUpperCase();
+      qual = lines[3];
+    } else if (lines[0].startsWith(">")) {
+      fmt = "FASTA";
+      seq = lines.slice(1).join("").toUpperCase();
+    } else {
+      seq = lines.join("").toUpperCase();
+    }
+
+    const clean = seq.replace(/[^ACGTN]/g, "");
+    const gc = clean.length ? ((clean.match(/[GC]/g) || []).length / clean.length * 100) : 0;
+    const revComp = clean.split("").reverse().map((b) => COMP[b] || "N").join("");
+
+    elLen.textContent = `${fmt} · ${clean.length} bp`;
+    elGc.textContent = `${gc.toFixed(1)}%`;
+    elRev.innerHTML = `<strong>Reverse complement (5'&rarr;3'):</strong> <code class="inline">${revComp}</code>`;
+
+    if (qual && qual.length === seq.length) {
+      const qs = Array.from(qual).map((ch) => Math.max(0, ch.charCodeAt(0) - 33));
+      const mean = qs.reduce((a, b) => a + b, 0) / qs.length;
+      const q30 = qs.filter((q) => q >= 30).length;
+      elMeanQ.textContent = `Q${mean.toFixed(1)}`;
+      elQ30.textContent = `${(q30 / qs.length * 100).toFixed(0)}% (${q30}/${qs.length})`;
+      elStrip.innerHTML = qs.slice(0, 120).map((q, i) => {
+        const cls = q >= 30 ? "q-high" : q >= 20 ? "q-mid" : "q-low";
+        const base = seq[i] || "?";
+        return `<span class="base-cell ${cls}" title="Pos ${i+1}: ${base} | Phred Q=${q}"><span>${base}</span><span class="q-val">${q}</span></span>`;
+      }).join("");
+    } else {
+      elMeanQ.textContent = "N/A";
+      elQ30.textContent = fmt === "FASTA" ? "No quality line" : "Length mismatch";
+      elStrip.innerHTML = "";
+    }
+  }
+
+  document.getElementById("btnSampleFastq").addEventListener("click", () => { elIn.value = SAMPLE_FASTQ; inspect(); });
+  document.getElementById("btnSampleFasta").addEventListener("click", () => { elIn.value = SAMPLE_FASTA; inspect(); });
+  document.getElementById("btnAnalyzeSeq").addEventListener("click", inspect);
+  inspect();
+})();
+</script>
+</body>
+</html>

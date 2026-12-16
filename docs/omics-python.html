@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Omics Explorer &amp; Python Cloud Lab · BHS 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/bhs.css">
+</head>
+<body>
+<nav class="topnav">
+  <div class="wrap topnav-inner">
+    <a class="nav-brand" href="index.html">
+      <span class="brand-badge">BHS 2027</span>
+      <span>Bioinformatics</span>
+    </a>
+    <div class="nav-links">
+        <a href="index.html" class="">Overview</a>
+        <a href="welcome.html" class="">Welcome Slides</a>
+        <a href="linux-ai.html" class="">Linux & AI</a>
+        <a href="sequences-webservers.html" class="">Sequences</a>
+        <a href="webserver-project.html" class="">Web Server Project</a>
+        <a href="omics-python.html" class="active">Omics & Python</a>
+        <a href="practice-quiz.html" class="">Quiz</a>
+    </div>
+    <div class="nav-right">
+      <button class="nav-btn" id="qrBtn" type="button" title="Project QR code for this page">QR</button>
+      <a class="nav-btn" href="https://nunososorio.github.io/" title="Back to Main Catalog">&larr; Catalog</a>
+      <button class="nav-btn" id="themeToggle" type="button">Dark</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Module 3 &middot; Days 4–5 &middot; Live Classroom Integration</div>
+    <h1>Omics Literature Trends, Cloud &amp; Python</h1>
+    <p class="lead">
+      Analyze the exponential growth of omics science directly inside the browser using the upgraded <code style="color:#5EEAD4;">nunososorio.github.io/omics/</code> explorer, then transition seamlessly into Google Colab notebooks for Pandas, Scanpy/AnnData, and dimensionality reduction.
+    </p>
+    <div class="hero-pills">
+      <a class="cta-btn primary" href="https://nunososorio.github.io/omics/" target="_blank" rel="noopener">Open /omics/ Fullscreen &#8599;</a>
+      <a class="cta-btn" href="#colab-hub">Jump to Colab Notebooks</a>
+      <a class="cta-btn" href="https://nunososorio.github.io/dr/" target="_blank" rel="noopener">Dimensionality Reduction (/dr/) &#8599;</a>
+    </div>
+  </div>
+</header>
+
+<main class="content">
+  <div class="wrap">
+
+    <section class="block">
+      <div class="block-head">
+        <h2>Live Interactive Tool · Omics Article Trends in PubMed</h2>
+        <span class="block-tag">Embedded from nunososorio.github.io/omics/</span>
+      </div>
+
+      <iframe class="embed-frame" src="https://nunososorio.github.io/omics/" title="Omics Article Trends in PubMed" loading="lazy"></iframe>
+
+      <div class="grid-3" style="margin-top:1.1rem;">
+        <div class="card accent-left c-teal">
+          <span class="kicker">Class Task A</span>
+          <h3>Measure the Inflection</h3>
+          <p>Toggle <strong>Logarithmic</strong> scale on the chart above. Identify the approximate years where <em>genomics</em> and <em>transcriptomics</em> accelerate sharply and link each jump to a sequencing technology milestone.</p>
+        </div>
+        <div class="card accent-left c-blue">
+          <span class="kicker">Class Task B</span>
+          <h3>Query Your Own Frontier</h3>
+          <p>In the <strong>Live PubMed Query</strong> sidebar, add <code class="inline">single-cell</code>, <code class="inline">spatial transcriptomics</code>, and one disease keyword from your thesis or clinical area. Compare their slopes up to 2026.</p>
+        </div>
+        <div class="card accent-left c-crimson">
+          <span class="kicker">Class Task C</span>
+          <h3>Export &rarr; Pandas</h3>
+          <p>Click <strong>Export CSV</strong> in the explorer above, upload the file to Google Colab (Notebook 03 below), and compute each field's 5-year growth rate with Python &amp; Pandas.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="colab-hub">
+      <div class="block-head">
+        <h2>Curated Google Colab Notebooks (1-Click Launch)</h2>
+        <span class="block-tag">Hosted in github.com/nunososorio/bhs2027/notebooks</span>
+      </div>
+      <div class="grid-2">
+        <div class="card accent-top c-blue">
+          <span class="kicker">Notebook 01 &middot; AI Agents</span>
+          <h3>AI Agents &amp; Bioinformatics Workflows</h3>
+          <p>Hands-on exploration of agentic coding patterns and verification steps adapted from BHS 2026.</p>
+          <div class="card-foot">
+            <a class="btn colab" href="https://colab.research.google.com/github/nunososorio/bhs2027/blob/main/notebooks/01_ai_agents_bioinformatics.ipynb" target="_blank" rel="noopener">Open in Colab &#8599;</a>
+            <a class="btn" href="https://github.com/nunososorio/bhs2027/blob/main/notebooks/01_ai_agents_bioinformatics.ipynb" target="_blank" rel="noopener">View on GitHub</a>
+          </div>
+        </div>
+
+        <div class="card accent-top c-teal">
+          <span class="kicker">Notebook 02 &middot; Python Basics</span>
+          <h3>Python Fundamentals for Health Sciences</h3>
+          <p>Core variables, lists, dictionaries, loops, and functions framed around biological sequences and clinical tables.</p>
+          <div class="card-foot">
+            <a class="btn colab" href="https://colab.research.google.com/github/nunososorio/bhs2027/blob/main/notebooks/02_python_fundamentals.ipynb" target="_blank" rel="noopener">Open in Colab &#8599;</a>
+            <a class="btn" href="https://github.com/nunososorio/bhs2027/blob/main/notebooks/02_python_fundamentals.ipynb" target="_blank" rel="noopener">View on GitHub</a>
+          </div>
+        </div>
+
+        <div class="card accent-top c-teal">
+          <span class="kicker">Notebook 03 &middot; Data Structures</span>
+          <h3>Tabular Omics Data with Pandas</h3>
+          <p>Loading CSV/TSV datasets (including your exported PubMed omics CSV), filtering, grouping, and summary plots.</p>
+          <div class="card-foot">
+            <a class="btn colab" href="https://colab.research.google.com/github/nunososorio/bhs2027/blob/main/notebooks/03_pandas_data_structures.ipynb" target="_blank" rel="noopener">Open in Colab &#8599;</a>
+            <a class="btn" href="https://github.com/nunososorio/bhs2027/blob/main/notebooks/03_pandas_data_structures.ipynb" target="_blank" rel="noopener">View on GitHub</a>
+          </div>
+        </div>
+
+        <div class="card accent-top c-amber">
+          <span class="kicker">Notebook 04 &middot; Single-Cell</span>
+          <h3>Introduction to Scanpy &amp; AnnData</h3>
+          <p>Understanding multi-dimensional single-cell matrices (<code class="inline">obs</code>, <code class="inline">var</code>, <code class="inline">X</code>) and quality-control workflows.</p>
+          <div class="card-foot">
+            <a class="btn colab" href="https://colab.research.google.com/github/nunososorio/bhs2027/blob/main/notebooks/04_scanpy_anndata_intro.ipynb" target="_blank" rel="noopener">Open in Colab &#8599;</a>
+            <a class="btn" href="https://github.com/nunososorio/bhs2027/blob/main/notebooks/04_scanpy_anndata_intro.ipynb" target="_blank" rel="noopener">View on GitHub</a>
+          </div>
+        </div>
+
+        <div class="card accent-top c-crimson">
+          <span class="kicker">Notebook 05 &middot; Guided Lab</span>
+          <h3>Hands-On Data Structures Lab (Students)</h3>
+          <p>Structured exercises combining Pandas manipulation and single-cell data exploration.</p>
+          <div class="card-foot">
+            <a class="btn colab" href="https://colab.research.google.com/github/nunososorio/bhs2027/blob/main/notebooks/05_hands_on_bioinfo_lab.ipynb" target="_blank" rel="noopener">Open in Colab &#8599;</a>
+            <a class="btn" href="https://github.com/nunososorio/bhs2027/blob/main/notebooks/05_hands_on_bioinfo_lab.ipynb" target="_blank" rel="noopener">View on GitHub</a>
+          </div>
+        </div>
+
+        <div class="card accent-top c-blue">
+          <span class="kicker">Notebooks 06–07 &middot; Practical Classes</span>
+          <h3>Practical Classes I &amp; II (NSO)</h3>
+          <p>Applied bioinformatics analysis workflows and plotting exercises for health sciences cohorts.</p>
+          <div class="card-foot">
+            <a class="btn colab" href="https://colab.research.google.com/github/nunososorio/bhs2027/blob/main/notebooks/06_practical_class_I.ipynb" target="_blank" rel="noopener">Class I &#8599;</a>
+            <a class="btn colab" href="https://colab.research.google.com/github/nunososorio/bhs2027/blob/main/notebooks/07_practical_class_II.ipynb" target="_blank" rel="noopener">Class II &#8599;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-head">
+        <h2>Reference Cheat Sheets &amp; Interactive Bridges</h2>
+      </div>
+      <div class="grid-3">
+        <a class="card card-link c-teal" href="https://nunososorio.github.io/dr/" target="_blank" rel="noopener">
+          <div><span class="kicker">Interactive Tutorial</span><h3>Dimensionality Reduction</h3><p>Build intuition for PCA, t-SNE, and UMAP on high-dimensional omics matrices.</p></div>
+          <div class="card-foot"><span>nunososorio.github.io/dr/</span><span>Open &#8599;</span></div>
+        </a>
+        <a class="card card-link c-blue" href="https://nunososorio.github.io/python.html" target="_blank" rel="noopener">
+          <div><span class="kicker">Cheat Sheet</span><h3>Pandas for Beginners</h3><p>Quick syntax reference for reading tables, filtering rows, groupby, and plotting.</p></div>
+          <div class="card-foot"><span>nunososorio.github.io/python.html</span><span>Open &#8599;</span></div>
+        </a>
+        <a class="card card-link c-amber" href="https://nunososorio.github.io/cellranger/file6.html" target="_blank" rel="noopener">
+          <div><span class="kicker">Real Output</span><h3>10x Cell Ranger QC Report</h3><p>Inspect barcode rank plots, median genes per cell, and sequencing saturation.</p></div>
+          <div class="card-foot"><span>nunososorio.github.io/cellranger/</span><span>Open &#8599;</span></div>
+        </a>
+      </div>
+      <div style="margin-top:1.1rem;display:flex;gap:0.65rem;flex-wrap:wrap;">
+        <a class="btn" href="sequences-webservers.html">&larr; Previous: Sequences &amp; Webservers</a>
+        <a class="btn primary" href="practice-quiz.html">Next: Formative Self-Check Quiz &rarr;</a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <div>BHS 2027 (18th Edition) &middot; Escola de Medicina, Universidade do Minho &middot; Coordinators: Nuno S. Osório &amp; Bruno Costa</div>
+    <div>
+      <a href="https://github.com/nunososorio/bhs2027" target="_blank" rel="noopener">GitHub Repo</a> &middot;
+      <a href="welcome.html">Welcome Deck</a> &middot;
+      <a href="https://nunososorio.github.io/omics/">Omics Explorer</a> &middot;
+      <a href="https://nunososorio.github.io/">Catalog</a>
+    </div>
+  </div>
+</footer>
+<script src="assets/bhs.js"></script>
+</body>
+</html>
