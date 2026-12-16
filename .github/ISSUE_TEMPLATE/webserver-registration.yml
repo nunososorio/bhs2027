@@ -1,42 +1,57 @@
-name: Register Web Server Project Team
-description: Claim a published NAR Vol. 54 Issue W1 (2026) Web Server paper for your BHS 2027 group (4–5 members).
-title: "[WS Claim] <Web Server Name> — <Team Name>"
+name: Register Web Server Project Group
+description: Pick your NAR Vol. 54 Issue W1 (2026) Web Server and list your 4–5 group participants.
+title: "Web Server Claim"
 labels: ["webserver-claim"]
 body:
   - type: markdown
     attributes:
       value: |
-        ### BHS 2027 — Web Server Project Registration
-        1. Best workflow: select your paper on the **[BHS 2027 Web Server Picker](https://nunososorio.github.io/bhs2027/webserver-project.html)** first so availability is checked and the **Web Server Name**, **NAR Paper URL**, and **Live Server URL** are prefilled automatically.
-        2. Official issue: **[NAR Vol. 54, Issue W1 (2026)](https://academic.oup.com/nar/issue/54/W1)** (29 web servers listed).
-        3. **Privacy note:** Because this is a public repository, list team members using **First Name + Last Initial** or **@github-handle** (no student ID numbers or personal emails).
+        ### BHS 2027 — Register Your Web Server Group
+        Just **choose your Web Server** and **list your 4–5 group participants** below, then click **Create**.
+        The paper title, NAR DOI link, live server URL, and issue title are **filled in automatically** by the course bot!
+        *(Tip: Check availability first on the [BHS 2027 Web Server Portal](https://nunososorio.github.io/bhs2027/webserver-project.html). Official issue: [NAR Vol. 54, Issue W1 (2026)](https://academic.oup.com/nar/issue/54/W1) — 46 web servers listed.)*
 
   - type: dropdown
     id: server_name
     attributes:
-      label: Web Server Name
-      description: Choose a published web server from NAR Vol. 54, Issue W1 (2026). Prefilled automatically when launched from the BHS 2027 portal.
+      label: Chosen Web Server
+      description: Select your group's paper from NAR Vol. 54, Issue W1 (2026). Paper & live server URLs are added automatically.
       options:
+        - "AlphaFind v2"
         - "ARTEM server"
         - "Atomic Charge Calculator III"
         - "BilboMD"
+        - "bio.tools"
+        - "Cancer epitope prediction tools and analysis pipelines in CEDAR"
         - "CATVariant"
         - "CB-Dock3"
+        - "ChEA-KG and ChEA-KG-TS"
         - "ChIP-Atlas 2025 update"
         - "ChromoMapperWeb"
+        - "COMMBAT"
         - "Comparative structural analysis of protein complexes with SPICE"
+        - "DAVID"
+        - "DeepCYP"
+        - "DeepKinomeWeb"
         - "DNAviWEB"
+        - "EnzymeMiner 2.0"
         - "FABIAN-variant 2026"
         - "FoldDelay web server"
+        - "Galaxy for accessible, reproducible, and collaborative data a..."
         - "GEAR Genomics"
         - "HERA"
         - "HMMER web server"
+        - "i-gRINN"
+        - "Ligify 2.0"
         - "LiMeNEx"
         - "Microbe Decoder uncovers functional traits of microbes in mic..."
+        - "PEP-EDIT"
         - "PhaBOX2"
         - "PLATE-VS"
+        - "PockFlex"
         - "PrimerWeaver"
         - "PROPTIMUS LIVE"
+        - "ProteinNetworkSight"
         - "PythiaStudio"
         - "RegRegSEA"
         - "RNA motifs, RNA structure, and motif context analyzed by RNAa..."
@@ -45,35 +60,23 @@ body:
         - "SNPnexus"
         - "SPSignal"
         - "SynCraft"
+        - "T2T-Hub"
+        - "TridentSynth"
         - "xBind"
-        - "Other (specify in Notes below)"
+        - "Other (not in list)"
     validations:
       required: true
 
-  - type: input
-    id: nar_url
+  - type: textarea
+    id: members
     attributes:
-      label: NAR Paper URL or DOI
-      description: Auto-prefilled from the BHS 2027 portal (or auto-resolved from the official list if left blank).
-      placeholder: https://doi.org/10.1093/nar/...
-    validations:
-      required: false
-
-  - type: input
-    id: server_url
-    attributes:
-      label: Live Web Server URL
-      description: Auto-prefilled from the paper abstract when available. Please verify it opens in your browser before claiming.
-      placeholder: https://...
-    validations:
-      required: false
-
-  - type: input
-    id: team_name
-    attributes:
-      label: Team Name
-      description: Give your group a short, memorable name.
-      placeholder: e.g., Team Alpha / SeqExplorers
+      label: Group Participants (4–5 members)
+      description: List one student per line using First Name + Last Initial (or @github-handle). Do not include student ID numbers or personal emails.
+      placeholder: |
+        Ana M.
+        João S.
+        Maria R.
+        Tiago F.
     validations:
       required: true
 
@@ -85,27 +88,5 @@ body:
         - Master (MSc)
         - PhD
         - Mixed (Master + PhD)
-    validations:
-      required: true
-
-  - type: textarea
-    id: members
-    attributes:
-      label: Team Members (4–5 members)
-      description: List one member per line using First Name + Last Initial (or @github-handle).
-      placeholder: |
-        Ana M. (@anam)
-        João S.
-        Maria R.
-        Tiago F.
-    validations:
-      required: true
-
-  - type: textarea
-    id: novel_data
-    attributes:
-      label: Planned Novel Dataset (Not from the Tutorial)
-      description: Briefly describe which public database (NCBI, UniProt, TCGA, etc.) or own dataset you plan to test.
-      placeholder: e.g., BRCA1 variants retrieved from ClinVar / UniProt
     validations:
       required: false

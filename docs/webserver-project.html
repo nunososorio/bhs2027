@@ -23,11 +23,10 @@
   .st-dup { background: var(--err-soft); color: var(--err); }
   .st-pend { background: var(--amber-soft); color: var(--amber); }
 
-  /* Picker panel */
   .picker-grid {
     display: grid;
     grid-template-columns: 1.15fr 1fr;
-    gap: 1.15rem;
+    gap: 1.25rem;
     align-items: start;
   }
   .field-label {
@@ -37,28 +36,35 @@
     letter-spacing: 0.05em;
     text-transform: uppercase;
     color: var(--ink-faint);
-    margin-bottom: 0.35rem;
+    margin-bottom: 0.32rem;
   }
   .form-ctrl {
     width: 100%;
-    padding: 0.58rem 0.78rem;
+    padding: 0.55rem 0.75rem;
     border-radius: var(--radius-sm);
     border: 1px solid var(--rule-strong);
     background: var(--bg);
     color: var(--ink);
     font-family: var(--font-sans);
-    font-size: 0.88rem;
+    font-size: 0.87rem;
     outline: none;
   }
   .form-ctrl:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
   select.form-ctrl option:disabled { color: var(--ink-faint); }
+
+  .members-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.55rem;
+  }
+  .members-grid .span-2 { grid-column: span 2; }
 
   .preview-box {
     background: var(--surface-subtle);
     border: 1px solid var(--rule);
     border-left: 4px solid var(--accent);
     border-radius: var(--radius-md);
-    padding: 1rem 1.1rem;
+    padding: 1.05rem 1.15rem;
     display: grid;
     gap: 0.65rem;
   }
@@ -68,12 +74,6 @@
   .preview-row a { color: var(--accent); font-weight: 600; text-decoration: none; }
   .preview-row a:hover { text-decoration: underline; }
 
-  .prefill-mini {
-    display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: 0.65rem;
-    margin-top: 0.25rem;
-  }
   .btn.disabled-link {
     opacity: 0.48;
     pointer-events: none;
@@ -104,7 +104,8 @@
   .timer-fill { height: 100%; background: #14B8A6; width: 0%; transition: width 0.3s linear; }
 
   @media (max-width: 900px) {
-    .picker-grid, .prefill-mini { grid-template-columns: 1fr; }
+    .picker-grid, .members-grid { grid-template-columns: 1fr; }
+    .members-grid .span-2 { grid-column: span 1; }
   }
 </style>
 </head>
@@ -137,11 +138,11 @@
     <div class="eyebrow">Group Capstone &middot; Master 40% &middot; PhD 50%</div>
     <h1>Web Server Project &amp; Live Registry</h1>
     <p class="lead">
-      Form a team of <strong>4–5 members</strong>, select an available article from the <strong>Nucleic Acids Research Web Server Issue</strong> dropdown below (Name, Paper DOI, and Live URL are prefilled automatically), test it on novel data, and claim it directly in this repository.
+      Choose your published web server from the <strong>NAR Vol. 54, Issue W1 (July 2026)</strong> dropdown and enter your <strong>4–5 group participants</strong> below — the paper title, DOI, live server URL, and registration title are filled in automatically.
     </p>
     <div class="hero-pills">
-      <a class="cta-btn primary" href="#picker">Choose &amp; Claim a Web Server &darr;</a>
-      <a class="cta-btn" id="heroNarLink" href="https://academic.oup.com/nar/issue/54/W1" target="_blank" rel="noopener">Browse NAR Web Server Issue &#8599;</a>
+      <a class="cta-btn primary" href="#picker">Register Your Group &darr;</a>
+      <a class="cta-btn" id="heroNarLink" href="https://academic.oup.com/nar/issue/54/W1" target="_blank" rel="noopener">Browse NAR Vol. 54, Issue W1 &#8599;</a>
       <a class="cta-btn" href="#timer">Presentation Timer (15+15 min)</a>
     </div>
   </div>
@@ -160,7 +161,7 @@
         <div class="card accent-top c-amber">
           <span class="kicker">Step 1</span>
           <h3>Choose Team &amp; Server</h3>
-          <p>Form a group of <strong>4–5 members</strong> and pick an unclaimed web server from the official NAR dropdown below.</p>
+          <p>Form a group of <strong>4–5 members</strong> and pick an unclaimed web server from the NAR dropdown below.</p>
         </div>
         <div class="card accent-top c-teal">
           <span class="kicker">Step 2</span>
@@ -180,75 +181,79 @@
       </div>
     </section>
 
-    <!-- INTERACTIVE NAR DROPDOWN PICKER & AUTO-PREFILL -->
+    <!-- SIMPLE 2-STEP REGISTRATION: DROPDOWN + PARTICIPANTS -->
     <section class="block" id="picker">
       <div class="block-head">
-        <h2>1. Choose Your NAR Web Server (Auto-Prefill Registration)</h2>
+        <h2>1. Register Your Group (Dropdown + Participants)</h2>
         <span class="block-tag" id="catalogMeta">Loading NAR Web Server catalog...</span>
       </div>
 
       <div class="card">
         <div class="picker-grid">
-          <div style="display:grid;gap:0.85rem;">
+          <!-- LEFT: PICK SERVER + ENTER NAMES -->
+          <div style="display:grid;gap:0.9rem;">
             <div>
-              <label class="field-label" for="wsFilter">Filter articles by name or topic</label>
-              <input id="wsFilter" class="form-ctrl" type="search" placeholder="e.g., protein, CRISPR, single-cell, microbiome, docking...">
-            </div>
-
-            <div>
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.35rem;">
-                <label class="field-label" for="wsSelect" style="margin:0;">Select a published Web Server article</label>
-                <label style="display:inline-flex;align-items:center;gap:0.35rem;font-size:0.76rem;color:var(--ink-muted);cursor:pointer;">
+              <label class="field-label" for="wsFilter">A. Search &amp; select a published NAR Web Server</label>
+              <input id="wsFilter" class="form-ctrl" type="search" placeholder="Filter by tool name or biological topic (e.g., ARTEM, CRISPR, viral, docking)..." style="margin-bottom:0.45rem;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.3rem;">
+                <span id="pickerStats" style="font-size:0.75rem;color:var(--ink-faint);">Loading articles...</span>
+                <label style="display:inline-flex;align-items:center;gap:0.35rem;font-size:0.75rem;color:var(--ink-muted);cursor:pointer;">
                   <input id="hideTakenToggle" type="checkbox" style="accent-color:var(--accent);"> Hide taken
                 </label>
               </div>
-              <select id="wsSelect" class="form-ctrl" size="9" aria-label="Choose a NAR Web Server">
+              <select id="wsSelect" class="form-ctrl" size="7" aria-label="Choose a NAR Web Server">
                 <option value="">Loading official NAR Web Server list...</option>
               </select>
-              <div id="pickerStats" style="font-size:0.76rem;color:var(--ink-faint);margin-top:0.38rem;"></div>
             </div>
 
-            <div class="prefill-mini">
-              <div>
-                <label class="field-label" for="quickTeam">Team Name (optional prefill)</label>
-                <input id="quickTeam" class="form-ctrl" type="text" placeholder="e.g., SeqExplorers">
-              </div>
-              <div>
-                <label class="field-label" for="quickTrack">Degree Track</label>
-                <select id="quickTrack" class="form-ctrl">
-                  <option value="Master (MSc)">Master (MSc)</option>
-                  <option value="PhD">PhD</option>
-                  <option value="Mixed (Master + PhD)">Mixed (Master + PhD)</option>
+            <div>
+              <label class="field-label">B. Group Participants (4–5 members — First Name + Last Initial)</label>
+              <div class="members-grid">
+                <input class="form-ctrl member-in" type="text" placeholder="Member 1 (e.g. Ana M.)">
+                <input class="form-ctrl member-in" type="text" placeholder="Member 2 (e.g. João S.)">
+                <input class="form-ctrl member-in" type="text" placeholder="Member 3 (e.g. Maria R.)">
+                <input class="form-ctrl member-in" type="text" placeholder="Member 4 (e.g. Tiago F.)">
+                <input class="form-ctrl member-in" type="text" placeholder="Member 5 (optional)">
+                <select id="quickTrack" class="form-ctrl" aria-label="Degree Track">
+                  <option value="Master (MSc)">Track: Master (MSc)</option>
+                  <option value="PhD">Track: PhD</option>
+                  <option value="Mixed (Master + PhD)">Track: Mixed (MSc + PhD)</option>
                 </select>
+              </div>
+              <div style="font-size:0.74rem;color:var(--ink-faint);margin-top:0.3rem;">
+                Privacy note: Use First Name + Last Initial (or @github-handle) — do not enter student ID numbers or personal emails.
               </div>
             </div>
           </div>
 
-          <!-- PREFILLED PREVIEW + CLAIM CTA -->
+          <!-- RIGHT: AUTO-FILLED PREVIEW + 1-CLICK SUBMIT -->
           <div class="preview-box" id="previewBox">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
-              <span class="kicker c-teal" id="previewStatus">Select an Article</span>
+              <span class="kicker c-teal" id="previewStatus">Auto-Filled Details</span>
               <span id="previewPages" style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-faint);"></span>
             </div>
 
-            <h3 id="previewName" style="margin-top:0;font-size:1.22rem;">No web server selected yet</h3>
-            <div class="preview-row" id="previewTitle">Pick any available web server from the dropdown menu on the left to inspect its paper link, live server URL, and launch the prefilled GitHub registration form.</div>
+            <h3 id="previewName" style="margin-top:0;font-size:1.25rem;">Select a web server on the left</h3>
+            <div class="preview-row" id="previewTitle">When you choose a web server from the dropdown, its full paper title, NAR DOI link, and live web server URL appear here automatically — no copy-pasting needed.</div>
 
             <div class="preview-row" id="previewPaperRow" style="display:none;">
-              <strong>NAR Paper URL:</strong> <a id="previewPaperLink" href="#" target="_blank" rel="noopener"></a>
+              <strong>NAR Paper:</strong> <a id="previewPaperLink" href="#" target="_blank" rel="noopener"></a>
             </div>
             <div class="preview-row" id="previewServerRow" style="display:none;">
-              <strong>Live Web Server URL:</strong> <span id="previewServerVal"></span>
+              <strong>Live Web Server:</strong> <span id="previewServerVal"></span>
+            </div>
+            <div class="preview-row" id="previewGroupRow" style="display:none;">
+              <strong>Group (<span id="previewMemberCount">0</span>):</strong> <span id="previewMembersList"></span>
             </div>
 
-            <div style="margin-top:0.35rem;padding-top:0.75rem;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:0.55rem;align-items:center;">
-              <a id="btnClaimSelected" class="btn primary disabled-link" href="#" target="_blank" rel="noopener" style="flex:1;justify-content:center;padding:0.62rem 1rem;font-size:0.86rem;">
-                Select a Web Server to Claim &#8599;
+            <div style="margin-top:0.35rem;padding-top:0.75rem;border-top:1px solid var(--rule);display:grid;gap:0.45rem;">
+              <a id="btnClaimSelected" class="btn primary disabled-link" href="#" target="_blank" rel="noopener" style="justify-content:center;padding:0.68rem 1rem;font-size:0.88rem;">
+                1. Pick a Web Server &amp; Add Names &#8599;
               </a>
+              <p style="font-size:0.74rem;color:var(--ink-faint);margin:0;text-align:center;">
+                Opens GitHub with everything prefilled — just click the green <strong>Create</strong> button!
+              </p>
             </div>
-            <p style="font-size:0.74rem;color:var(--ink-faint);margin:0;">
-              Clicking Claim opens the GitHub registration form with <strong>Web Server Name</strong>, <strong>NAR Paper URL</strong>, and <strong>Live Server URL</strong> already filled in. Just add your 4–5 team members (First Name + Initial) and submit.
-            </p>
           </div>
         </div>
       </div>
@@ -257,16 +262,16 @@
     <!-- LIVE GITHUB ISSUES CLAIMED BOARD -->
     <section class="block" id="registry">
       <div class="block-head">
-        <h2>2. Live Registered Teams &amp; Claimed Web Servers</h2>
+        <h2>2. Live Registered Groups &amp; Claimed Web Servers</h2>
         <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;">
           <button class="btn" id="btnRefreshClaims" type="button">Refresh Live Board</button>
-          <a class="btn" href="https://github.com/nunososorio/bhs2027/issues?q=is%3Aopen+label%3Awebserver-claim" target="_blank" rel="noopener">Open in GitHub Issues &#8599;</a>
+          <a class="btn" href="https://github.com/nunososorio/bhs2027/issues?q=is%3Aopen+label%3Awebserver-claim" target="_blank" rel="noopener">View on GitHub &#8599;</a>
         </div>
       </div>
 
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-bottom:0.9rem;">
-          <input id="claimSearch" type="search" placeholder="Search registered teams or claimed web servers..." style="flex:1 1 260px;max-width:420px;padding:0.5rem 0.75rem;border:1px solid var(--rule-strong);border-radius:8px;background:var(--bg);color:var(--ink);font-size:0.86rem;">
+          <input id="claimSearch" type="search" placeholder="Search registered participants or claimed web servers..." style="flex:1 1 260px;max-width:420px;padding:0.5rem 0.75rem;border:1px solid var(--rule-strong);border-radius:8px;background:var(--bg);color:var(--ink);font-size:0.86rem;">
           <span id="claimStatusMsg" style="font-size:0.8rem;color:var(--ink-muted);">Loading live claims from GitHub...</span>
         </div>
 
@@ -275,10 +280,10 @@
             <thead>
               <tr>
                 <th>Status</th>
-                <th>Web Server</th>
-                <th>Team &amp; Track</th>
-                <th>Members</th>
-                <th>Links</th>
+                <th>Chosen Web Server</th>
+                <th>Group Participants</th>
+                <th>Track</th>
+                <th>Auto-Filled Links</th>
               </tr>
             </thead>
             <tbody id="claimsBody">
@@ -298,7 +303,7 @@
             <span class="block-tag">Saved locally</span>
           </div>
           <ul class="checklist">
-            <li><label><input type="checkbox" data-check-key="ws1"><span><strong>No duplicate paper:</strong> Confirmed our GitHub claim shows <code class="inline">confirmed</code> status.</span></label></li>
+            <li><label><input type="checkbox" data-check-key="ws1"><span><strong>No duplicate paper:</strong> Confirmed our registration shows <code class="inline">confirmed</code> status above.</span></label></li>
             <li><label><input type="checkbox" data-check-key="ws2"><span><strong>Novel dataset run:</strong> Tested with external/own data (not just clicking "Load Example").</span></label></li>
             <li><label><input type="checkbox" data-check-key="ws3"><span><strong>Critical evaluation:</strong> Documented at least 2 real limitations and 1 alternative tool/pipeline.</span></label></li>
             <li><label><input type="checkbox" data-check-key="ws4"><span><strong>Data privacy check:</strong> Evaluated whether clinical/identifiable data can safely be uploaded.</span></label></li>
@@ -349,7 +354,7 @@
   const pickerStats = document.getElementById("pickerStats");
   const catalogMeta = document.getElementById("catalogMeta");
   const heroNarLink = document.getElementById("heroNarLink");
-  const quickTeam = document.getElementById("quickTeam");
+  const memberInputs = Array.from(document.querySelectorAll(".member-in"));
   const quickTrack = document.getElementById("quickTrack");
 
   const previewBox = document.getElementById("previewBox");
@@ -361,12 +366,14 @@
   const previewPaperLink = document.getElementById("previewPaperLink");
   const previewServerRow = document.getElementById("previewServerRow");
   const previewServerVal = document.getElementById("previewServerVal");
+  const previewGroupRow = document.getElementById("previewGroupRow");
+  const previewMemberCount = document.getElementById("previewMemberCount");
+  const previewMembersList = document.getElementById("previewMembersList");
   const btnClaim = document.getElementById("btnClaimSelected");
 
   let catalog = [];
   let allClaims = [];
-  let takenByName = new Map(); // norm(name) -> claim object
-  let takenByUrl = new Map();  // normUrl(url) -> claim object
+  let takenByName = new Map();
   let selectedServer = null;
 
   function esc(s) {
@@ -377,48 +384,61 @@
     return String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
   }
 
-  function normUrl(s) {
-    return String(s || "").toLowerCase().replace(/^https?:\/\//, "").replace(/\/$/, "").trim();
+  function parseField(md, headings) {
+    for (const h of headings) {
+      const re = new RegExp("###\\s*" + h + "\\s*\\r?\\n+([\\s\\S]*?)(?=\\r?\\n###\\s|\\r?\\n---|$)", "i");
+      const m = (md || "").match(re);
+      if (m) {
+        const val = m[1].trim();
+        if (val && !/^_no response_$/i.test(val)) return val;
+      }
+    }
+    return "";
   }
 
-  function parseField(md, heading) {
-    const re = new RegExp("###\\s*" + heading + "\\s*\\r?\\n+([\\s\\S]*?)(?=\\r?\\n###\\s|$)", "i");
-    const m = (md || "").match(re);
-    const val = m ? m[1].trim() : "";
-    return /^_no response_$/i.test(val) ? "" : val;
+  function getEnteredMembers() {
+    return memberInputs.map(i => i.value.trim()).filter(Boolean);
   }
 
   function findClaimForServer(srv) {
     if (!srv) return null;
-    return takenByName.get(norm(srv.name)) || (srv.paper_url ? takenByUrl.get(normUrl(srv.paper_url)) : null) || null;
+    return takenByName.get(norm(srv.name)) || null;
   }
 
-  function buildPrefilledIssueUrl(srv) {
+  function buildPrefilledIssueUrl(srv, members) {
     const params = new URLSearchParams();
     params.set("template", "webserver-registration.yml");
-    const team = quickTeam.value.trim();
-    const track = quickTrack.value;
-    params.set("title", `[WS Claim] ${srv.name} — ${team || "<Team Name>"}`);
+    const shortMembers = members.length <= 3
+      ? members.join(", ")
+      : `${members.slice(0, 2).join(", ")} + ${members.length - 2} more`;
+    params.set("title", shortMembers ? `${srv.name} — ${shortMembers}` : srv.name);
     params.set("server_name", srv.name);
-    if (srv.paper_url) params.set("nar_url", srv.paper_url);
-    if (srv.server_url) params.set("server_url", srv.server_url);
-    if (team) params.set("team_name", team);
-    if (track) params.set("track", track);
+    if (members.length) params.set("members", members.join("\n"));
+    if (quickTrack.value) params.set("track", quickTrack.value);
     return `https://github.com/${REPO}/issues/new?${params.toString()}`;
   }
 
   function renderPreview() {
+    const members = getEnteredMembers();
+    if (members.length) {
+      previewGroupRow.style.display = "block";
+      previewMemberCount.textContent = String(members.length);
+      previewMembersList.textContent = members.join(", ");
+    } else {
+      previewGroupRow.style.display = "none";
+    }
+
     if (!selectedServer) {
       previewBox.classList.remove("taken");
-      previewStatus.textContent = "Select an Article";
+      previewStatus.textContent = "Auto-Filled Details";
       previewStatus.className = "kicker c-teal";
       previewPages.textContent = "";
-      previewName.textContent = "No web server selected yet";
-      previewTitle.textContent = "Pick any available web server from the dropdown menu on the left to inspect its paper link, live server URL, and launch the prefilled GitHub registration form.";
+      previewName.textContent = "Select a web server on the left";
+      previewTitle.textContent = "When you choose a web server from the dropdown, its full paper title, NAR DOI link, and live web server URL appear here automatically — no copy-pasting needed.";
       previewPaperRow.style.display = "none";
       previewServerRow.style.display = "none";
       btnClaim.classList.add("disabled-link");
-      btnClaim.textContent = "Select a Web Server to Claim ↗";
+      btnClaim.textContent = "1. Pick a Web Server & Add Names ↗";
       btnClaim.href = "#";
       return;
     }
@@ -439,25 +459,32 @@
 
     previewServerRow.style.display = "block";
     if (srv.server_url) {
-      previewServerVal.innerHTML = `<a href="${esc(srv.server_url)}" target="_blank" rel="noopener">${esc(srv.server_url)} &#8599;</a> <span style="font-size:0.75rem;color:var(--ok);">(auto-prefilled)</span>`;
+      previewServerVal.innerHTML = `<a href="${esc(srv.server_url)}" target="_blank" rel="noopener">${esc(srv.server_url)} &#8599;</a>`;
     } else {
-      previewServerVal.innerHTML = `<span style="color:var(--ink-faint);">Not listed in abstract — open the NAR paper above to verify the server URL and paste it on GitHub.</span>`;
+      previewServerVal.innerHTML = `<span style="color:var(--ink-faint);">Open the NAR paper above to view the web server link.</span>`;
     }
 
     if (claim) {
       previewBox.classList.add("taken");
-      previewStatus.textContent = `TAKEN · ${claim.team || "#" + claim.number}`;
+      previewStatus.textContent = `TAKEN · #${claim.number}`;
       previewStatus.className = "kicker c-crimson";
       btnClaim.classList.add("disabled-link");
-      btnClaim.textContent = `Already Claimed by ${claim.team || "Another Team"}`;
+      btnClaim.textContent = `Already Claimed (#${claim.number})`;
       btnClaim.href = "#";
+    } else if (members.length === 0) {
+      previewBox.classList.remove("taken");
+      previewStatus.textContent = "Available · Add Group Names";
+      previewStatus.className = "kicker c-amber";
+      btnClaim.classList.remove("disabled-link");
+      btnClaim.textContent = `Claim "${srv.name}" on GitHub ↗`;
+      btnClaim.href = buildPrefilledIssueUrl(srv, members);
     } else {
       previewBox.classList.remove("taken");
-      previewStatus.textContent = "Available to Claim";
+      previewStatus.textContent = "Ready to Submit";
       previewStatus.className = "kicker c-teal";
       btnClaim.classList.remove("disabled-link");
-      btnClaim.textContent = `Register & Claim "${srv.name}" on GitHub ↗`;
-      btnClaim.href = buildPrefilledIssueUrl(srv);
+      btnClaim.textContent = `Submit "${srv.name}" (${members.length} members) ↗`;
+      btnClaim.href = buildPrefilledIssueUrl(srv, members);
     }
   }
 
@@ -492,7 +519,7 @@
         opt.value = s.name;
         const shortSub = s.title.length > 72 ? s.title.slice(0, 70) + "…" : s.title;
         if (claim) {
-          opt.textContent = `[TAKEN · ${claim.team || "#" + claim.number}] ${s.name}`;
+          opt.textContent = `[TAKEN · #${claim.number}] ${s.name}`;
           opt.disabled = true;
         } else {
           opt.textContent = `${s.name} — ${shortSub}`;
@@ -503,7 +530,7 @@
     }
 
     const availTotal = catalog.length - takenTotal;
-    pickerStats.textContent = `Showing ${filtered.length} of ${catalog.length} articles · ${availTotal} available · ${takenTotal} taken`;
+    pickerStats.textContent = `Showing ${filtered.length} of ${catalog.length} web servers · ${availTotal} available · ${takenTotal} taken`;
     renderPreview();
   }
 
@@ -511,36 +538,40 @@
     const q = searchEl.value.trim().toLowerCase();
     const list = allClaims.filter(c => {
       if (!q) return true;
-      return `${c.server} ${c.team} ${c.members} ${c.nar}`.toLowerCase().includes(q);
+      return `${c.server} ${c.members} ${c.track}`.toLowerCase().includes(q);
     });
 
     if (!allClaims.length) {
-      bodyEl.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:1.6rem;color:var(--ink-muted);">No teams registered yet for BHS 2027 — choose a web server in the dropdown above to be the first!</td></tr>`;
+      bodyEl.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:1.6rem;color:var(--ink-muted);">No groups registered yet for BHS 2027 — select a web server and enter your names above to register first!</td></tr>`;
       return;
     }
     if (!list.length) {
-      bodyEl.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:1.4rem;color:var(--ok);font-weight:600;">No registered team matches "${esc(searchEl.value)}".</td></tr>`;
+      bodyEl.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:1.4rem;color:var(--ok);font-weight:600;">No registered group matches "${esc(searchEl.value)}".</td></tr>`;
       return;
     }
 
     bodyEl.innerHTML = list.map(c => {
       const catMatch = catalog.find(s => norm(s.name) === norm(c.server));
-      const narUrl = c.nar || (catMatch ? catMatch.paper_url : "");
-      const srvUrl = c.srvUrl || (catMatch ? catMatch.server_url : "");
+      const narUrl = (catMatch && catMatch.paper_url) || c.nar || "";
+      const srvUrl = (catMatch && catMatch.server_url) || c.srvUrl || "";
+      const fullTitle = catMatch ? catMatch.title : "";
 
       const badge = c.isDup
         ? `<span class="status-pill st-dup">Duplicate</span>`
         : c.isConfirmed
           ? `<span class="status-pill st-ok">Confirmed</span>`
           : `<span class="status-pill st-pend">Registered</span>`;
-      const narLink = narUrl && /^https?:\/\//i.test(narUrl) ? `<a href="${esc(narUrl)}" target="_blank" rel="noopener" style="color:var(--accent);">NAR Paper &#8599;</a>` : "";
-      const srvLink = srvUrl && /^https?:\/\//i.test(srvUrl) ? `<a href="${esc(srvUrl)}" target="_blank" rel="noopener" style="color:var(--accent);">Server &#8599;</a>` : "";
+      const narLink = narUrl && /^https?:\/\//i.test(narUrl) ? `<a href="${esc(narUrl)}" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;">NAR Paper &#8599;</a>` : "";
+      const srvLink = srvUrl && /^https?:\/\//i.test(srvUrl) ? `<a href="${esc(srvUrl)}" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;">Live Server &#8599;</a>` : "";
       return `
         <tr>
           <td>${badge}</td>
-          <td><strong>${esc(c.server || c.title)}</strong></td>
-          <td><strong>${esc(c.team || "—")}</strong><div style="font-size:0.74rem;color:var(--ink-faint);">${esc(c.track)}</div></td>
-          <td style="font-size:0.8rem;color:var(--ink-muted);white-space:pre-line;">${esc(c.members || "—")}</td>
+          <td>
+            <strong>${esc(c.server || c.title)}</strong>
+            ${fullTitle ? `<div style="font-size:0.74rem;color:var(--ink-faint);margin-top:0.15rem;">${esc(fullTitle)}</div>` : ""}
+          </td>
+          <td style="font-size:0.82rem;color:var(--ink-muted);white-space:pre-line;">${esc(c.members || "—")}</td>
+          <td style="font-size:0.8rem;color:var(--ink-faint);white-space:nowrap;">${esc(c.track || "—")}</td>
           <td style="white-space:nowrap;font-size:0.78rem;display:flex;gap:0.55rem;flex-wrap:wrap;">
             ${narLink} ${srvLink}
             <a href="${esc(c.issueUrl)}" target="_blank" rel="noopener" style="color:var(--ink-faint);">#${c.number}</a>
@@ -556,13 +587,13 @@
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const json = await res.json();
       catalog = json.servers || [];
-      catalogMeta.textContent = `${json.label || "NAR Web Server Issue"} · ${catalog.length} articles`;
+      catalogMeta.textContent = `${json.label || "NAR Web Server Issue"} · ${catalog.length} web servers`;
       if (json.issue_url) heroNarLink.href = json.issue_url;
       renderDropdown();
       renderClaims();
     } catch (err) {
-      catalogMeta.textContent = `Catalog not generated yet (${err.message})`;
-      wsSelect.innerHTML = `<option value="" disabled>Run scripts/fetch_nar_webservers.py to populate all NAR articles</option>`;
+      catalogMeta.textContent = `Catalog not loaded (${err.message})`;
+      wsSelect.innerHTML = `<option value="" disabled>Run scripts/fetch_nar_webservers.py to populate NAR articles</option>`;
     }
   }
 
@@ -580,42 +611,38 @@
             number: i.number,
             title: i.title,
             issueUrl: i.html_url,
-            team: parseField(i.body, "Team Name"),
-            track: parseField(i.body, "Degree Track"),
-            members: parseField(i.body, "Team Members \\(4–5 members\\)") || parseField(i.body, "Team Members"),
-            server: parseField(i.body, "Web Server Name"),
-            nar: parseField(i.body, "NAR Paper URL or DOI"),
-            srvUrl: parseField(i.body, "Live Web Server URL"),
+            server: parseField(i.body, ["Chosen Web Server", "Web Server Name"]),
+            members: parseField(i.body, ["Group Participants \\(4–5 members\\)", "Group Participants", "Team Members \\(4–5 members\\)", "Team Members"]),
+            track: parseField(i.body, ["Degree Track"]),
+            nar: parseField(i.body, ["NAR Paper URL or DOI"]),
+            srvUrl: parseField(i.body, ["Live Web Server URL"]),
             isDup: labels.includes("duplicate-claim"),
             isConfirmed: labels.includes("confirmed")
           };
         });
 
       takenByName.clear();
-      takenByUrl.clear();
       allClaims.forEach(c => {
-        if (c.isDup) return; // Don't let duplicate error issues mask the original team
+        if (c.isDup) return;
         if (c.server) takenByName.set(norm(c.server), c);
-        if (c.nar) takenByUrl.set(normUrl(c.nar), c);
       });
 
-      msgEl.textContent = `${allClaims.length} team(s) registered live`;
+      msgEl.textContent = `${allClaims.length} group(s) registered live`;
       renderDropdown();
       renderClaims();
     } catch (err) {
       msgEl.textContent = `Could not reach GitHub API (${err.message}).`;
-      bodyEl.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:1.4rem;"><a class="btn" href="https://github.com/${REPO}/issues?q=is%3Aopen+label%3Awebserver-claim" target="_blank" rel="noopener">View Claimed Papers on GitHub Issues &#8599;</a></td></tr>`;
+      bodyEl.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:1.4rem;"><a class="btn" href="https://github.com/${REPO}/issues?q=is%3Aopen+label%3Awebserver-claim" target="_blank" rel="noopener">View Registered Groups on GitHub &#8599;</a></td></tr>`;
     }
   }
 
   wsSelect.addEventListener("change", () => {
-    const val = wsSelect.value;
-    selectedServer = catalog.find(s => s.name === val) || null;
+    selectedServer = catalog.find(s => s.name === wsSelect.value) || null;
     renderPreview();
   });
   wsFilter.addEventListener("input", renderDropdown);
   hideTakenToggle.addEventListener("change", renderDropdown);
-  quickTeam.addEventListener("input", renderPreview);
+  memberInputs.forEach(inp => inp.addEventListener("input", renderPreview));
   quickTrack.addEventListener("change", renderPreview);
   searchEl.addEventListener("input", renderClaims);
   document.getElementById("btnRefreshClaims").addEventListener("click", loadClaims);

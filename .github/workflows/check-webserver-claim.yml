@@ -1,4 +1,4 @@
-name: Validate Web Server Registration
+name: Auto-Fill & Validate Web Server Claim
 
 on:
   issues:
@@ -15,7 +15,7 @@ jobs:
       - name: Checkout repository catalog
         uses: actions/checkout@v4
 
-      - name: Check for duplicate claims, resolve official NAR links, and verify team size
+      - name: Auto-fill NAR details, clean title, and check duplicates
         uses: actions/github-script@v7
         with:
           script: |
@@ -23,15 +23,26 @@ jobs:
             const issue = context.payload.issue;
             const body = issue.body || "";
 
-            function extractField(heading) {
-              const re = new RegExp(`###\\s*${heading}\\s*\\r?\\n+([\\s\\S]*?)(?=\\r?\\n###\\s|$)`, "i");
-              const m = body.match(re);
-              const val = m ? m[1].trim() : "";
-              return /^_no response_$/i.test(val) ? "" : val;
+            // Prevent infinite loop when this bot updates the issue body/title
+            if (context.eventName === "issues" && context.payload.action === "edited" &&
+                context.actor === "github-actions[bot]") {
+              console.log("Skipping bot's own edit event.");
+              return;
+            }
+
+            function extractField(headings) {
+              for (const h of headings) {
+                const re = new RegExp(`###\\s*${h}\\s*\\r?\\n+([\\s\\S]*?)(?=\\r?\\n###\\s|\\r?\\n---|$)`, "i");
+                const m = body.match(re);
+                if (m) {
+                  const val = m[1].trim();
+                  if (val && !/^_no response_$/i.test(val)) return val;
+                }
+              }
+              return "";
             }
 
             const norm = s => (s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
-            const normUrl = s => (s || "").toLowerCase().replace(/^https?:\/\//, "").replace(/\/$/, "").trim();
 
             let catalog = [];
             try {
@@ -39,24 +50,61 @@ jobs:
               catalog = raw.servers || [];
             } catch (_) {}
 
-            const serverName = extractField("Web Server Name");
-            let narUrl = extractField("NAR Paper URL or DOI");
-            let serverUrl = extractField("Live Web Server URL");
-            const membersRaw = extractField("Team Members \\(4–5 members\\)") || extractField("Team Members");
-            const memberCount = membersRaw
+            const serverName = extractField(["Chosen Web Server", "Web Server Name"]);
+            const membersRaw = extractField([
+              "Group Participants \\(4–5 members\\)",
+              "Group Participants",
+              "Team Members \\(4–5 members\\)",
+              "Team Members"
+            ]);
+            const members = membersRaw
               .split(/\r?\n/)
-              .map(l => l.replace(/^[-*\d.\s]+/, "").trim())
-              .filter(Boolean).length;
+              .map(l => l.replace(/^[-*•\d.\s]+/, "").trim())
+              .filter(Boolean);
 
-            const match = catalog.find(s =>
-              (serverName && norm(s.name) === norm(serverName)) ||
-              (narUrl && s.paper_url && normUrl(s.paper_url) === normUrl(narUrl))
-            );
+            const match = catalog.find(s => serverName && norm(s.name) === norm(serverName));
+
+            // 1. Auto-format a clean, readable Issue Title
+            const shortMembers = members.length <= 3
+              ? members.join(", ")
+              : `${members.slice(0, 2).join(", ")} + ${members.length - 2} more`;
+            const cleanTitle = serverName
+              ? (shortMembers ? `${serverName} — ${shortMembers}` : `${serverName} — Group #${issue.number}`)
+              : issue.title;
+
+            // 2. Auto-fill official NAR Paper & Live Server URLs directly into Issue Body
+            const AUTO_START = "<!-- AUTO_NAR_START -->";
+            const AUTO_END = "<!-- AUTO_NAR_END -->";
+            let newBody = body.replace(new RegExp(`\n*${AUTO_START}[\s\S]*?${AUTO_END}`, "g"), "").trimEnd();
+
             if (match) {
-              if (!narUrl && match.paper_url) narUrl = match.paper_url;
-              if (!serverUrl && match.server_url) serverUrl = match.server_url;
+              const lines = [
+                "",
+                "",
+                AUTO_START,
+                "---",
+                "### Official NAR Paper Details *(auto-filled)*",
+                `- **Web Server:** ${match.name}`,
+                `- **Article Title:** ${match.title}`,
+                match.paper_url ? `- **NAR Paper (DOI):** ${match.paper_url}` : null,
+                match.server_url ? `- **Live Web Server URL:** ${match.server_url}` : "- **Live Web Server URL:** *(check paper abstract/text)*",
+                match.pages ? `- **Pages:** ${match.pages}` : null,
+                AUTO_END
+              ].filter(Boolean);
+              newBody += lines.join("\n");
             }
 
+            if (cleanTitle !== issue.title || newBody !== body) {
+              await github.rest.issues.update({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: issue.number,
+                title: cleanTitle,
+                body: newBody
+              });
+            }
+
+            // 3. Check for duplicates against earlier open claims
             const openIssues = await github.paginate(github.rest.issues.listForRepo, {
               owner: context.repo.owner,
               repo: context.repo.repo,
@@ -70,20 +118,32 @@ jobs:
               if (other.number === issue.number) continue;
               if (other.created_at > issue.created_at) continue;
               const ob = other.body || "";
-              const mName = ob.match(/###\s*Web Server Name\s*\r?\n+([\s\S]*?)(?=\r?\n###\s|$)/i);
-              const mUrl = ob.match(/###\s*NAR Paper URL or DOI\s*\r?\n+([\s\S]*?)(?=\r?\n###\s|$)/i);
+              const mName = ob.match(/###\s*(?:Chosen Web Server|Web Server Name)\s*\r?\n+([\s\S]*?)(?=\r?\n###\s|\r?\n---|$)/i);
               const oName = mName ? mName[1].trim() : "";
-              const oUrl = mUrl ? mUrl[1].trim() : "";
-              if ((serverName && norm(serverName) === norm(oName)) ||
-                  (narUrl && oUrl && !/^_no response_$/i.test(oUrl) && normUrl(narUrl) === normUrl(oUrl))) {
+              if (serverName && norm(serverName) === norm(oName)) {
                 duplicateOf = other;
                 break;
               }
             }
 
+            // Remove stale status labels before setting current status
+            const existingLabels = (issue.labels || []).map(l => l.name);
+            for (const oldLbl of ["confirmed", "duplicate-claim"]) {
+              if (existingLabels.includes(oldLbl)) {
+                try {
+                  await github.rest.issues.removeLabel({
+                    owner: context.repo.owner,
+                    repo: context.repo.repo,
+                    issue_number: issue.number,
+                    name: oldLbl
+                  });
+                } catch (_) {}
+              }
+            }
+
             const notes = [];
             if (duplicateOf) {
-              notes.push(`⚠️ **Duplicate detected:** **${serverName || narUrl}** was already claimed earlier in #${duplicateOf.number}. Please edit this issue to pick an available web server from the [BHS 2027 Web Server Picker](https://nunososorio.github.io/bhs2027/webserver-project.html).`);
+              notes.push(`⚠️ **Duplicate detected:** **${serverName}** was already claimed in #${duplicateOf.number}. Please pick another available web server on the [BHS 2027 Web Server Portal](https://nunososorio.github.io/bhs2027/webserver-project.html).`);
               await github.rest.issues.addLabels({
                 owner: context.repo.owner,
                 repo: context.repo.repo,
@@ -91,7 +151,7 @@ jobs:
                 labels: ["duplicate-claim"]
               });
             } else {
-              notes.push(`✅ **Unique claim confirmed:** **${serverName || "Web Server"}** is now reserved for your team on the live BHS 2027 board.`);
+              notes.push(`✅ **Confirmed:** **${serverName || "Web Server"}** is reserved for your group on the live BHS 2027 board.`);
               await github.rest.issues.addLabels({
                 owner: context.repo.owner,
                 repo: context.repo.repo,
@@ -100,20 +160,16 @@ jobs:
               });
             }
 
-            if (match) {
-              const linkParts = [];
-              if (match.paper_url) linkParts.push(`[NAR Paper](${match.paper_url})`);
-              if (match.server_url) linkParts.push(`[Live Web Server](${match.server_url})`);
-              notes.push(`📄 **Official NAR entry matched:** *${match.title}*` + (linkParts.length ? ` — ${linkParts.join(" · ")}` : ""));
+            if (members.length < 4 || members.length > 5) {
+              notes.push(`ℹ️ **Group size note:** Detected **${members.length}** participant(s). Standard BHS teams have **4–5 members**.`);
             }
 
-            if (memberCount < 4 || memberCount > 5) {
-              notes.push(`ℹ️ **Team size note:** Detected **${memberCount}** member line(s). Standard BHS teams have **4–5 members** — please update if needed or confirm with instructors.`);
+            // Only post a comment on newly opened/reopened issues (avoid spamming on edits unless duplicate)
+            if (context.payload.action !== "edited" || duplicateOf) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: issue.number,
+                body: notes.join("\n\n")
+              });
             }
-
-            await github.rest.issues.createComment({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              issue_number: issue.number,
-              body: notes.join("\n\n")
-            });
