@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/bhs.css?v=4">
+<link rel="stylesheet" href="assets/bhs.css?v=5">
 <style>
   .picker-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.1rem; align-items: start; }
   .members-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; }
@@ -223,6 +223,8 @@
         <div style="margin-top:0.65rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
           <div style="display:flex;gap:0.4rem;flex-wrap:wrap;align-items:center;">
             <a class="btn primary" data-micro-form-link href="#" target="_blank" rel="noopener" style="display:none;">Submit to Teacher Form &#8599;</a>
+            <button class="btn primary" type="button" onclick="window.emailMicroEvidence('me_day1', 'mailto')">Email Instructor</button>
+            <button class="btn" type="button" onclick="window.emailMicroEvidence('me_day1', 'outlook')">UMinho Outlook &#8599;</button>
             <button class="btn" data-copy-micro="me_day1" type="button">Copy Answer</button>
             <button class="btn" type="button" onclick="window.exportMicroEvidencePortfolio()">Export Portfolio (.md)</button>
           </div>
@@ -245,7 +247,7 @@
     </div>
   </div>
 </footer>
-<script src="assets/bhs.js?v=4"></script>
+<script src="assets/bhs.js?v=5"></script>
 <script>
 (() => {
   // Grade simulator

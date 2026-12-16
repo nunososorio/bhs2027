@@ -213,6 +213,46 @@
     });
   });
 
+
+  // Direct Email submission (mailto + UMinho Outlook Web) with standardized subject tag
+  const MICRO_TAGS = {
+    me_day1: { tag: "[BHS2027-ME1]", title: "Class 1 (Feb 8) - Linux Manual Foundations" },
+    me_day2: { tag: "[BHS2027-ME2]", title: "Class 2 (Feb 10) - AI Audit & Role-Play Defense" },
+    me_day3: { tag: "[BHS2027-ME3]", title: "Class 3 (Feb 11) - FASTQ/Phred & Governance" },
+    me_day46: { tag: "[BHS2027-ME4]", title: "Classes 4-6 (Feb 12-17) - Omics & PCA vs UMAP" },
+    me_pres: { tag: "[BHS2027-ME5]", title: "Presentations (Feb 22) - Peer Critique & Synthesis" }
+  };
+
+  window.emailMicroEvidence = (mKey, mode = "mailto") => {
+    const ta = document.querySelector(`textarea[data-micro-key="${mKey}"]`);
+    const text = (ta ? ta.value : "").trim();
+    if (!text) {
+      alert("Write your short AI-free reflection in the box first, then click Email.");
+      ta?.focus();
+      return;
+    }
+    const pw = window.getActivePathway();
+    const meta = MICRO_TAGS[mKey] || { tag: "[BHS2027-ME]", title: mKey };
+    const to = "nosorio@med.uminho.pt";
+    const subject = `${meta.tag} ${meta.title} (${pw.short})`;
+    const body = [
+      `Course: BHS 2027 - ${meta.title}`,
+      `Track: ${pw.label}`,
+      `Date: ${new Date().toISOString().slice(0, 16).replace("T", " ")} UTC`,
+      "",
+      "AI-Free Micro-Evidence:",
+      text
+    ].join("
+");
+
+    if (mode === "outlook") {
+      const url = `https://outlook.office.com/mail/deeplink/compose?to=${encodeURIComponent(to)}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.open(url, "_blank", "noopener");
+    } else {
+      window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    }
+  };
+
   window.exportMicroEvidencePortfolio = () => {
     const pw = window.getActivePathway();
     const lines = [

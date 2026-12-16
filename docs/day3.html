@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/bhs.css?v=4">
+<link rel="stylesheet" href="assets/bhs.css?v=5">
 <style>
   textarea.seq-box { width: 100%; min-height: 115px; padding: 0.7rem 0.85rem; border-radius: var(--radius-sm); border: 1px solid var(--rule-strong); background: var(--bg); color: var(--ink); font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.48; resize: vertical; }
   .phred-strip { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 0.7rem; font-family: var(--font-mono); }
@@ -121,6 +121,8 @@
         <div style="margin-top:0.65rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
           <div style="display:flex;gap:0.4rem;flex-wrap:wrap;align-items:center;">
             <a class="btn primary" data-micro-form-link href="#" target="_blank" rel="noopener" style="display:none;">Submit to Teacher Form &#8599;</a>
+            <button class="btn primary" type="button" onclick="window.emailMicroEvidence('me_day3', 'mailto')">Email Instructor</button>
+            <button class="btn" type="button" onclick="window.emailMicroEvidence('me_day3', 'outlook')">UMinho Outlook &#8599;</button>
             <button class="btn" data-copy-micro="me_day3" type="button">Copy Answer</button>
             <button class="btn" type="button" onclick="window.exportMicroEvidencePortfolio()">Export Portfolio (.md)</button>
           </div>
@@ -143,7 +145,7 @@
     </div>
   </div>
 </footer>
-<script src="assets/bhs.js?v=4"></script>
+<script src="assets/bhs.js?v=5"></script>
 <script>
 (() => {
   const elIn = document.getElementById("seqInput"), elLen = document.getElementById("mLen"), elGc = document.getElementById("mGc"), elMeanQ = document.getElementById("mMeanQ"), elQ30 = document.getElementById("mQ30"), elRev = document.getElementById("revCompOut"), elStrip = document.getElementById("phredStrip");

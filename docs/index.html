@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/bhs.css?v=4">
+<link rel="stylesheet" href="assets/bhs.css?v=5">
 </head>
 <body>
 <nav class="topnav">
@@ -155,7 +155,7 @@
     </div>
   </div>
 </footer>
-<script src="assets/bhs.js?v=4"></script>
+<script src="assets/bhs.js?v=5"></script>
 <script>
 (() => {
   let courseData = null;
@@ -167,7 +167,7 @@
     return `<span class="ai-badge ai-assisted">IA Assistida</span>`;
   }
 
-  fetch("course-data.json?v=4", { cache: "no-store" })
+  fetch("course-data.json?v=5", { cache: "no-store" })
     .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(data => {
       courseData = data;
