@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   validate-claim:
-    if: contains(github.event.issue.labels.*.name, 'webserver-claim')
+    if: contains(github.event.issue.labels.*.name, 'webserver-claim') || contains(github.event.issue.body, '### Chosen Web Server') || contains(github.event.issue.body, '### Web Server Name')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository catalog
@@ -105,13 +105,16 @@ jobs:
             }
 
             // 3. Check for duplicates against earlier open claims
-            const openIssues = await github.paginate(github.rest.issues.listForRepo, {
+            const rawOpen = await github.paginate(github.rest.issues.listForRepo, {
               owner: context.repo.owner,
               repo: context.repo.repo,
               state: "open",
-              labels: "webserver-claim",
               per_page: 100
             });
+            const openIssues = rawOpen.filter(i => !i.pull_request && (
+              (i.labels || []).some(l => l.name === "webserver-claim") ||
+              /###\s*(?:Chosen Web Server|Web Server Name)/i.test(i.body || "")
+            ));
 
             let duplicateOf = null;
             for (const other of openIssues) {
@@ -148,7 +151,7 @@ jobs:
                 owner: context.repo.owner,
                 repo: context.repo.repo,
                 issue_number: issue.number,
-                labels: ["duplicate-claim"]
+                labels: ["webserver-claim", "duplicate-claim"]
               });
             } else {
               notes.push(`✅ **Confirmed:** **${serverName || "Web Server"}** is reserved for your group on the live BHS 2027 board.`);
@@ -156,7 +159,7 @@ jobs:
                 owner: context.repo.owner,
                 repo: context.repo.repo,
                 issue_number: issue.number,
-                labels: ["confirmed"]
+                labels: ["webserver-claim", "confirmed"]
               });
             }
 

@@ -265,7 +265,7 @@
         <h2>2. Live Registered Groups &amp; Claimed Web Servers</h2>
         <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;">
           <button class="btn" id="btnRefreshClaims" type="button">Refresh Live Board</button>
-          <a class="btn" href="https://github.com/nunososorio/bhs2027/issues?q=is%3Aopen+label%3Awebserver-claim" target="_blank" rel="noopener">View on GitHub &#8599;</a>
+          <a class="btn" href="https://github.com/nunososorio/bhs2027/issues?q=is%3Aopen" target="_blank" rel="noopener">View on GitHub &#8599;</a>
         </div>
       </div>
 
@@ -602,11 +602,16 @@
   async function loadClaims() {
     msgEl.textContent = "Fetching live registrations from GitHub...";
     try {
-      const res = await fetch(`https://api.github.com/repos/${REPO}/issues?labels=webserver-claim&state=open&per_page=100`, { cache: "no-store" });
+      const res = await fetch(`https://api.github.com/repos/${REPO}/issues?state=open&per_page=100`, { cache: "no-store" });
       if (!res.ok) throw new Error(`GitHub API HTTP ${res.status}`);
       const issues = await res.json();
       allClaims = issues
-        .filter(i => !i.pull_request)
+        .filter(i => {
+          if (i.pull_request) return false;
+          const labels = (i.labels || []).map(l => l.name);
+          const body = i.body || "";
+          return labels.includes("webserver-claim") || /###\s*(?:Chosen Web Server|Web Server Name)/i.test(body);
+        })
         .map(i => {
           const labels = (i.labels || []).map(l => l.name);
           return {
@@ -634,7 +639,7 @@
       renderClaims();
     } catch (err) {
       msgEl.textContent = `Could not reach GitHub API (${err.message}).`;
-      bodyEl.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:1.4rem;"><a class="btn" href="https://github.com/${REPO}/issues?q=is%3Aopen+label%3Awebserver-claim" target="_blank" rel="noopener">View Registered Groups on GitHub &#8599;</a></td></tr>`;
+      bodyEl.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:1.4rem;"><a class="btn" href="https://github.com/${REPO}/issues?q=is%3Aopen" target="_blank" rel="noopener">View Registered Groups on GitHub &#8599;</a></td></tr>`;
     }
   }
 
