@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BHS 2027 · Bioinformatics in Health Sciences — UMinho</title>
-<meta name="description" content="Official classroom hub for the 18th Bioinformatics in Health Sciences (BHS 2027) course at Escola de Medicina, Universidade do Minho.">
+<title>BHS 2027 · Course Map &amp; Personalized Pathways — UMinho</title>
+<meta name="description" content="Class-by-class hub for the 18th Bioinformatics in Health Sciences (BHS 2027) course at Escola de Medicina, Universidade do Minho.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -15,20 +15,24 @@
   <div class="wrap topnav-inner">
     <a class="nav-brand" href="index.html">
       <span class="brand-badge">BHS 2027</span>
-      <span>Bioinformatics</span>
+      <span>Course Map</span>
     </a>
     <div class="nav-links">
-        <a href="index.html" class="active">Overview</a>
-        <a href="welcome.html" class="">Welcome Slides</a>
-        <a href="linux-ai.html" class="">Linux & AI</a>
-        <a href="sequences-webservers.html" class="">Sequences</a>
-        <a href="webserver-project.html" class="">Web Server Project</a>
-        <a href="omics-python.html" class="">Omics & Python</a>
-        <a href="practice-quiz.html" class="">Quiz</a>
+        <a href="index.html" class="active">Course Map</a>
+        <a href="day1.html" class="">Class 1 · Feb 8</a>
+        <a href="day2.html" class="">Class 2 · Feb 10 (AI Role-Play)</a>
+        <a href="day3.html" class="">Class 3 · Feb 11</a>
+        <a href="day4-6.html" class="">Classes 4–6 · Feb 12–17</a>
+        <a href="presentations.html" class="">Presentations & Exam · Feb 22–26</a>
     </div>
     <div class="nav-right">
-      <button class="nav-btn" id="qrBtn" type="button" title="Project QR code for this page">QR</button>
-      <a class="nav-btn" href="https://nunososorio.github.io/" title="Back to Main Catalog">&larr; Catalog</a>
+      <select class="nav-select" id="navPathwaySelect" title="Select your personalized biomedical pathway" aria-label="Personalized Pathway">
+        <option value="oncology">Track: Oncology</option>
+        <option value="infectious">Track: Infectious / AMR</option>
+        <option value="singlecell">Track: Single-Cell</option>
+        <option value="proteomics">Track: Proteomics</option>
+      </select>
+      <button class="nav-btn" id="qrBtn" type="button" title="Project QR code for this class">QR</button>
       <button class="nav-btn" id="themeToggle" type="button">Dark</button>
     </div>
   </div>
@@ -36,16 +40,16 @@
 
 <header class="hero">
   <div class="wrap">
-    <div class="eyebrow">18th Edition &middot; BHS 2027 &middot; Escola de Medicina, Universidade do Minho</div>
-    <h1>Bioinformatics in Health Sciences</h1>
+    <div class="eyebrow">18th Edition &middot; Feb 8–26, 2027 &middot; Room G2.02 (SR) &middot; UMinho</div>
+    <h1>Bioinformatics in Health Sciences (BHS 2027)</h1>
     <p class="lead">
-      All-in-one course portal replacing separate welcome slides and scattered sheets: full 20-session official chronogram (Room G2.02), evaluation breakdown, GitHub-powered Web Server Project registry, live PubMed Omics Explorer, and Google Colab labs.
+      Every session in one structured course map: explicit learning objectives, AI traffic-light policy, contextual classroom tools, AI-free micro-evidences, and personalized biomedical pathways.
     </p>
     <div class="hero-pills">
-      <a class="cta-btn primary" href="welcome.html">Present Day-1 Welcome Slides &rarr;</a>
-      <a class="cta-btn" href="webserver-project.html">Web Server Project &amp; Registry</a>
-      <a class="cta-btn" href="omics-python.html">Omics Explorer &amp; Colab</a>
+      <a class="cta-btn primary" href="day1.html">Start Class 1 (Feb 8) &rarr;</a>
+      <a class="cta-btn" href="day2.html">New: Class 2 AI Role-Play Lab</a>
       <button class="cta-btn" id="btnIcsHero" type="button">Download Schedule (.ics)</button>
+      <button class="cta-btn" id="btnExportPortfolio" type="button">Export My Micro-Evidences (.md)</button>
     </div>
   </div>
 </header>
@@ -53,113 +57,140 @@
 <main class="content">
   <div class="wrap">
 
-    <!-- COORDINATORS + EVALUATION -->
+    <!-- PERSONALIZED PATHWAY SELECTOR -->
     <section class="block">
-      <div class="grid-2">
-        <div class="card accent-top c-teal">
-          <span class="kicker">Course Coordination</span>
-          <h3>Presentations &amp; Contacts</h3>
-          <div id="coordList" style="display:grid;gap:0.65rem;margin-top:0.75rem;"></div>
-          <div style="margin-top:0.9rem;padding-top:0.75rem;border-top:1px solid var(--surface-subtle);display:flex;gap:0.5rem;flex-wrap:wrap;">
-            <a class="btn primary" href="welcome.html">Open Welcome Slide Deck &rarr;</a>
-            <a class="btn" href="course-data.json" target="_blank">Edit Schedule JSON</a>
+      <div class="block-head">
+        <h2>1. Choose Your Personal Biomedical Pathway</h2>
+        <span class="block-tag">Common core competencies &middot; Domain-tailored examples &amp; personas</span>
+      </div>
+      <div class="grid-4" id="pathwayCards">
+        <button class="card card-link accent-top c-crimson" type="button" data-pick-pw="oncology" style="text-align:left;cursor:pointer;">
+          <div>
+            <span class="kicker">Track A</span>
+            <h3>Cancer Genomics &amp; Oncology</h3>
+            <p>TCGA RNA-seq, drug-resistance organoids, batch confounding &amp; clinical pseudonymization.</p>
           </div>
-        </div>
+          <div class="card-foot"><span>DESeq2 · TCGA · Spatial</span><span class="pw-state">Select</span></div>
+        </button>
 
-        <div class="card accent-top c-amber">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
-            <span class="kicker">Official Evaluation</span>
-            <div style="display:flex;gap:0.35rem;" id="trackToggle">
-              <button class="pill active" data-track="master" type="button">Master (MSc)</button>
-              <button class="pill" data-track="phd" type="button">PhD</button>
-            </div>
+        <button class="card card-link accent-top c-teal" type="button" data-pick-pw="infectious" style="text-align:left;cursor:pointer;">
+          <div>
+            <span class="kicker">Track B</span>
+            <h3>Infectious Diseases &amp; AMR</h3>
+            <p><em>M. tuberculosis</em> WGS, heteroresistance SNP calling, host depletion &amp; phylogenomics.</p>
           </div>
-          <h3 id="evalHeading">Master Track Assessment Weights</h3>
-          <div class="eval-bar" id="evalBar"></div>
-          <div id="evalRows" style="display:grid;gap:0.4rem;font-size:0.86rem;"></div>
-          <div style="margin-top:0.85rem;padding-top:0.75rem;border-top:1px solid var(--surface-subtle);font-size:0.8rem;color:var(--ink-muted);">
-            <strong>Quick Grade Simulator (0–20):</strong>
-            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.45rem;margin-top:0.45rem;">
-              <label style="font-size:0.74rem;">Web Server<br><input id="gWs" type="number" min="0" max="20" step="0.5" value="17" style="width:100%;padding:0.3rem;border:1px solid var(--rule-strong);border-radius:6px;background:var(--bg);color:var(--ink);"></label>
-              <label style="font-size:0.74rem;">Final Exam<br><input id="gEx" type="number" min="0" max="20" step="0.5" value="16" style="width:100%;padding:0.3rem;border:1px solid var(--rule-strong);border-radius:6px;background:var(--bg);color:var(--ink);"></label>
-              <label style="font-size:0.74rem;">Attendance<br><input id="gAt" type="number" min="0" max="20" step="0.5" value="19" style="width:100%;padding:0.3rem;border:1px solid var(--rule-strong);border-radius:6px;background:var(--bg);color:var(--ink);"></label>
-            </div>
-            <div style="margin-top:0.5rem;font-weight:700;color:var(--ink);">Estimated Final Grade: <span id="gTotal" style="color:var(--accent);font-family:var(--font-mono);">—</span> / 20</div>
+          <div class="card-foot"><span>VCF · TB-Profiler · /tb.html</span><span class="pw-state">Select</span></div>
+        </button>
+
+        <button class="card card-link accent-top c-blue" type="button" data-pick-pw="singlecell" style="text-align:left;cursor:pointer;">
+          <div>
+            <span class="kicker">Track C</span>
+            <h3>Single-Cell &amp; Neuro-Immuno</h3>
+            <p>10x scRNA-seq, Cell Ranger QC, Scanpy/AnnData, doublets &amp; pseudobulk pitfalls.</p>
           </div>
-        </div>
+          <div class="card-foot"><span>Scanpy · UMAP · /dr/</span><span class="pw-state">Select</span></div>
+        </button>
+
+        <button class="card card-link accent-top c-amber" type="button" data-pick-pw="proteomics" style="text-align:left;cursor:pointer;">
+          <div>
+            <span class="kicker">Track D</span>
+            <h3>Clinical Proteomics &amp; Biomarkers</h3>
+            <p>DIA-NN plasma LC-MS/MS, left-censored missing values, hemolysis QC &amp; leakage-free ROC.</p>
+          </div>
+          <div class="card-foot"><span>Pandas · DIA · Biomarkers</span><span class="pw-state">Select</span></div>
+        </button>
       </div>
     </section>
 
-    <!-- COURSE MODULES -->
+    <!-- CLASS-BY-CLASS MAP -->
     <section class="block">
       <div class="block-head">
-        <h2>Interactive Classroom Modules</h2>
-        <span class="block-tag">Zero login &middot; Mobile &amp; Projector Ready</span>
+        <h2>2. Class-by-Class Cockpit</h2>
+        <span class="block-tag">Each tool lives strictly in the class where it is used</span>
       </div>
       <div class="grid-3">
-        <a class="card card-link accent-top c-crimson" href="linux-ai.html">
+        <a class="card card-link accent-top c-crimson" href="day1.html">
           <div>
-            <span class="kicker">Days 1–2</span>
-            <h3>Linux &amp; AI-Assisted Coding</h3>
-            <p>Manual Unix command lab on Day 1, comparative AI coding &amp; 4-point human-in-the-loop verification on Day 2.</p>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.4rem;">
+              <span class="kicker">Class 1 · Feb 8</span>
+              <span class="ai-badge ai-no">Sem IA</span>
+            </div>
+            <h3>Welcome, Setup &amp; Manual Linux</h3>
+            <p>Fullscreen Welcome Slides launcher, MSc/PhD Grade Calculator, Web Server Group Registration, and Day-1 Unix Command Lab.</p>
           </div>
-          <div class="card-foot"><span>Command Lab + Colab Agent</span><span>Open &rarr;</span></div>
+          <div class="card-foot"><span>09:30–18:00 · Micro-Evidence #1</span><span>Open Class 1 &rarr;</span></div>
         </a>
 
-        <a class="card card-link accent-top c-amber" href="webserver-project.html">
+        <a class="card card-link accent-top c-ok" href="day2.html">
           <div>
-            <span class="kicker">Day 3 &amp; Presentations</span>
-            <h3>Web Server Project &amp; Registry</h3>
-            <p>Official instructions, NAR Vol. 54 W1 issue, live GitHub-backed team registration board, and 15+15 min talk timer.</p>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.4rem;">
+              <span class="kicker">Class 2 · Feb 10</span>
+              <span class="ai-badge ai-agentic">IA Agêntica &rarr; Sem IA</span>
+            </div>
+            <h3>Role-Play: Wet-Lab &times; Bioinformatician+AI</h3>
+            <p>Live consultation, audio transcript to requirements, 1-sample pilot scripts, parallel non-functional audit, paper Methods &amp; critical defense.</p>
           </div>
-          <div class="card-foot"><span>Live Claim Board + Timer</span><span>Open &rarr;</span></div>
+          <div class="card-foot"><span>09:30–18:00 · Micro-Evidence #2</span><span>Open Class 2 &rarr;</span></div>
         </a>
 
-        <a class="card card-link accent-top c-teal" href="omics-python.html">
+        <a class="card card-link accent-top c-amber" href="day3.html">
           <div>
-            <span class="kicker">Days 4–6</span>
-            <h3>Omics Explorer, Cloud &amp; Python</h3>
-            <p>Live embedded <code class="inline">/omics/</code> PubMed Trends app, guided class tasks, and 7 one-click Google Colab notebooks.</p>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.4rem;">
+              <span class="kicker">Class 3 · Feb 11</span>
+              <span class="ai-badge ai-assisted">Manual &rarr; IA</span>
+            </div>
+            <h3>Biological Sequences &amp; Databases</h3>
+            <p>Interactive FASTA/FASTQ &amp; Phred-33 inspector (adapted to your pathway) plus NCBI, Ensembl, UniProt, TCGA &amp; Galaxy workflows.</p>
           </div>
-          <div class="card-foot"><span>Embedded /omics/ + Colab</span><span>Open &rarr;</span></div>
+          <div class="card-foot"><span>09:30–13:00 · Micro-Evidence #3</span><span>Open Class 3 &rarr;</span></div>
         </a>
 
-        <a class="card card-link accent-top c-blue" href="sequences-webservers.html">
+        <a class="card card-link accent-top c-teal" href="day4-6.html">
           <div>
-            <span class="kicker">Day 3 Lab</span>
-            <h3>Sequences &amp; Phred Quality</h3>
-            <p>Browser-native FASTA/FASTQ inspector showing GC%, reverse complement, and per-base Phred-33 Q scores.</p>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.4rem;">
+              <span class="kicker">Classes 4–6 · Feb 12, 15, 17</span>
+              <span class="ai-badge ai-assisted">IA Assistida</span>
+            </div>
+            <h3>Cloud, Omics Explorer, Python &amp; ICVS</h3>
+            <p>Embedded live <code class="inline">/omics/</code> PubMed Trends app, 7 curated Colab notebooks (Pandas, Scanpy, Game On!), ICVS cases &amp; Proteomics.</p>
           </div>
-          <div class="card-foot"><span>Interactive FASTQ Tool</span><span>Open &rarr;</span></div>
+          <div class="card-foot"><span>3 Days · Micro-Evidence #4</span><span>Open Classes 4–6 &rarr;</span></div>
         </a>
 
-        <a class="card card-link accent-top c-teal" href="welcome.html">
+        <a class="card card-link accent-top c-blue" href="presentations.html">
           <div>
-            <span class="kicker">Day 1 · 09:30</span>
-            <h3>Welcome Slide Deck</h3>
-            <p>Built-in fullscreen presentation replacing the old PDF deck (keyboard navigation, chronogram, evaluation, live QR).</p>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.4rem;">
+              <span class="kicker">Feb 16, 18, 22 &amp; 26</span>
+              <span class="ai-badge ai-no">Avaliação Sem IA</span>
+            </div>
+            <h3>Workdays, Presentations &amp; Final Exam</h3>
+            <p>Pre-presentation audit, <strong>15+15 min Presentation Day Timer</strong> (Feb 22), live claimed teams board, and Final Exam Self-Check Quiz.</p>
           </div>
-          <div class="card-foot"><span>Press F for Fullscreen</span><span>Present &rarr;</span></div>
+          <div class="card-foot"><span>Micro-Evidence #5 + Quiz</span><span>Open Eval Hub &rarr;</span></div>
         </a>
 
-        <a class="card card-link accent-top c-blue" href="practice-quiz.html">
+        <div class="card accent-top c-teal" style="display:flex;flex-direction:column;justify-content:space-between;gap:0.65rem;">
           <div>
-            <span class="kicker">Exam Prep</span>
-            <h3>Formative Self-Check Quiz</h3>
-            <p>10 interactive questions spanning Linux pipes, AI audits, Phred scores, omics scaling, Pandas, and PCA/UMAP.</p>
+            <span class="kicker">Programmatic Assessment</span>
+            <h3>My AI-Free Micro-Evidences</h3>
+            <p>Short AI-free reflections captured across each class to document your own reasoning (supports the 20% Participation grade).</p>
+            <div id="microSummaryList" style="margin-top:0.65rem;display:grid;gap:0.35rem;font-size:0.8rem;"></div>
           </div>
-          <div class="card-foot"><span>Instant Explanations</span><span>Start &rarr;</span></div>
-        </a>
+          <div class="card-foot">
+            <span id="microCountBadge">0 / 5 completed</span>
+            <button class="btn primary" id="btnExportCard" type="button" style="padding:0.3rem 0.65rem;font-size:0.75rem;">Export .md</button>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- COMPLETE 15-SESSION CHRONOGRAM -->
+    <!-- COMPLETE OFFICIAL 20-SESSION CHRONOGRAM -->
     <section class="block" id="chronogram">
       <div class="block-head">
-        <h2>BHS 2027 Official Chronogram (20 Sessions · Room G2.02)</h2>
+        <h2>3. Official Chronogram (20 Sessions · Room G2.02)</h2>
         <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;">
-          <span class="block-tag" id="datesNote">Loaded from course-data.json</span>
-          <button class="btn" id="btnIcsTable" type="button">Export .ics Calendar</button>
+          <span class="block-tag">PHDBCS-EABICS · MBIOMED-BAB · PEIB-BICS · PERIB-BICS</span>
+          <button class="btn" id="btnIcsTable" type="button">Export .ics</button>
         </div>
       </div>
       <div class="card table-wrap">
@@ -169,45 +200,12 @@
               <th>Date</th>
               <th>Time</th>
               <th>Session Title</th>
-              <th>Portal Link</th>
+              <th>AI Policy</th>
+              <th>Class Page</th>
             </tr>
           </thead>
           <tbody id="chronoBody"></tbody>
         </table>
-      </div>
-    </section>
-
-    <!-- PRE-START CHECKLIST + COMPANION TOOLS -->
-    <section class="block">
-      <div class="grid-2">
-        <div class="card">
-          <div class="block-head" style="margin-bottom:0.8rem;">
-            <h2 style="font-size:1.18rem;">Pre-Start Student Checklist</h2>
-            <span class="block-tag">Saved locally</span>
-          </div>
-          <ul class="checklist">
-            <li><label><input type="checkbox" data-check-key="pre1"><span><strong>Terminal ready:</strong> Git Bash (Windows), WSL Ubuntu, or macOS/Linux Terminal opens cleanly.</span></label></li>
-            <li><label><input type="checkbox" data-check-key="pre2"><span><strong>Google Colab access:</strong> Signed into Google and able to run a Python cell.</span></label></li>
-            <li><label><input type="checkbox" data-check-key="pre3"><span><strong>GitHub account:</strong> Free account at <a href="https://github.com" target="_blank" rel="noopener" style="color:var(--accent);">github.com</a> (needed to claim your Web Server Project &amp; save notebooks).</span></label></li>
-            <li><label><input type="checkbox" data-check-key="pre4"><span><strong>Web Server team formed:</strong> Group of 4–5 students ready to pick a NAR Vol. 54 W1 paper.</span></label></li>
-            <li><label><input type="checkbox" data-check-key="pre5"><span><strong>Tested live web tools:</strong> Verified <a href="https://nunososorio.github.io/omics/" target="_blank" rel="noopener" style="color:var(--accent);">/omics/</a> and <a href="https://nunososorio.github.io/dr/" target="_blank" rel="noopener" style="color:var(--accent);">/dr/</a> load cleanly.</span></label></li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <div class="block-head" style="margin-bottom:0.8rem;">
-            <h2 style="font-size:1.18rem;">Companion Tools (nunososorio.github.io)</h2>
-            <span class="block-tag">Direct Access</span>
-          </div>
-          <div style="display:grid;gap:0.55rem;">
-            <a class="btn" href="https://nunososorio.github.io/omics/" target="_blank" rel="noopener" style="justify-content:space-between;"><span><strong>Omics Article Trends in PubMed</strong> (Live NCBI API)</span><span>/omics/ &#8599;</span></a>
-            <a class="btn" href="https://nunososorio.github.io/dr/" target="_blank" rel="noopener" style="justify-content:space-between;"><span><strong>Dimensionality Reduction</strong> (PCA, t-SNE, UMAP)</span><span>/dr/ &#8599;</span></a>
-            <a class="btn" href="https://nunososorio.github.io/python.html" target="_blank" rel="noopener" style="justify-content:space-between;"><span><strong>Pandas Cheat Sheet</strong> for Beginners</span><span>/python.html &#8599;</span></a>
-            <a class="btn" href="https://nunososorio.github.io/R.html" target="_blank" rel="noopener" style="justify-content:space-between;"><span><strong>PEvoGEn R Essentials</strong> Cheat Sheet</span><span>/R.html &#8599;</span></a>
-            <a class="btn" href="https://nunososorio.github.io/tb.html" target="_blank" rel="noopener" style="justify-content:space-between;"><span><strong>M. tuberculosis Variant Analysis</strong> Tutorial</span><span>/tb.html &#8599;</span></a>
-            <a class="btn" href="https://nunososorio.github.io/cellranger/file6.html" target="_blank" rel="noopener" style="justify-content:space-between;"><span><strong>10x Cell Ranger</strong> scRNA-seq Web Summary</span><span>/cellranger/ &#8599;</span></a>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -216,12 +214,12 @@
 
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <div>BHS 2027 (18th Edition) &middot; Escola de Medicina, Universidade do Minho &middot; Coordinators: Nuno S. Osório &amp; Bruno Costa</div>
+    <div>BHS 2027 (18th Edition) &middot; Room G2.02 (SR) &middot; Escola de Medicina, Universidade do Minho &middot; Nuno S. Osório &amp; Bruno Costa</div>
     <div>
       <a href="https://github.com/nunososorio/bhs2027" target="_blank" rel="noopener">GitHub Repo</a> &middot;
-      <a href="welcome.html">Welcome Deck</a> &middot;
       <a href="https://nunososorio.github.io/omics/">Omics Explorer</a> &middot;
-      <a href="https://nunososorio.github.io/">Catalog</a>
+      <a href="https://nunososorio.github.io/dr/">Dimensionality Reduction</a> &middot;
+      <a href="https://nunososorio.github.io/">Main Catalog</a>
     </div>
   </div>
 </footer>
@@ -229,57 +227,57 @@
 <script>
 (() => {
   let courseData = null;
-  let track = "master";
 
-  function renderEval() {
-    if (!courseData) return;
-    const rows = courseData.evaluation[track];
-    document.getElementById("evalHeading").textContent =
-      track === "master" ? "Master Track Assessment Weights" : "PhD Track Assessment Weights";
-    document.getElementById("evalBar").innerHTML = rows
-      .map(r => `<div class="eval-seg" style="width:${r.weight}%;background:${r.color};" title="${r.label}: ${r.weight}%"></div>`)
-      .join("");
-    document.getElementById("evalRows").innerHTML = rows
-      .map(r => `
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
-          <span style="display:inline-flex;align-items:center;gap:0.45rem;">
-            <span style="width:10px;height:10px;border-radius:50%;background:${r.color};display:inline-block;"></span>
-            <span>${r.label}</span>
-          </span>
-          <strong style="font-family:var(--font-mono);">${r.weight}%</strong>
-        </div>
-      `).join("");
-    calcGrade();
+  function paintPathways() {
+    const active = window.getActivePathway().id;
+    document.querySelectorAll("[data-pick-pw]").forEach(btn => {
+      const isAct = btn.dataset.pickPw === active;
+      btn.classList.toggle("highlight-track", isAct);
+      const st = btn.querySelector(".pw-state");
+      if (st) st.textContent = isAct ? "Active ✓" : "Select";
+    });
   }
 
-  function calcGrade() {
-    if (!courseData) return;
-    const rows = courseData.evaluation[track];
-    const vals = [
-      parseFloat(document.getElementById("gWs").value) || 0,
-      parseFloat(document.getElementById("gEx").value) || 0,
-      parseFloat(document.getElementById("gAt").value) || 0
-    ];
-    const total = rows.reduce((acc, r, i) => acc + (vals[i] * r.weight / 100), 0);
-    document.getElementById("gTotal").textContent = total.toFixed(2);
+  document.querySelectorAll("[data-pick-pw]").forEach(btn => {
+    btn.addEventListener("click", () => window.setActivePathway(btn.dataset.pickPw));
+  });
+  window.addEventListener("bhs:pathway-changed", paintPathways);
+  paintPathways();
+
+  function paintMicroSummary() {
+    const defs = window.BHS_MICRO_DEFS || [];
+    let done = 0;
+    const html = defs.map(m => {
+      let txt = "";
+      try { txt = (localStorage.getItem("bhs2027_" + m.key) || "").trim(); } catch (_) {}
+      const ok = txt.length > 10;
+      if (ok) done += 1;
+      return `<div style="display:flex;justify-content:space-between;gap:0.4rem;"><span>${ok ? "✅" : "⬜"} ${m.label.split("—")[0].trim()}</span><span style="font-family:var(--font-mono);color:var(--ink-faint);">${ok ? txt.split(/\s+/).length + "w" : "—"}</span></div>`;
+    }).join("");
+    document.getElementById("microSummaryList").innerHTML = html;
+    document.getElementById("microCountBadge").textContent = `${done} / ${defs.length} completed`;
+  }
+  paintMicroSummary();
+
+  document.getElementById("btnExportPortfolio").addEventListener("click", () => window.exportMicroEvidencePortfolio());
+  document.getElementById("btnExportCard").addEventListener("click", () => window.exportMicroEvidencePortfolio());
+
+  function aiBadge(pol) {
+    if (pol === "no-ai") return `<span class="ai-badge ai-no">Sem IA</span>`;
+    if (pol === "agentic") return `<span class="ai-badge ai-agentic">IA Agêntica</span>`;
+    return `<span class="ai-badge ai-assisted">IA Assistida</span>`;
   }
 
   function downloadIcs() {
     if (!courseData) return;
-    const lines = [
-      "BEGIN:VCALENDAR",
-      "VERSION:2.0",
-      "PRODID:-//UMinho//BHS2027//EN",
-      "CALSCALE:GREGORIAN",
-      "X-WR-CALNAME:BHS 2027 - Bioinformatics in Health Sciences"
-    ];
+    const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//UMinho//BHS2027//EN", "CALSCALE:GREGORIAN", "X-WR-CALNAME:BHS 2027"];
     courseData.chronogram.forEach((s, i) => {
       const d = s.date.replace(/-/g, "");
       const st = s.start.replace(":", "") + "00";
       const en = s.end.replace(":", "") + "00";
       lines.push(
         "BEGIN:VEVENT",
-        `UID:bhs2027-session-${i + 1}@nunososorio.github.io`,
+        `UID:bhs2027-s${i+1}@nunososorio.github.io`,
         `DTSTART;TZID=Europe/Lisbon:${d}T${st}`,
         `DTEND;TZID=Europe/Lisbon:${d}T${en}`,
         `SUMMARY:BHS 2027 — ${s.title}`,
@@ -289,23 +287,12 @@
       );
     });
     lines.push("END:VCALENDAR");
-    const blob = new Blob([lines.join("\r\n") + "\r\n"], { type: "text/calendar;charset=utf-8" });
     const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "BHS2027_Chronogram.ics";
+    a.href = URL.createObjectURL(new Blob([lines.join("\r\n") + "\r\n"], { type: "text/calendar;charset=utf-8" }));
+    a.download = "BHS2027_Official_Schedule.ics";
     a.click();
   }
 
-  document.querySelectorAll("#trackToggle .pill").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll("#trackToggle .pill").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      track = btn.dataset.track;
-      renderEval();
-    });
-  });
-
-  ["gWs", "gEx", "gAt"].forEach(id => document.getElementById(id).addEventListener("input", calcGrade));
   document.getElementById("btnIcsHero").addEventListener("click", downloadIcs);
   document.getElementById("btnIcsTable").addEventListener("click", downloadIcs);
 
@@ -313,24 +300,15 @@
     .then(r => r.json())
     .then(data => {
       courseData = data;
-      document.getElementById("coordList").innerHTML = data.coordinators.map(c => `
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.4rem;padding:0.55rem 0.75rem;border-radius:8px;background:var(--surface-subtle);">
-          <div><strong>${c.name}</strong> <span style="font-size:0.78rem;color:var(--ink-faint);">&middot; ${c.role}</span></div>
-          <a href="mailto:${c.email}" style="font-family:var(--font-mono);font-size:0.78rem;color:var(--accent);text-decoration:none;">${c.email}</a>
-        </div>
-      `).join("");
-
-      document.getElementById("datesNote").textContent = data.dates_note;
       document.getElementById("chronoBody").innerHTML = data.chronogram.map(s => `
         <tr>
-          <td style="white-space:nowrap;"><strong>${s.date_label}</strong><div style="font-size:0.72rem;color:var(--ink-faint);">${s.day}</div></td>
-          <td style="white-space:nowrap;font-family:var(--font-mono);font-size:0.8rem;">${s.start}–${s.end}</td>
+          <td style="white-space:nowrap;"><strong>${s.date_label}</strong><div style="font-size:0.71rem;color:var(--ink-faint);">${s.day}</div></td>
+          <td style="white-space:nowrap;font-family:var(--font-mono);font-size:0.79rem;">${s.start}–${s.end}</td>
           <td>${s.title}</td>
+          <td>${aiBadge(s.ai_policy)}</td>
           <td style="white-space:nowrap;"><a href="${s.module}" style="color:var(--accent);font-weight:600;text-decoration:none;">${s.module_label} &rarr;</a></td>
         </tr>
       `).join("");
-
-      renderEval();
     });
 })();
 </script>

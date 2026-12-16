@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Presentations &amp; Final Exam · Feb 16–26 · BHS 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/bhs.css">
+<style>
+  .q-card { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-md); padding: 1.1rem 1.2rem; margin-bottom: 0.9rem; box-shadow: var(--shadow-sm); }
+  .q-opts { display: grid; gap: 0.42rem; margin-top: 0.7rem; }
+  .q-opt { text-align: left; padding: 0.6rem 0.82rem; border-radius: var(--radius-sm); border: 1px solid var(--rule-strong); background: var(--surface-subtle); color: var(--ink); font-family: var(--font-sans); font-size: 0.85rem; cursor: pointer; }
+  .q-opt:hover:not(:disabled) { border-color: var(--accent); }
+  .q-opt.correct { background: var(--ok-soft); border-color: var(--ok); font-weight: 600; }
+  .q-opt.wrong { background: var(--err-soft); border-color: var(--err); }
+  .q-exp { margin-top: 0.6rem; padding: 0.58rem 0.78rem; border-radius: var(--radius-sm); background: var(--bg); font-size: 0.82rem; color: var(--ink-muted); display: none; }
+  .q-exp.show { display: block; }
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <div class="wrap topnav-inner">
+    <a class="nav-brand" href="index.html">
+      <span class="brand-badge">BHS 2027</span>
+      <span>Course Map</span>
+    </a>
+    <div class="nav-links">
+        <a href="index.html" class="">Course Map</a>
+        <a href="day1.html" class="">Class 1 · Feb 8</a>
+        <a href="day2.html" class="">Class 2 · Feb 10 (AI Role-Play)</a>
+        <a href="day3.html" class="">Class 3 · Feb 11</a>
+        <a href="day4-6.html" class="">Classes 4–6 · Feb 12–17</a>
+        <a href="presentations.html" class="active">Presentations & Exam · Feb 22–26</a>
+    </div>
+    <div class="nav-right">
+      <select class="nav-select" id="navPathwaySelect" title="Select your personalized biomedical pathway" aria-label="Personalized Pathway">
+        <option value="oncology">Track: Oncology</option>
+        <option value="infectious">Track: Infectious / AMR</option>
+        <option value="singlecell">Track: Single-Cell</option>
+        <option value="proteomics">Track: Proteomics</option>
+      </select>
+      <button class="nav-btn" id="qrBtn" type="button" title="Project QR code for this class">QR</button>
+      <button class="nav-btn" id="themeToggle" type="button">Dark</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Assessment &amp; Capstone &middot; Feb 16, 18, 22 &amp; 26, 2027 &middot; Room G2.02 (SR)</div>
+    <h1>Web Server Workdays, Presentations &amp; Final Exam</h1>
+    <p class="lead">
+      Dedicated evaluation hub: pre-presentation team audit for Feb 16 &amp; 18 workdays, the <strong>15+15 min Presentation Day classroom timer</strong> for Feb 22, live group roster, AI-free exam self-check quiz, and portfolio export.
+    </p>
+    <div class="hero-pills">
+      <a class="cta-btn primary" href="#timer">Feb 22 Presentation Timer (15+15 min)</a>
+      <a class="cta-btn" href="#workdays">Feb 16 &amp; 18 Workday Audit</a>
+      <a class="cta-btn" href="#exam-prep">Feb 26 Exam Self-Check Quiz</a>
+      <button class="cta-btn" id="btnExportEnd" type="button">Export Full Micro-Evidence Portfolio (.md)</button>
+    </div>
+  </div>
+</header>
+
+<main class="content">
+  <div class="wrap">
+
+    <section class="cockpit-grid">
+      <div class="cockpit-card c-amber">
+        <h3>Learning Objectives</h3>
+        <ul>
+          <li>Test a published NAR web server on novel biological data and critically evaluate limitations.</li>
+          <li>Defend methodological choices orally under peer &amp; instructor questioning.</li>
+          <li>Demonstrate independent conceptual mastery in the AI-free Final Exam.</li>
+        </ul>
+      </div>
+      <div class="cockpit-card c-crimson">
+        <h3>AI Policy &amp; Tools</h3>
+        <ul>
+          <li><span class="ai-badge ai-assisted">Feb 16 &amp; 18 Workdays: IA Assistida</span></li>
+          <li><span class="ai-badge ai-no">Feb 22 Talks &amp; Feb 26 Exam: Sem IA</span></li>
+          <li>Tools: 15+15 min Presentation Timer, Live Registered Roster, Self-Check Quiz.</li>
+        </ul>
+      </div>
+      <div class="cockpit-card c-blue">
+        <h3>Official Dates</h3>
+        <ul>
+          <li><strong>Feb 16 &amp; 18:</strong> Web Server Mini-project (09:30–12:30 &amp; 14:30–17:30)</li>
+          <li><strong>Feb 22 (09:30–13:00):</strong> Oral Presentations (Bruno Costa &amp; Nuno Osório)</li>
+          <li><strong>Feb 26 (10:00–12:00):</strong> Final Exam (Room G2.02)</li>
+        </ul>
+      </div>
+      <div class="cockpit-card c-teal">
+        <h3>Micro-Evidence #5 (Sem IA)</h3>
+        <ul>
+          <li>Write 1 constructive peer-review question for another group on Feb 22 and export your complete 5-part portfolio.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FEB 22: PRESENTATION DAY TIMER & LIVE ROSTER (ONLY HERE!) -->
+    <section class="block" id="timer">
+      <div class="block-head">
+        <h2>Feb 22 (09:30–13:00) · Presentation Day Timer &amp; Line-Up</h2>
+        <span class="ai-badge ai-no">Oral Talk 15 min + Discussion 15 min</span>
+      </div>
+
+      <div class="grid-2" style="align-items:start;">
+        <div class="timer-box">
+          <div style="font-family:var(--font-mono);font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;color:#5EEAD4;" id="timerPhaseLabel">Presentation Day · Oral Talk (15:00)</div>
+          <div class="timer-clock" id="timerClock">15:00</div>
+          <div class="timer-bar"><div class="timer-fill" id="timerFill"></div></div>
+          <div style="display:flex;gap:0.45rem;flex-wrap:wrap;justify-content:center;">
+            <button class="cta-btn primary" id="tStart" type="button">Start</button>
+            <button class="cta-btn" id="tPause" type="button">Pause</button>
+            <button class="cta-btn" id="tTalk" type="button">Oral Talk (15m)</button>
+            <button class="cta-btn" id="tDisc" type="button">Discussion (15m)</button>
+          </div>
+          <div style="font-size:0.74rem;color:#94A3B8;">Turns amber at 2 min remaining &middot; soft chime at 00:00</div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.7rem;">
+            <strong style="font-size:0.96rem;">Registered Presenting Groups</strong>
+            <div style="display:flex;gap:0.4rem;">
+              <button class="btn" id="btnRefreshRoster" type="button" style="padding:0.28rem 0.6rem;font-size:0.74rem;">Refresh</button>
+              <a class="btn" href="day1.html#ws-registry" style="padding:0.28rem 0.6rem;font-size:0.74rem;">Register / Edit</a>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="bhs-table">
+              <thead><tr><th>Web Server</th><th>Participants</th><th>Links</th></tr></thead>
+              <tbody id="rosterBody"><tr><td colspan="3" style="text-align:center;color:var(--ink-muted);">Loading live roster...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEB 16 & 18: PRE-PRESENTATION WORKDAY AUDIT -->
+    <section class="block" id="workdays">
+      <div class="block-head">
+        <h2>Feb 16 &amp; 18 · Web Server Mini-Project Audit Checklist</h2>
+        <span class="block-tag">AUBICS00017–00020</span>
+      </div>
+      <div class="card">
+        <ul class="checklist">
+          <li><label><input type="checkbox" data-check-key="ws1"><span><strong>Confirmed claim:</strong> Our group appears in the live roster above with <code class="inline">confirmed</code> status.</span></label></li>
+          <li><label><input type="checkbox" data-check-key="ws2"><span><strong>Novel dataset tested:</strong> Ran real public database or own data (not only the paper's tutorial dataset).</span></label></li>
+          <li><label><input type="checkbox" data-check-key="ws3"><span><strong>Critical evaluation:</strong> Documented &ge;2 concrete limitations, privacy/GDPR implications, and &ge;1 competing tool/workflow.</span></label></li>
+          <li><label><input type="checkbox" data-check-key="ws4"><span><strong>Timing &amp; backup:</strong> Rehearsed inside <strong>15 minutes</strong> with local screenshots in case the web server lags during live Q&amp;A.</span></label></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- MICRO-EVIDENCE #5 + PORTFOLIO EXPORT -->
+    <section class="block" id="micro">
+      <div class="micro-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+          <span class="ai-badge ai-no">Zona Sem IA &middot; Micro-Evidence #5 (Feb 22 Peer Review)</span>
+          <span data-micro-status="me_pres" style="font-family:var(--font-mono);font-size:0.75rem;color:var(--ink-faint);">Not started yet</span>
+        </div>
+        <h3 style="margin-top:0.55rem;">Peer Critique &amp; Longitudinal Synthesis</h3>
+        <p style="font-size:0.86rem;color:var(--ink-muted);margin-top:0.3rem;">
+          During Presentation Day, note (1) one critical methodological question you asked (or would ask) another group's web server talk, and (2) the single most important habit you are taking from BHS 2027 into your own research.
+        </p>
+        <textarea data-micro-key="me_pres" placeholder="Write your peer critique &amp; final reflection here..."></textarea>
+        <div style="margin-top:0.75rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+          <button class="btn primary" id="btnExportBottom" type="button">Download My Complete 5-Part Micro-Evidence Portfolio (.md)</button>
+          <span style="font-size:0.78rem;color:var(--ink-faint);">Ready to upload to Blackboard / Moodle</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEB 26: FINAL EXAM PRACTICE SELF-CHECK QUIZ -->
+    <section class="block" id="exam-prep">
+      <div class="block-head">
+        <h2>Feb 26 (10:00–12:00) · Final Exam Practice Self-Check</h2>
+        <span class="ai-badge ai-no">Sem IA · 10 Core Questions</span>
+      </div>
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-bottom:1rem;">
+        <strong id="scoreText" style="font-family:var(--font-serif);font-size:1.1rem;">Score: 0 / 10</strong>
+        <button class="btn" id="btnResetQuiz" type="button">Reset Quiz</button>
+      </div>
+      <div id="quizContainer"></div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <div>BHS 2027 (18th Edition) &middot; Room G2.02 (SR) &middot; Escola de Medicina, Universidade do Minho &middot; Nuno S. Osório &amp; Bruno Costa</div>
+    <div>
+      <a href="https://github.com/nunososorio/bhs2027" target="_blank" rel="noopener">GitHub Repo</a> &middot;
+      <a href="https://nunososorio.github.io/omics/">Omics Explorer</a> &middot;
+      <a href="https://nunososorio.github.io/dr/">Dimensionality Reduction</a> &middot;
+      <a href="https://nunososorio.github.io/">Main Catalog</a>
+    </div>
+  </div>
+</footer>
+<script src="assets/bhs.js"></script>
+<script>
+(() => {
+  document.getElementById("btnExportEnd").addEventListener("click", () => window.exportMicroEvidencePortfolio());
+  document.getElementById("btnExportBottom").addEventListener("click", () => window.exportMicroEvidencePortfolio());
+
+  // ===== 15+15 MIN PRESENTATION TIMER =====
+  let totalSec = 15 * 60, remaining = totalSec, tid = null;
+  const clockEl = document.getElementById("timerClock"), fillEl = document.getElementById("timerFill"), phaseEl = document.getElementById("timerPhaseLabel");
+  function beep() {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.frequency.value = 660; g.gain.setValueAtTime(0.18, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.65);
+      o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 0.65);
+    } catch (_) {}
+  }
+  function paint() {
+    const abs = Math.abs(remaining);
+    clockEl.textContent = (remaining < 0 ? "-" : "") + `${String(Math.floor(abs/60)).padStart(2,"0")}:${String(abs%60).padStart(2,"0")}`;
+    clockEl.className = "timer-clock" + (remaining <= 0 ? " over" : remaining <= 120 ? " warn" : "");
+    fillEl.style.width = `${Math.min(100, Math.max(0, ((totalSec - remaining) / totalSec) * 100))}%`;
+  }
+  function resetPhase(m, l) { clearInterval(tid); tid = null; totalSec = m * 60; remaining = totalSec; phaseEl.textContent = l; paint(); }
+  document.getElementById("tStart").addEventListener("click", () => { if (tid) return; tid = setInterval(() => { remaining -= 1; if (remaining === 0) beep(); paint(); }, 1000); });
+  document.getElementById("tPause").addEventListener("click", () => { clearInterval(tid); tid = null; });
+  document.getElementById("tTalk").addEventListener("click", () => resetPhase(15, "Presentation Day · Oral Talk (15:00)"));
+  document.getElementById("tDisc").addEventListener("click", () => resetPhase(15, "Presentation Day · Discussion & Q&A (15:00)"));
+  paint();
+
+  // ===== LIVE ROSTER =====
+  const esc = s => String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  function parseF(md, hs) {
+    for (const h of hs) {
+      const re = new RegExp("###\\s*" + h + "\\s*\\r?\\n+([\\s\\S]*?)(?=\\r?\\n###\\s|\\r?\\n---|$)", "i");
+      const m = (md || "").match(re);
+      if (m) { const v = m[1].trim(); if (v && !/^_no response_$/i.test(v)) return v; }
+    }
+    return "";
+  }
+  async function loadRoster() {
+    const tb = document.getElementById("rosterBody");
+    try {
+      const [issRes, catRes] = await Promise.all([
+        fetch("https://api.github.com/repos/nunososorio/bhs2027/issues?state=open&per_page=100", { cache: "no-store" }),
+        fetch("nar-webservers.json", { cache: "no-store" }).catch(() => null)
+      ]);
+      const issues = await issRes.json();
+      const cat = catRes && catRes.ok ? ((await catRes.json()).servers || []) : [];
+      const claims = issues.filter(i => !i.pull_request && ((i.labels || []).some(l => l.name === "webserver-claim") || /###\s*(?:Chosen Web Server|Web Server Name)/i.test(i.body || "")));
+      if (!claims.length) {
+        tb.innerHTML = `<tr><td colspan="3" style="text-align:center;color:var(--ink-muted);">No groups registered yet — register in Class 1.</td></tr>`;
+        return;
+      }
+      tb.innerHTML = claims.map(i => {
+        const srv = parseF(i.body, ["Chosen Web Server", "Web Server Name"]) || i.title;
+        const mem = parseF(i.body, ["Group Participants \\(4–5 members\\)", "Group Participants", "Team Members \\(4–5 members\\)", "Team Members"]);
+        const match = cat.find(s => s.name.toLowerCase() === srv.toLowerCase());
+        const nar = (match && match.paper_url) || parseF(i.body, ["NAR Paper URL or DOI"]);
+        return `<tr>
+          <td><strong>${esc(srv)}</strong></td>
+          <td style="font-size:0.79rem;white-space:pre-line;">${esc(mem || "—")}</td>
+          <td style="white-space:nowrap;font-size:0.78rem;">${nar ? `<a href="${esc(nar)}" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;">Paper &#8599;</a> ` : ""}<a href="${esc(i.html_url)}" target="_blank" rel="noopener" style="color:var(--ink-faint);">#${i.number}</a></td>
+        </tr>`;
+      }).join("");
+    } catch (e) {
+      tb.innerHTML = `<tr><td colspan="3" style="text-align:center;color:var(--ink-muted);">Could not load roster (${e.message}).</td></tr>`;
+    }
+  }
+  document.getElementById("btnRefreshRoster").addEventListener("click", loadRoster);
+  loadRoster();
+
+  // ===== PRACTICE SELF-CHECK QUIZ =====
+  const QUESTIONS = [
+    { topic: "Linux", q: "Which command accurately counts sequence records in a multi-line FASTA file?", opts: ["wc -l sequences.fasta", "grep -c '^>' sequences.fasta", "head -n 1 sequences.fasta", "cut -f1 sequences.fasta | wc -l"], ans: 1, exp: "FASTA sequences wrap across multiple lines, so grep -c '^>' counts headers rather than wrapped lines." },
+    { topic: "Linux", q: "Why can grep -c '^@' overcount reads in a FASTQ file?", opts: ["FASTQ headers don't use '@'", "The '@' character can also appear as a Phred-33 quality symbol (Q31) on line 4", "grep skips empty lines", "FASTQ files are binary"], ans: 1, exp: "ASCII '@' is Phred Q31; dividing total lines by 4 (wc -l / 4) avoids false matches on quality lines." },
+    { topic: "AI Role-Play & Audit", q: "What is the primary risk of 'metacognitive laziness' when using LLMs in bioinformatics?", opts: ["Scripts run slower", "Fluent outputs mask hidden statistical or biological flaws because human verification is offloaded", "Python stops working offline", "Files become too large"], ans: 1, exp: "As shown by Fan et al. (2025), AI can improve surface fluency while displacing human orientation, monitoring, and evaluation." },
+    { topic: "AI Role-Play & Audit", q: "In an RNA-seq cohort where Batch A has mostly controls and Batch B mostly treated samples, what happens if an AI script runs DESeq2 with design = ~ condition only?", opts: ["Nothing changes", "Batch technical variance is confounded with biological condition, producing false DEGs", "DESeq2 automatically detects hidden batches", "Fold changes invert sign"], ans: 1, exp: "Ignoring a known batch covariate confounds technical and biological signal; human experimental audit catches this before analysis." },
+    { topic: "Sequences", q: "What base-calling error probability corresponds to Phred Q30?", opts: ["1 in 30 (3.3%)", "1 in 100 (1%)", "1 in 1,000 (0.1%)", "1 in 10,000 (0.01%)"], ans: 2, exp: "Q = -10 * log10(P_error), so Q30 equals P = 0.001 (99.9% accuracy)." },
+    { topic: "Governance", q: "Before uploading human clinical omics data to a public academic web server, what must you check first?", opts: ["Dark mode support", "De-identification, GDPR compliance, and server data retention policy", "Journal impact factor", "Number of plots exported"], ans: 1, exp: "Identifiable patient data or host DNA must never be uploaded to third-party public web servers without proper governance." },
+    { topic: "Omics Trends", q: "Why is a Logarithmic Y-axis useful when plotting PubMed omics trends?", opts: ["It hides older years", "Constant exponential growth appears linear, exposing early inflection points", "It removes outliers", "It normalizes by journal count"], ans: 1, exp: "Linear scales flatten early exponential growth near zero; log scales reveal growth rates across orders of magnitude." },
+    { topic: "Pandas", q: "What does df[df['padj'] < 0.05] return in Pandas?", opts: ["True/False", "A filtered DataFrame of rows where padj < 0.05", "Column names", "In-place deletion"], ans: 1, exp: "Boolean indexing returns a new filtered DataFrame without mutating df in place." },
+    { topic: "Single-Cell", q: "In a Scanpy AnnData object (adata), where are cell-level metadata (cluster, MT%, sample) stored?", opts: ["adata.var", "adata.obs", "adata.uns", "adata.raw"], ans: 1, exp: "Observations (cells) live in adata.obs; variables (genes) live in adata.var." },
+    { topic: "Dimensionality Reduction", q: "How does PCA fundamentally differ from UMAP/t-SNE?", opts: ["PCA is stochastic; UMAP is linear", "PCA is linear & deterministic preserving global variance; UMAP/t-SNE are non-linear emphasizing local neighborhoods", "PCA only handles 2 genes", "UMAP inter-cluster distances equal exact Euclidean distances"], ans: 1, exp: "Global distances between distant UMAP clusters should not be over-interpreted; PCA axes directly reflect linear variance." }
+  ];
+  const qc = document.getElementById("quizContainer"), st = document.getElementById("scoreText");
+  let ansCount = 0, okCount = 0;
+  function renderQ() {
+    ansCount = 0; okCount = 0; st.textContent = `Score: 0 / ${QUESTIONS.length}`;
+    qc.innerHTML = QUESTIONS.map((it, i) => `
+      <div class="q-card" data-q="${i}">
+        <span class="kicker c-teal">${it.topic} &middot; Q${i+1}</span>
+        <h3 style="margin-top:0.45rem;">${it.q}</h3>
+        <div class="q-opts">${it.opts.map((o, oi) => `<button class="q-opt" type="button" data-oi="${oi}">${o}</button>`).join("")}</div>
+        <div class="q-exp" id="qexp-${i}"><strong>Explanation:</strong> ${it.exp}</div>
+      </div>
+    `).join("");
+    qc.querySelectorAll(".q-card").forEach(card => {
+      const i = Number(card.dataset.q), it = QUESTIONS[i], btns = card.querySelectorAll(".q-opt");
+      btns.forEach(b => b.addEventListener("click", () => {
+        const c = Number(b.dataset.oi);
+        btns.forEach(x => { x.disabled = true; });
+        btns[it.ans].classList.add("correct");
+        if (c === it.ans) okCount += 1; else b.classList.add("wrong");
+        ansCount += 1;
+        st.textContent = `Score: ${okCount} / ${ansCount} answered (${QUESTIONS.length} total)`;
+        document.getElementById(`qexp-${i}`).classList.add("show");
+      }));
+    });
+  }
+  document.getElementById("btnResetQuiz").addEventListener("click", renderQ);
+  renderQ();
+})();
+</script>
+</body>
+</html>

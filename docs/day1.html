@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 1 · Feb 8 — Welcome, Setup &amp; Linux Foundations · BHS 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/bhs.css">
+<style>
+  .picker-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.2rem; align-items: start; }
+  .members-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.55rem; }
+  .preview-box { background: var(--surface-subtle); border: 1px solid var(--rule); border-left: 4px solid var(--accent); border-radius: var(--radius-md); padding: 1.05rem 1.15rem; display: grid; gap: 0.62rem; }
+  .preview-box.taken { border-left-color: var(--err); }
+  .preview-row { font-size: 0.84rem; color: var(--ink-muted); word-break: break-word; }
+  .preview-row strong { color: var(--ink); }
+  .preview-row a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .cmd-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.85rem; }
+  .cmd-card { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-md); padding: 0.95rem 1.05rem; display: flex; flex-direction: column; gap: 0.45rem; }
+  .cmd-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+  .cmd-cat { font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: 0.14rem 0.45rem; border-radius: 999px; font-weight: 600; }
+  .copy-mini { font-family: var(--font-mono); font-size: 0.7rem; padding: 0.18rem 0.5rem; border-radius: 6px; border: 1px solid var(--rule-strong); background: var(--surface-subtle); color: var(--ink-muted); cursor: pointer; }
+  @media (max-width: 900px) { .picker-grid, .members-grid, .cmd-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <div class="wrap topnav-inner">
+    <a class="nav-brand" href="index.html">
+      <span class="brand-badge">BHS 2027</span>
+      <span>Course Map</span>
+    </a>
+    <div class="nav-links">
+        <a href="index.html" class="">Course Map</a>
+        <a href="day1.html" class="active">Class 1 · Feb 8</a>
+        <a href="day2.html" class="">Class 2 · Feb 10 (AI Role-Play)</a>
+        <a href="day3.html" class="">Class 3 · Feb 11</a>
+        <a href="day4-6.html" class="">Classes 4–6 · Feb 12–17</a>
+        <a href="presentations.html" class="">Presentations & Exam · Feb 22–26</a>
+    </div>
+    <div class="nav-right">
+      <select class="nav-select" id="navPathwaySelect" title="Select your personalized biomedical pathway" aria-label="Personalized Pathway">
+        <option value="oncology">Track: Oncology</option>
+        <option value="infectious">Track: Infectious / AMR</option>
+        <option value="singlecell">Track: Single-Cell</option>
+        <option value="proteomics">Track: Proteomics</option>
+      </select>
+      <button class="nav-btn" id="qrBtn" type="button" title="Project QR code for this class">QR</button>
+      <button class="nav-btn" id="themeToggle" type="button">Dark</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Class 1 &middot; Mon, 8 Feb 2027 &middot; 09:30–18:00 &middot; Room G2.02 (SR)</div>
+    <h1>Welcoming Session, Project Registration &amp; Manual Linux</h1>
+    <p class="lead">
+      Morning welcome (09:30–10:30): course roadmap, evaluation rules, and Web Server group registration. Rest of day (10:45–18:00): build manual command-line fluency <strong>without AI</strong> so you can audit automated pipelines on Class 2.
+    </p>
+    <div class="hero-pills">
+      <a class="cta-btn primary" href="welcome.html">Launch Fullscreen Welcome Slides (Projector) &#8599;</a>
+      <a class="cta-btn" href="#ws-registry">Web Server Group Registration</a>
+      <a class="cta-btn" href="#linux-lab">Manual Linux Command Lab</a>
+      <a class="cta-btn" href="#micro">AI-Free Micro-Evidence #1</a>
+    </div>
+  </div>
+</header>
+
+<main class="content">
+  <div class="wrap">
+
+    <!-- CLASS 1 PEDAGOGICAL COCKPIT -->
+    <section class="cockpit-grid">
+      <div class="cockpit-card c-teal">
+        <h3>Learning Objectives</h3>
+        <ul>
+          <li>Clarify BHS 2027 rules, MSc/PhD grading, and NAR Web Server deliverables.</li>
+          <li>Navigate Unix filesystems and stream compressed omics files safely.</li>
+          <li>Construct manual pipes (<code class="inline">grep</code>, <code class="inline">cut</code>, <code class="inline">awk</code>) to verify data integrity.</li>
+        </ul>
+      </div>
+      <div class="cockpit-card c-crimson">
+        <h3>AI Policy &amp; Tools</h3>
+        <ul>
+          <li><span class="ai-badge ai-no">Sem IA (Manual First)</span></li>
+          <li>Tools: Welcome Slides, Grade Simulator, GitHub Web Server Registry, Git Bash / WSL / Terminal.</li>
+          <li>Why no AI today? Avoid cognitive offloading before building mental models of data formats.</li>
+        </ul>
+      </div>
+      <div class="cockpit-card c-blue">
+        <h3>Time Management</h3>
+        <ul>
+          <li><strong>09:30–10:30:</strong> Welcome Slides, Evaluation &amp; Team Formation</li>
+          <li><strong>10:45–13:00:</strong> Linux Engine Under the Hood</li>
+          <li><strong>14:30–17:40:</strong> Biomedical Linux Applications</li>
+          <li><strong>17:40–18:00:</strong> AI-Free Micro-Evidence #1</li>
+        </ul>
+      </div>
+      <div class="cockpit-card c-amber">
+        <h3>Micro-Evidence #1 (Sem IA)</h3>
+        <ul>
+          <li>10-minute solo reflection at the end of the afternoon.</li>
+          <li>Trace a 4-stage bioinformatics Unix pipe in plain words without running an LLM.</li>
+          <li>Saved locally &rarr; exportable for Participation (20%).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PERSONALIZED PATHWAY BANNER -->
+    <div class="pathway-bar">
+      <div><strong>Active Pathway (<span data-pw-field="label"></span>):</strong> <span data-pw-field="question"></span></div>
+      <a class="btn" href="index.html">Switch Track</a>
+    </div>
+
+    <!-- SESSION 1.1: WELCOME SLIDES + EVALUATION CALCULATOR -->
+    <section class="block">
+      <div class="block-head">
+        <h2>Session 1.1 (09:30–10:30) · Welcome Deck, Coordinators &amp; Grade Simulator</h2>
+        <span class="block-tag">AUBICS00001</span>
+      </div>
+      <div class="grid-2">
+        <div class="card accent-top c-teal">
+          <span class="kicker">Projector Mode &amp; Contacts</span>
+          <h3>Day-1 Welcome Presentation</h3>
+          <p>Use the fullscreen HTML deck directly on the classroom projector (no separate PDF needed). Press <code class="inline">&larr;</code>/<code class="inline">&rarr;</code> to navigate and <code class="inline">F</code> for fullscreen.</p>
+          <div style="display:grid;gap:0.5rem;margin-top:0.8rem;">
+            <div style="display:flex;justify-content:space-between;padding:0.5rem 0.75rem;border-radius:8px;background:var(--surface-subtle);font-size:0.84rem;">
+              <span><strong>Nuno S. Osório</strong> · Coordinator</span>
+              <a href="mailto:nosorio@med.uminho.pt" style="font-family:var(--font-mono);color:var(--accent);text-decoration:none;">nosorio@med.uminho.pt</a>
+            </div>
+            <div style="display:flex;justify-content:space-between;padding:0.5rem 0.75rem;border-radius:8px;background:var(--surface-subtle);font-size:0.84rem;">
+              <span><strong>Bruno Costa</strong> · Coordinator</span>
+              <a href="mailto:bfmcosta@med.uminho.pt" style="font-family:var(--font-mono);color:var(--accent);text-decoration:none;">bfmcosta@med.uminho.pt</a>
+            </div>
+          </div>
+          <div style="margin-top:0.9rem;display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <a class="btn primary" href="welcome.html">Open Fullscreen Welcome Slides &rarr;</a>
+            <a class="btn" href="index.html#chronogram">Full 20-Session Schedule</a>
+          </div>
+        </div>
+
+        <div class="card accent-top c-amber">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+            <span class="kicker">Evaluation Rules</span>
+            <div style="display:flex;gap:0.35rem;" id="trackToggle">
+              <button class="pill active" data-track="master" type="button">Master (MSc)</button>
+              <button class="pill" data-track="phd" type="button">PhD</button>
+            </div>
+          </div>
+          <h3 id="evalHeading">Master Track Assessment Weights</h3>
+          <div class="eval-bar" id="evalBar"></div>
+          <div id="evalRows" style="display:grid;gap:0.38rem;font-size:0.85rem;"></div>
+          <div style="margin-top:0.8rem;padding-top:0.75rem;border-top:1px solid var(--surface-subtle);font-size:0.8rem;color:var(--ink-muted);">
+            <strong>Grade Simulator (0–20):</strong>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.45rem;margin-top:0.4rem;">
+              <label style="font-size:0.73rem;">Web Server<br><input id="gWs" type="number" min="0" max="20" step="0.5" value="17" class="form-ctrl" style="padding:0.3rem;"></label>
+              <label style="font-size:0.73rem;">Final Exam<br><input id="gEx" type="number" min="0" max="20" step="0.5" value="16" class="form-ctrl" style="padding:0.3rem;"></label>
+              <label style="font-size:0.73rem;">Participation<br><input id="gAt" type="number" min="0" max="20" step="0.5" value="19" class="form-ctrl" style="padding:0.3rem;"></label>
+            </div>
+            <div style="margin-top:0.48rem;font-weight:700;color:var(--ink);">Estimated Final Grade: <span id="gTotal" style="color:var(--accent);font-family:var(--font-mono);">—</span> / 20</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WEB SERVER REGISTRATION TOOL (BELONGS IN CLASS 1 — NO PRESENTATION TIMER HERE!) -->
+    <section class="block" id="ws-registry">
+      <div class="block-head">
+        <h2>Web Server Group Registration (NAR Vol. 54, Issue W1)</h2>
+        <span class="block-tag" id="catalogMeta">Loading NAR Web Server catalog...</span>
+      </div>
+
+      <div class="card">
+        <p style="margin-top:0;margin-bottom:0.9rem;font-size:0.86rem;color:var(--ink-muted);">
+          Form a team of <strong>4–5 students</strong>, choose an unclaimed NAR Vol. 54 W1 web server, enter participant names (First Name + Last Initial), and click Submit — Paper DOI &amp; Live URL prefill automatically. *(The Presentation Day 15+15 min timer lives on <a href="presentations.html#timer" style="color:var(--accent);font-weight:600;">Presentations &amp; Exam · Feb 22</a>.)*
+        </p>
+
+        <div class="picker-grid">
+          <div style="display:grid;gap:0.85rem;">
+            <div>
+              <label class="field-label" for="wsFilter">A. Search &amp; pick an available NAR Web Server</label>
+              <input id="wsFilter" class="form-ctrl" type="search" placeholder="Filter by tool name or topic (e.g., ARTEM, viral, protein, docking)..." style="margin-bottom:0.45rem;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.3rem;">
+                <span id="pickerStats" style="font-size:0.75rem;color:var(--ink-faint);">Loading articles...</span>
+                <label style="display:inline-flex;align-items:center;gap:0.35rem;font-size:0.75rem;color:var(--ink-muted);cursor:pointer;">
+                  <input id="hideTakenToggle" type="checkbox" style="accent-color:var(--accent);"> Hide taken
+                </label>
+              </div>
+              <select id="wsSelect" class="form-ctrl" size="7" aria-label="Choose a NAR Web Server">
+                <option value="">Loading official NAR Web Server list...</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="field-label">B. Group Participants (4–5 members — First Name + Last Initial)</label>
+              <div class="members-grid">
+                <input class="form-ctrl member-in" type="text" placeholder="Member 1 (e.g. Ana M.)">
+                <input class="form-ctrl member-in" type="text" placeholder="Member 2 (e.g. João S.)">
+                <input class="form-ctrl member-in" type="text" placeholder="Member 3 (e.g. Maria R.)">
+                <input class="form-ctrl member-in" type="text" placeholder="Member 4 (e.g. Tiago F.)">
+                <input class="form-ctrl member-in" type="text" placeholder="Member 5 (optional)">
+                <select id="quickTrack" class="form-ctrl" aria-label="Degree Track">
+                  <option value="Master (MSc)">Track: Master (MSc)</option>
+                  <option value="PhD">Track: PhD</option>
+                  <option value="Mixed (Master + PhD)">Track: Mixed (MSc + PhD)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="preview-box" id="previewBox">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+              <span class="kicker c-teal" id="previewStatus">Auto-Filled Details</span>
+              <span id="previewPages" style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-faint);"></span>
+            </div>
+            <h3 id="previewName" style="margin-top:0;font-size:1.2rem;">Select a web server on the left</h3>
+            <div class="preview-row" id="previewTitle">Paper title, NAR DOI link, and live web server URL appear automatically when you pick an article.</div>
+            <div class="preview-row" id="previewPaperRow" style="display:none;"><strong>NAR Paper:</strong> <a id="previewPaperLink" href="#" target="_blank" rel="noopener"></a></div>
+            <div class="preview-row" id="previewServerRow" style="display:none;"><strong>Live Server:</strong> <span id="previewServerVal"></span></div>
+            <div class="preview-row" id="previewGroupRow" style="display:none;"><strong>Group (<span id="previewMemberCount">0</span>):</strong> <span id="previewMembersList"></span></div>
+            <div style="margin-top:0.3rem;padding-top:0.7rem;border-top:1px solid var(--rule);display:grid;gap:0.4rem;">
+              <a id="btnClaimSelected" class="btn primary disabled-link" href="#" target="_blank" rel="noopener" style="justify-content:center;padding:0.65rem 1rem;font-size:0.86rem;">
+                1. Pick a Web Server &amp; Add Names &#8599;
+              </a>
+              <p style="font-size:0.73rem;color:var(--ink-faint);margin:0;text-align:center;">
+                Need to switch later? Close your GitHub Issue and pick a new one. Need to edit names? Click <strong>... &rarr; Edit</strong> on your issue.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--rule);">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.75rem;">
+            <strong style="font-size:0.95rem;">Live Registered Groups</strong>
+            <div style="display:flex;gap:0.5rem;align-items:center;">
+              <span id="claimStatusMsg" style="font-size:0.78rem;color:var(--ink-muted);">Loading...</span>
+              <button class="btn" id="btnRefreshClaims" type="button" style="padding:0.3rem 0.65rem;font-size:0.76rem;">Refresh</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="bhs-table">
+              <thead><tr><th>Status</th><th>Chosen Web Server</th><th>Participants</th><th>Track</th><th>Links</th></tr></thead>
+              <tbody id="claimsBody"><tr><td colspan="5" style="text-align:center;color:var(--ink-muted);">Fetching live registrations...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SESSIONS 1.2 & 1.3: MANUAL LINUX COMMAND LAB -->
+    <section class="block" id="linux-lab">
+      <div class="block-head">
+        <h2>Sessions 1.2 &amp; 1.3 (10:45–18:00) · Manual Linux Command Lab</h2>
+        <span class="ai-badge ai-no">Sem IA — Build Mental Models First</span>
+      </div>
+
+      <div class="card accent-left c-teal" style="margin-bottom:1rem;">
+        <span class="kicker">Your Pathway's Unix One-Liner (<span data-pw-field="short"></span>)</span>
+        <p style="margin-top:0.35rem;margin-bottom:0.5rem;">Try reading this domain-relevant pipeline before running it—what does each stage filter or count?</p>
+        <pre class="code-block"><code data-pw-code="linux_example"></code></pre>
+      </div>
+
+      <div class="pill-bar" id="cmdFilters">
+        <button class="pill active" data-f="all" type="button">All Commands</button>
+        <button class="pill" data-f="nav" type="button">Navigation</button>
+        <button class="pill" data-f="inspect" type="button">Inspect Files</button>
+        <button class="pill" data-f="bio" type="button">FASTA / FASTQ</button>
+        <button class="pill" data-f="pipes" type="button">Pipes &amp; awk</button>
+      </div>
+      <div class="cmd-grid" id="cmdGrid"></div>
+    </section>
+
+    <!-- AI-FREE MICRO-EVIDENCE #1 -->
+    <section class="block" id="micro">
+      <div class="micro-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+          <span class="ai-badge ai-no">Zona Sem IA &middot; Micro-Evidence #1 (17:40–18:00)</span>
+          <span data-micro-status="me_day1" style="font-family:var(--font-mono);font-size:0.75rem;color:var(--ink-faint);">Not started yet</span>
+        </div>
+        <h3 style="margin-top:0.55rem;">Trace &amp; Explain Without AI</h3>
+        <p style="font-size:0.86rem;color:var(--ink-muted);margin-top:0.3rem;">
+          Close all AI tabs. In 3–5 sentences: (1) explain step-by-step what <code class="inline">zcat reads.fastq.gz | head -n 40 | grep -c "^@"</code> can get <strong>wrong</strong> on real FASTQ files (hint: quality scores!), and (2) state one verification check you will always run before trusting a filtered table.
+        </p>
+        <textarea data-micro-key="me_day1" placeholder="Write your own reasoning here (auto-saved in your browser)..."></textarea>
+        <div style="margin-top:0.75rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+          <a class="btn" href="index.html">&larr; Back to Course Map</a>
+          <a class="btn primary" href="day2.html">Next: Class 2 (AI Role-Play Lab) &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <div>BHS 2027 (18th Edition) &middot; Room G2.02 (SR) &middot; Escola de Medicina, Universidade do Minho &middot; Nuno S. Osório &amp; Bruno Costa</div>
+    <div>
+      <a href="https://github.com/nunososorio/bhs2027" target="_blank" rel="noopener">GitHub Repo</a> &middot;
+      <a href="https://nunososorio.github.io/omics/">Omics Explorer</a> &middot;
+      <a href="https://nunososorio.github.io/dr/">Dimensionality Reduction</a> &middot;
+      <a href="https://nunososorio.github.io/">Main Catalog</a>
+    </div>
+  </div>
+</footer>
+<script src="assets/bhs.js"></script>
+<script>
+(() => {
+  // ===== EVALUATION CALCULATOR =====
+  let evalCfg = {
+    master: [
+      { label: "Web Server Project (Presentation & Discussion)", weight: 40, color: "#B45309" },
+      { label: "Final Exam", weight: 40, color: "#1D4ED8" },
+      { label: "Attendance, Participation & Micro-Evidences", weight: 20, color: "#0F766E" }
+    ],
+    phd: [
+      { label: "Web Server Project (Presentation & Discussion)", weight: 50, color: "#B45309" },
+      { label: "Final Exam", weight: 30, color: "#1D4ED8" },
+      { label: "Attendance, Participation & Micro-Evidences", weight: 20, color: "#0F766E" }
+    ]
+  };
+  let track = "master";
+  function renderEval() {
+    const rows = evalCfg[track];
+    document.getElementById("evalHeading").textContent = track === "master" ? "Master Track Assessment Weights" : "PhD Track Assessment Weights";
+    document.getElementById("evalBar").innerHTML = rows.map(r => `<div class="eval-seg" style="width:${r.weight}%;background:${r.color};"></div>`).join("");
+    document.getElementById("evalRows").innerHTML = rows.map(r => `
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="display:inline-flex;align-items:center;gap:0.4rem;"><span style="width:10px;height:10px;border-radius:50%;background:${r.color};display:inline-block;"></span>${r.label}</span>
+        <strong style="font-family:var(--font-mono);">${r.weight}%</strong>
+      </div>
+    `).join("");
+    const vals = ["gWs","gEx","gAt"].map(id => parseFloat(document.getElementById(id).value) || 0);
+    document.getElementById("gTotal").textContent = rows.reduce((a, r, i) => a + vals[i] * r.weight / 100, 0).toFixed(2);
+  }
+  document.querySelectorAll("#trackToggle .pill").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll("#trackToggle .pill").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    track = b.dataset.track;
+    renderEval();
+  }));
+  ["gWs","gEx","gAt"].forEach(id => document.getElementById(id).addEventListener("input", renderEval));
+  renderEval();
+
+  // ===== WEB SERVER REGISTRATION PICKER & LIVE BOARD =====
+  const REPO = "nunososorio/bhs2027";
+  const wsFilter = document.getElementById("wsFilter");
+  const wsSelect = document.getElementById("wsSelect");
+  const hideTakenToggle = document.getElementById("hideTakenToggle");
+  const pickerStats = document.getElementById("pickerStats");
+  const catalogMeta = document.getElementById("catalogMeta");
+  const memberInputs = Array.from(document.querySelectorAll(".member-in"));
+  const quickTrack = document.getElementById("quickTrack");
+  const previewBox = document.getElementById("previewBox");
+  const previewStatus = document.getElementById("previewStatus");
+  const previewPages = document.getElementById("previewPages");
+  const previewName = document.getElementById("previewName");
+  const previewTitle = document.getElementById("previewTitle");
+  const previewPaperRow = document.getElementById("previewPaperRow");
+  const previewPaperLink = document.getElementById("previewPaperLink");
+  const previewServerRow = document.getElementById("previewServerRow");
+  const previewServerVal = document.getElementById("previewServerVal");
+  const previewGroupRow = document.getElementById("previewGroupRow");
+  const previewMemberCount = document.getElementById("previewMemberCount");
+  const previewMembersList = document.getElementById("previewMembersList");
+  const btnClaim = document.getElementById("btnClaimSelected");
+  const bodyEl = document.getElementById("claimsBody");
+  const msgEl = document.getElementById("claimStatusMsg");
+
+  let catalog = [], allClaims = [], takenByName = new Map(), selectedServer = null;
+  const esc = s => String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  const norm = s => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  function parseField(md, headings) {
+    for (const h of headings) {
+      const re = new RegExp("###\\s*" + h + "\\s*\\r?\\n+([\\s\\S]*?)(?=\\r?\\n###\\s|\\r?\\n---|$)", "i");
+      const m = (md || "").match(re);
+      if (m) { const v = m[1].trim(); if (v && !/^_no response_$/i.test(v)) return v; }
+    }
+    return "";
+  }
+  const getMembers = () => memberInputs.map(i => i.value.trim()).filter(Boolean);
+  const findClaim = srv => srv ? (takenByName.get(norm(srv.name)) || null) : null;
+
+  function buildUrl(srv, members) {
+    const p = new URLSearchParams();
+    p.set("template", "webserver-registration.yml");
+    const shortM = members.length <= 3 ? members.join(", ") : `${members.slice(0,2).join(", ")} + ${members.length - 2} more`;
+    p.set("title", shortM ? `${srv.name} — ${shortM}` : srv.name);
+    p.set("server_name", srv.name);
+    if (members.length) p.set("members", members.join("\n"));
+    if (quickTrack.value) p.set("track", quickTrack.value);
+    if (srv.paper_url) p.set("nar_url", srv.paper_url);
+    if (srv.server_url) p.set("server_url", srv.server_url);
+    return `https://github.com/${REPO}/issues/new?${p.toString()}`;
+  }
+
+  function renderPreview() {
+    const members = getMembers();
+    previewGroupRow.style.display = members.length ? "block" : "none";
+    previewMemberCount.textContent = String(members.length);
+    previewMembersList.textContent = members.join(", ");
+    if (!selectedServer) {
+      previewBox.classList.remove("taken");
+      previewStatus.textContent = "Auto-Filled Details";
+      previewStatus.className = "kicker c-teal";
+      previewName.textContent = "Select a web server on the left";
+      previewTitle.textContent = "Paper title, NAR DOI link, and live web server URL appear automatically when you pick an article.";
+      previewPaperRow.style.display = "none";
+      previewServerRow.style.display = "none";
+      btnClaim.classList.add("disabled-link");
+      btnClaim.textContent = "1. Pick a Web Server & Add Names ↗";
+      btnClaim.href = "#";
+      return;
+    }
+    const srv = selectedServer, claim = findClaim(srv);
+    previewPages.textContent = srv.pages ? `pp. ${srv.pages}` : "";
+    previewName.textContent = srv.name;
+    previewTitle.textContent = srv.title;
+    previewPaperRow.style.display = srv.paper_url ? "block" : "none";
+    if (srv.paper_url) { previewPaperLink.href = srv.paper_url; previewPaperLink.textContent = srv.paper_url + " ↗"; }
+    previewServerRow.style.display = "block";
+    previewServerVal.innerHTML = srv.server_url
+      ? `<a href="${esc(srv.server_url)}" target="_blank" rel="noopener">${esc(srv.server_url)} &#8599;</a>`
+      : `<span style="color:var(--ink-faint);">Check NAR paper above for live URL.</span>`;
+    if (claim) {
+      previewBox.classList.add("taken");
+      previewStatus.textContent = `TAKEN · #${claim.number}`;
+      previewStatus.className = "kicker c-crimson";
+      btnClaim.classList.add("disabled-link");
+      btnClaim.textContent = `Already Claimed (#${claim.number})`;
+      btnClaim.href = "#";
+    } else {
+      previewBox.classList.remove("taken");
+      previewStatus.textContent = members.length ? "Ready to Submit" : "Available · Add Names";
+      previewStatus.className = members.length ? "kicker c-teal" : "kicker c-amber";
+      btnClaim.classList.remove("disabled-link");
+      btnClaim.textContent = members.length ? `Submit "${srv.name}" (${members.length} members) ↗` : `Claim "${srv.name}" on GitHub ↗`;
+      btnClaim.href = buildUrl(srv, members);
+    }
+  }
+
+  function renderDropdown() {
+    if (!catalog.length) return;
+    const q = wsFilter.value.trim().toLowerCase(), hide = hideTakenToggle.checked;
+    let taken = 0; catalog.forEach(s => { if (findClaim(s)) taken += 1; });
+    const list = catalog.filter(s => (!hide || !findClaim(s)) && (!q || `${s.name} ${s.title}`.toLowerCase().includes(q)));
+    const prev = selectedServer ? selectedServer.name : "";
+    wsSelect.innerHTML = "";
+    list.forEach(s => {
+      const claim = findClaim(s), opt = document.createElement("option");
+      opt.value = s.name;
+      const sub = s.title.length > 70 ? s.title.slice(0,68) + "…" : s.title;
+      opt.textContent = claim ? `[TAKEN · #${claim.number}] ${s.name}` : `${s.name} — ${sub}`;
+      if (claim) opt.disabled = true;
+      if (s.name === prev && !claim) opt.selected = true;
+      wsSelect.appendChild(opt);
+    });
+    pickerStats.textContent = `Showing ${list.length} of ${catalog.length} · ${catalog.length - taken} available · ${taken} taken`;
+    renderPreview();
+  }
+
+  function renderClaims() {
+    if (!allClaims.length) {
+      bodyEl.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--ink-muted);padding:1.2rem;">No groups registered yet — pick a web server above!</td></tr>`;
+      return;
+    }
+    bodyEl.innerHTML = allClaims.map(c => {
+      const cm = catalog.find(s => norm(s.name) === norm(c.server));
+      const nar = (cm && cm.paper_url) || c.nar || "";
+      const srv = (cm && cm.server_url) || c.srvUrl || "";
+      const badge = c.isDup ? `<span class="status-pill st-dup">Duplicate</span>` : c.isConfirmed ? `<span class="status-pill st-ok">Confirmed</span>` : `<span class="status-pill st-pend">Registered</span>`;
+      return `<tr>
+        <td>${badge}</td>
+        <td><strong>${esc(c.server || c.title)}</strong></td>
+        <td style="font-size:0.81rem;white-space:pre-line;">${esc(c.members || "—")}</td>
+        <td style="font-size:0.79rem;color:var(--ink-faint);">${esc(c.track || "—")}</td>
+        <td style="white-space:nowrap;font-size:0.78rem;display:flex;gap:0.5rem;">
+          ${nar ? `<a href="${esc(nar)}" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;">Paper &#8599;</a>` : ""}
+          ${srv ? `<a href="${esc(srv)}" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;">Server &#8599;</a>` : ""}
+          <a href="${esc(c.issueUrl)}" target="_blank" rel="noopener" style="color:var(--ink-faint);">#${c.number}</a>
+        </td>
+      </tr>`;
+    }).join("");
+  }
+
+  async function loadClaims() {
+    msgEl.textContent = "Fetching live registrations...";
+    try {
+      const res = await fetch(`https://api.github.com/repos/${REPO}/issues?state=open&per_page=100`, { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const issues = await res.json();
+      allClaims = issues.filter(i => !i.pull_request && ((i.labels || []).some(l => l.name === "webserver-claim") || /###\s*(?:Chosen Web Server|Web Server Name)/i.test(i.body || ""))).map(i => {
+        const labels = (i.labels || []).map(l => l.name);
+        return {
+          number: i.number, title: i.title, issueUrl: i.html_url,
+          server: parseField(i.body, ["Chosen Web Server", "Web Server Name"]),
+          members: parseField(i.body, ["Group Participants \\(4–5 members\\)", "Group Participants", "Team Members \\(4–5 members\\)", "Team Members"]),
+          track: parseField(i.body, ["Degree Track"]),
+          nar: parseField(i.body, ["NAR Paper URL or DOI"]),
+          srvUrl: parseField(i.body, ["Live Web Server URL"]),
+          isDup: labels.includes("duplicate-claim"),
+          isConfirmed: labels.includes("confirmed")
+        };
+      });
+      takenByName.clear();
+      allClaims.forEach(c => { if (!c.isDup && c.server) takenByName.set(norm(c.server), c); });
+      msgEl.textContent = `${allClaims.length} group(s) registered live`;
+      renderDropdown(); renderClaims();
+    } catch (e) {
+      msgEl.textContent = `GitHub API error (${e.message})`;
+    }
+  }
+
+  fetch("nar-webservers.json", { cache: "no-store" }).then(r => r.json()).then(j => {
+    catalog = j.servers || [];
+    catalogMeta.textContent = `${j.label || "NAR Vol. 54 W1"} · ${catalog.length} web servers`;
+    renderDropdown(); renderClaims();
+  }).catch(() => { catalogMeta.textContent = "NAR catalog unavailable"; });
+
+  wsSelect.addEventListener("change", () => { selectedServer = catalog.find(s => s.name === wsSelect.value) || null; renderPreview(); });
+  wsFilter.addEventListener("input", renderDropdown);
+  hideTakenToggle.addEventListener("change", renderDropdown);
+  memberInputs.forEach(inp => inp.addEventListener("input", renderPreview));
+  quickTrack.addEventListener("change", renderPreview);
+  document.getElementById("btnRefreshClaims").addEventListener("click", loadClaims);
+  loadClaims();
+
+  // ===== LINUX COMMAND LAB =====
+  const COMMANDS = [
+    { cat: "nav", label: "Navigation", title: "Where am I & inspect directory", cmd: "pwd && ls -lah", desc: "Print current path and list all files with human-readable sizes." },
+    { cat: "nav", label: "Navigation", title: "Locate sequencing files", cmd: "find . -maxdepth 3 -name '*.fastq.gz'", desc: "Find compressed FASTQ files inside nested folders." },
+    { cat: "inspect", label: "Inspect", title: "Preview without loading full file", cmd: "head -n 12 sample.fastq && tail -n 8 sample.fastq", desc: "Inspect headers and ends of multi-gigabyte biological files safely." },
+    { cat: "inspect", label: "Inspect", title: "Stream compressed FASTQ", cmd: "zcat reads.fastq.gz | head -n 8", desc: "Read the first 2 FASTQ records without decompressing to disk." },
+    { cat: "bio", label: "FASTA / FASTQ", title: "Count FASTA records accurately", cmd: "grep -c '^>' sequences.fasta", desc: "Counts '>' header lines instead of wrapped sequence lines." },
+    { cat: "bio", label: "FASTA / FASTQ", title: "Count FASTQ reads accurately", cmd: "echo $(($(wc -l < sample.fastq) / 4))", desc: "Divides total lines by 4 (safe even if '@' appears in quality scores!)." },
+    { cat: "pipes", label: "Pipes", title: "Top 10 most frequent gene IDs", cmd: "cut -f1 table.tsv | tail -n +2 | sort | uniq -c | sort -nr | head -n 10", desc: "Extract column 1, skip header, sort, count occurrences, rank top 10." },
+    { cat: "pipes", label: "Pipes", title: "Filter significant genes with awk", cmd: "awk -F',' 'NR==1 || ($6 < 0.05 && ($2 > 1 || $2 < -1))' deg_results.csv > sig_genes.csv", desc: "Preserve header (NR==1) and filter by adjusted p-value and log2FC." }
+  ];
+  const grid = document.getElementById("cmdGrid"), bar = document.getElementById("cmdFilters");
+  let activeF = "all";
+  function renderCmds() {
+    const list = activeF === "all" ? COMMANDS : COMMANDS.filter(c => c.cat === activeF);
+    grid.innerHTML = list.map(c => `
+      <div class="cmd-card">
+        <div class="cmd-top"><span class="cmd-cat">${esc(c.label)}</span><button class="copy-mini" type="button" data-c="${esc(c.cmd)}">Copy</button></div>
+        <strong style="font-size:0.93rem;">${esc(c.title)}</strong>
+        <pre class="code-block"><code>${esc(c.cmd)}</code></pre>
+        <p style="font-size:0.81rem;color:var(--ink-muted);margin:0;">${esc(c.desc)}</p>
+      </div>
+    `).join("");
+    grid.querySelectorAll("[data-c]").forEach(b => b.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(b.dataset.c); b.textContent = "Copied!"; setTimeout(() => { b.textContent = "Copy"; }, 1100); } catch (_) {}
+    }));
+  }
+  bar.querySelectorAll(".pill").forEach(p => p.addEventListener("click", () => {
+    bar.querySelectorAll(".pill").forEach(x => x.classList.remove("active"));
+    p.classList.add("active"); activeF = p.dataset.f; renderCmds();
+  }));
+  renderCmds();
+})();
+</script>
+</body>
+</html>

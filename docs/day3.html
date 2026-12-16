@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 3 · Feb 11 — Biological Sequences &amp; Databases · BHS 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/bhs.css">
+<style>
+  textarea.seq-box { width: 100%; min-height: 140px; padding: 0.8rem 0.9rem; border-radius: var(--radius-sm); border: 1px solid var(--rule-strong); background: var(--bg); color: var(--ink); font-family: var(--font-mono); font-size: 0.82rem; line-height: 1.5; resize: vertical; }
+  .phred-strip { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 0.75rem; font-family: var(--font-mono); }
+  .base-cell { display: flex; flex-direction: column; align-items: center; min-width: 24px; padding: 0.25rem 0.18rem; border-radius: 5px; font-size: 0.72rem; font-weight: 700; }
+  .q-high { background: var(--ok-soft); color: var(--ok); border: 1px solid rgba(16,185,129,0.35); }
+  .q-mid { background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(245,158,11,0.35); }
+  .q-low { background: var(--err-soft); color: var(--err); border: 1px solid rgba(239,68,68,0.35); }
+  .q-val { font-size: 0.62rem; font-weight: 500; opacity: 0.85; }
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <div class="wrap topnav-inner">
+    <a class="nav-brand" href="index.html">
+      <span class="brand-badge">BHS 2027</span>
+      <span>Course Map</span>
+    </a>
+    <div class="nav-links">
+        <a href="index.html" class="">Course Map</a>
+        <a href="day1.html" class="">Class 1 · Feb 8</a>
+        <a href="day2.html" class="">Class 2 · Feb 10 (AI Role-Play)</a>
+        <a href="day3.html" class="active">Class 3 · Feb 11</a>
+        <a href="day4-6.html" class="">Classes 4–6 · Feb 12–17</a>
+        <a href="presentations.html" class="">Presentations & Exam · Feb 22–26</a>
+    </div>
+    <div class="nav-right">
+      <select class="nav-select" id="navPathwaySelect" title="Select your personalized biomedical pathway" aria-label="Personalized Pathway">
+        <option value="oncology">Track: Oncology</option>
+        <option value="infectious">Track: Infectious / AMR</option>
+        <option value="singlecell">Track: Single-Cell</option>
+        <option value="proteomics">Track: Proteomics</option>
+      </select>
+      <button class="nav-btn" id="qrBtn" type="button" title="Project QR code for this class">QR</button>
+      <button class="nav-btn" id="themeToggle" type="button">Dark</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Class 3 &middot; Thu, 11 Feb 2027 &middot; 09:30–13:00 &middot; Room G2.02 (SR)</div>
+    <h1>Biological Sequences, Quality Scores &amp; Public Databases</h1>
+    <p class="lead">
+      Decode FASTA/FASTQ files and Phred-33 base-calling error probabilities manually, then navigate reference databases (NCBI, Ensembl, UniProt, TCGA, Galaxy) and verify your Web Server Project dataset source.
+    </p>
+    <div class="hero-pills">
+      <a class="cta-btn primary" href="#fastq-lab">Interactive FASTQ / Phred Lab</a>
+      <a class="cta-btn" href="#databases">Core Reference Databases</a>
+      <a class="cta-btn" href="day1.html#ws-registry">Check Web Server Registry</a>
+    </div>
+  </div>
+</header>
+
+<main class="content">
+  <div class="wrap">
+
+    <section class="cockpit-grid">
+      <div class="cockpit-card c-teal">
+        <h3>Learning Objectives</h3>
+        <ul>
+          <li>Distinguish FASTA vs. 4-line FASTQ formats and calculate Phred-33 error probabilities.</li>
+          <li>Retrieve curated sequences &amp; metadata from NCBI, Ensembl, UniProt, or TCGA.</li>
+          <li>Evaluate GDPR / data-privacy risks before uploading clinical data to web servers.</li>
+        </ul>
+      </div>
+      <div class="cockpit-card c-amber">
+        <h3>AI Policy &amp; Tools</h3>
+        <ul>
+          <li><span class="ai-badge ai-no">09:30–11:00: Sem IA</span></li>
+          <li><span class="ai-badge ai-assisted">11:30–13:00: IA Assistida</span></li>
+          <li>Tools: Browser FASTQ/Phred Inspector, NCBI, Ensembl, UniProt, TCGA/GDC, Galaxy Europe.</li>
+        </ul>
+      </div>
+      <div class="cockpit-card c-blue">
+        <h3>Time Management</h3>
+        <ul>
+          <li><strong>09:30–11:00:</strong> Biological Sequences &amp; Phred Quality (AUBICS00007)</li>
+          <li><strong>11:30–12:45:</strong> Public Databases &amp; Novel Dataset Sourcing (AUBICS00008)</li>
+          <li><strong>12:45–13:00:</strong> AI-Free Micro-Evidence #3</li>
+        </ul>
+      </div>
+      <div class="cockpit-card c-crimson">
+        <h3>Micro-Evidence #3 (Sem IA)</h3>
+        <ul>
+          <li>Justify a trimming cutoff on a degraded 3' read tail and verify one database accession for your Web Server Project.</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="pathway-bar">
+      <div><strong>Active Pathway (<span data-pw-field="label"></span>):</strong> Click <em>Load My Pathway Sample</em> below to inspect a sequence relevant to your area.</div>
+      <a class="btn" href="index.html">Switch Track</a>
+    </div>
+
+    <section class="block" id="fastq-lab">
+      <div class="block-head">
+        <h2>Session 3.1 (09:30–11:00) · Interactive FASTA / FASTQ &amp; Phred-33 Inspector</h2>
+        <span class="ai-badge ai-no">Sem IA — Manual Interpretation</span>
+      </div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.6rem;">
+          <span style="font-size:0.84rem;color:var(--ink-muted);">Paste a FASTQ (4 lines) or FASTA sequence below:</span>
+          <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+            <button class="btn primary" id="btnSamplePathway" type="button">Load My Pathway Sample</button>
+            <button class="btn" id="btnSampleFastq" type="button">Generic FASTQ</button>
+            <button class="btn" id="btnAnalyzeSeq" type="button">Inspect</button>
+          </div>
+        </div>
+        <textarea class="seq-box" id="seqInput"></textarea>
+        <div class="grid-4" style="margin-top:0.9rem;">
+          <div class="card" style="padding:0.7rem 0.85rem;box-shadow:none;background:var(--surface-subtle);">
+            <div style="font-size:0.68rem;font-weight:700;text-transform:uppercase;color:var(--ink-faint);">Format &amp; Length</div>
+            <div id="mLen" style="font-family:var(--font-serif);font-size:1.2rem;font-weight:700;">—</div>
+          </div>
+          <div class="card" style="padding:0.7rem 0.85rem;box-shadow:none;background:var(--surface-subtle);">
+            <div style="font-size:0.68rem;font-weight:700;text-transform:uppercase;color:var(--ink-faint);">GC Content</div>
+            <div id="mGc" style="font-family:var(--font-serif);font-size:1.2rem;font-weight:700;">—</div>
+          </div>
+          <div class="card" style="padding:0.7rem 0.85rem;box-shadow:none;background:var(--surface-subtle);">
+            <div style="font-size:0.68rem;font-weight:700;text-transform:uppercase;color:var(--ink-faint);">Mean Phred Q</div>
+            <div id="mMeanQ" style="font-family:var(--font-serif);font-size:1.2rem;font-weight:700;">—</div>
+          </div>
+          <div class="card" style="padding:0.7rem 0.85rem;box-shadow:none;background:var(--surface-subtle);">
+            <div style="font-size:0.68rem;font-weight:700;text-transform:uppercase;color:var(--ink-faint);">Bases Q &ge; 30</div>
+            <div id="mQ30" style="font-family:var(--font-serif);font-size:1.2rem;font-weight:700;">—</div>
+          </div>
+        </div>
+        <div id="revCompOut" style="margin-top:0.75rem;font-size:0.8rem;color:var(--ink-muted);word-break:break-all;"></div>
+        <div id="phredStrip" class="phred-strip"></div>
+        <p style="font-size:0.75rem;color:var(--ink-faint);margin-top:0.65rem;">
+          Phred-33: <code class="inline">Q = ASCII(char) - 33</code>, error probability <code class="inline">P = 10^(-Q/10)</code>. Green: Q &ge; 30 (&le;0.1% error) &middot; Amber: Q 20–29 &middot; Red: Q &lt; 20.
+        </p>
+      </div>
+    </section>
+
+    <section class="block" id="databases">
+      <div class="block-head">
+        <h2>Session 3.2 (11:30–13:00) · Public Databases &amp; Novel Data Sourcing</h2>
+        <span class="ai-badge ai-assisted">IA Assistida</span>
+      </div>
+      <div class="grid-2">
+        <div class="card accent-top c-teal">
+          <span class="kicker">Primary Repositories</span>
+          <h3>Where to Get Real Novel Data (Not Tutorials!)</h3>
+          <div style="display:grid;gap:0.5rem;margin-top:0.75rem;">
+            <a class="btn" href="https://www.ncbi.nlm.nih.gov/" target="_blank" rel="noopener" style="justify-content:space-between;"><span><strong>NCBI</strong> (PubMed, GenBank, SRA, ClinVar, BLAST)</span><span>ncbi.nlm.nih.gov &#8599;</span></a>
+            <a class="btn" href="https://www.ensembl.org/" target="_blank" rel="noopener" style="justify-content:space-between;"><span><strong>Ensembl</strong> (Genome Browser &amp; VEP)</span><span>ensembl.org &#8599;</span></a>
+            <a class="btn" href="https://www.uniprot.org/" target="_blank" rel="noopener" style="justify-content:space-between;"><span><strong>UniProt</strong> (Protein Sequences &amp; Structures)</span><span>uniprot.org &#8599;</span></a>
+            <a class="btn" href="https://portal.gdc.cancer.gov/" target="_blank" rel="noopener" style="justify-content:space-between;"><span><strong>TCGA / GDC Portal</strong> (Cancer Genomics)</span><span>portal.gdc.cancer.gov &#8599;</span></a>
+            <a class="btn" href="https://usegalaxy.eu/" target="_blank" rel="noopener" style="justify-content:space-between;"><span><strong>Galaxy Europe</strong> (Reproducible Web Workflows)</span><span>usegalaxy.eu &#8599;</span></a>
+          </div>
+        </div>
+        <div class="card accent-top c-amber">
+          <span class="kicker">Applied Bridge</span>
+          <h3>Variant Analysis &amp; Web Server Readiness</h3>
+          <p>Use this session to verify that your group's claimed NAR Vol. 54 W1 web server is online and select a real public accession ID to test during the Feb 16 &amp; 18 workdays.</p>
+          <div style="display:grid;gap:0.55rem;margin-top:0.85rem;">
+            <a class="btn primary" href="day1.html#ws-registry">Open Web Server Registration Board &rarr;</a>
+            <a class="btn" href="https://nunososorio.github.io/tb.html" target="_blank" rel="noopener">M. tuberculosis Variant Tutorial (/tb.html) &#8599;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="micro">
+      <div class="micro-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+          <span class="ai-badge ai-no">Zona Sem IA &middot; Micro-Evidence #3 (12:45–13:00)</span>
+          <span data-micro-status="me_day3" style="font-family:var(--font-mono);font-size:0.75rem;color:var(--ink-faint);">Not started yet</span>
+        </div>
+        <h3 style="margin-top:0.55rem;">Quality Decision &amp; Data Governance</h3>
+        <p style="font-size:0.86rem;color:var(--ink-muted);margin-top:0.3rem;">
+          Without AI: (1) Looking at the red bases at the 3' end of the sample FASTQ above, explain why trimming improves variant/alignment accuracy; (2) write down the public database accession (or anonymized source) your group plans to test on your NAR Web Server.
+        </p>
+        <textarea data-micro-key="me_day3" placeholder="Write your concise answer here (auto-saved)..."></textarea>
+        <div style="margin-top:0.75rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+          <a class="btn" href="day2.html">&larr; Previous: Class 2</a>
+          <a class="btn primary" href="day4-6.html">Next: Classes 4–6 (Omics &amp; Python) &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <div>BHS 2027 (18th Edition) &middot; Room G2.02 (SR) &middot; Escola de Medicina, Universidade do Minho &middot; Nuno S. Osório &amp; Bruno Costa</div>
+    <div>
+      <a href="https://github.com/nunososorio/bhs2027" target="_blank" rel="noopener">GitHub Repo</a> &middot;
+      <a href="https://nunososorio.github.io/omics/">Omics Explorer</a> &middot;
+      <a href="https://nunososorio.github.io/dr/">Dimensionality Reduction</a> &middot;
+      <a href="https://nunososorio.github.io/">Main Catalog</a>
+    </div>
+  </div>
+</footer>
+<script src="assets/bhs.js"></script>
+<script>
+(() => {
+  const elIn = document.getElementById("seqInput");
+  const elLen = document.getElementById("mLen"), elGc = document.getElementById("mGc"), elMeanQ = document.getElementById("mMeanQ"), elQ30 = document.getElementById("mQ30"), elRev = document.getElementById("revCompOut"), elStrip = document.getElementById("phredStrip");
+  const GENERIC_FASTQ = `@SIM_READ_001 length=44\nATGGCTAGCGTACGATCGATGCTAGCTAGCATCGATCGTAGCTA\n+\nIIIIIIIIIIHHHHHGGGGGFFFFEEEDDDCCBB@@;;5522!!`;
+  const COMP = { A:"T", T:"A", C:"G", G:"C", N:"N" };
+
+  function inspect() {
+    const lines = elIn.value.trim().split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    if (!lines.length) return;
+    let fmt = "Plain", seq = "", qual = "";
+    if (lines[0].startsWith("@") && lines.length >= 4 && lines[2].startsWith("+")) {
+      fmt = "FASTQ"; seq = lines[1].toUpperCase(); qual = lines[3];
+    } else if (lines[0].startsWith(">")) {
+      fmt = "FASTA"; seq = lines.slice(1).join("").toUpperCase();
+    } else { seq = lines.join("").toUpperCase(); }
+
+    const isDna = /^[ACGTN]+$/.test(seq);
+    elLen.textContent = `${fmt} · ${seq.length} ${isDna ? "bp" : "aa"}`;
+    if (isDna) {
+      const gc = seq.length ? ((seq.match(/[GC]/g) || []).length / seq.length * 100) : 0;
+      elGc.textContent = `${gc.toFixed(1)}%`;
+      elRev.innerHTML = `<strong>Reverse complement (5'&rarr;3'):</strong> <code class="inline">${seq.split("").reverse().map(b => COMP[b] || "N").join("")}</code>`;
+    } else {
+      elGc.textContent = "Protein";
+      elRev.innerHTML = `<strong>Sequence type:</strong> Amino-acid FASTA (reverse complement N/A).`;
+    }
+
+    if (qual && qual.length === seq.length) {
+      const qs = Array.from(qual).map(ch => Math.max(0, ch.charCodeAt(0) - 33));
+      const mean = qs.reduce((a, b) => a + b, 0) / qs.length;
+      const q30 = qs.filter(q => q >= 30).length;
+      elMeanQ.textContent = `Q${mean.toFixed(1)}`;
+      elQ30.textContent = `${(q30 / qs.length * 100).toFixed(0)}% (${q30}/${qs.length})`;
+      elStrip.innerHTML = qs.slice(0, 120).map((q, i) => `<span class="base-cell ${q>=30?"q-high":q>=20?"q-mid":"q-low"}" title="Pos ${i+1}: ${seq[i]} | Q=${q}"><span>${seq[i]}</span><span class="q-val">${q}</span></span>`).join("");
+    } else {
+      elMeanQ.textContent = "N/A";
+      elQ30.textContent = fmt === "FASTA" ? "No quality line" : "Length mismatch";
+      elStrip.innerHTML = "";
+    }
+  }
+
+  function loadPathwaySeq() { elIn.value = window.getActivePathway().fastq_sample; inspect(); }
+  document.getElementById("btnSamplePathway").addEventListener("click", loadPathwaySeq);
+  document.getElementById("btnSampleFastq").addEventListener("click", () => { elIn.value = GENERIC_FASTQ; inspect(); });
+  document.getElementById("btnAnalyzeSeq").addEventListener("click", inspect);
+  window.addEventListener("bhs:pathway-changed", loadPathwaySeq);
+  loadPathwaySeq();
+})();
+</script>
+</body>
+</html>

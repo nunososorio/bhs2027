@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 2 · Feb 10 — Wet-Lab × Bioinformatician+AI Role-Play Lab · BHS 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/bhs.css">
+<style>
+  .stage-card {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--card-col, var(--accent));
+    border-radius: var(--radius-md);
+    padding: 1.05rem 1.2rem;
+    box-shadow: var(--shadow-sm);
+    display: grid;
+    gap: 0.55rem;
+  }
+  .stage-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .prompt-box {
+    background: #0F1724;
+    color: #E2E8F0;
+    border-radius: var(--radius-sm);
+    padding: 0.8rem 0.95rem;
+    font-family: var(--font-mono);
+    font-size: 0.77rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+  }
+  details.pitfall-box {
+    background: var(--crimson-soft);
+    border: 1px dashed var(--crimson);
+    border-radius: var(--radius-sm);
+    padding: 0.7rem 0.9rem;
+    font-size: 0.84rem;
+  }
+  details.pitfall-box summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--crimson);
+  }
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <div class="wrap topnav-inner">
+    <a class="nav-brand" href="index.html">
+      <span class="brand-badge">BHS 2027</span>
+      <span>Course Map</span>
+    </a>
+    <div class="nav-links">
+        <a href="index.html" class="">Course Map</a>
+        <a href="day1.html" class="">Class 1 · Feb 8</a>
+        <a href="day2.html" class="active">Class 2 · Feb 10 (AI Role-Play)</a>
+        <a href="day3.html" class="">Class 3 · Feb 11</a>
+        <a href="day4-6.html" class="">Classes 4–6 · Feb 12–17</a>
+        <a href="presentations.html" class="">Presentations & Exam · Feb 22–26</a>
+    </div>
+    <div class="nav-right">
+      <select class="nav-select" id="navPathwaySelect" title="Select your personalized biomedical pathway" aria-label="Personalized Pathway">
+        <option value="oncology">Track: Oncology</option>
+        <option value="infectious">Track: Infectious / AMR</option>
+        <option value="singlecell">Track: Single-Cell</option>
+        <option value="proteomics">Track: Proteomics</option>
+      </select>
+      <button class="nav-btn" id="qrBtn" type="button" title="Project QR code for this class">QR</button>
+      <button class="nav-btn" id="themeToggle" type="button">Dark</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Class 2 &middot; Wed, 10 Feb 2027 &middot; 09:30–18:00 &middot; Room G2.02 (SR)</div>
+    <h1>Role-Play Lab: Wet-Lab Researcher &times; Bioinformatician + AI</h1>
+    <p class="lead">
+      Transpose software requirements engineering into modern bioinformatics: conduct a recorded wet-lab consultation, use parallel AI agents to define gold-standard requirements, pilot a 1-sample script, audit failures critically, draft a paper-ready Methods section, and defend your workflow without AI.
+    </p>
+    <div class="hero-pills">
+      <a class="cta-btn primary" href="#personas">1. Open Personas &amp; Data Folder &darr;</a>
+      <a class="cta-btn" href="#stages">2. 6-Stage Role-Play &amp; Phase Timer</a>
+      <a class="cta-btn" href="https://colab.research.google.com/github/nunososorio/bhs2027/blob/main/notebooks/01_ai_agents_bioinformatics.ipynb" target="_blank" rel="noopener">Open AI Agent Notebook (Colab) &#8599;</a>
+      <a class="cta-btn" href="#defense">3. Critical Defense &amp; Micro-Evidence #2</a>
+    </div>
+  </div>
+</header>
+
+<main class="content">
+  <div class="wrap">
+
+    <!-- CLASS 2 PEDAGOGICAL COCKPIT -->
+    <section class="cockpit-grid">
+      <div class="cockpit-card c-teal">
+        <h3>Learning Objectives</h3>
+        <ul>
+          <li>Elicit experimental &amp; statistical constraints from a wet-lab collaborator before writing code.</li>
+          <li>Orchestrate parallel LLM agents for requirements, 1-sample pilot scripts, QC, and paper Methods.</li>
+          <li>Detect hidden biological/methodological AI failures and defend pipeline decisions orally.</li>
+        </ul>
+      </div>
+      <div class="cockpit-card c-ok">
+        <h3>AI Policy &amp; Tools</h3>
+        <ul>
+          <li><span class="ai-badge ai-no">Stages 1 &amp; 6: Sem IA</span></li>
+          <li><span class="ai-badge ai-agentic">Stages 2–5: IA Agêntica</span></li>
+          <li>Tools: Audio recorder / voice-to-text, ChatGPT/Gemini/Claude (2 parallel tabs), Google Colab (<code class="inline">01_ai_agents</code>).</li>
+        </ul>
+      </div>
+      <div class="cockpit-card c-blue">
+        <h3>Time Management</h3>
+        <ul>
+          <li><strong>09:30–10:15:</strong> Stage 1 Role-Play &amp; Transcript (No AI)</li>
+          <li><strong>10:15–13:00:</strong> Stages 2–3 Requirements + 1-Sample Pilot (AI)</li>
+          <li><strong>14:30–15:30:</strong> Stage 4 Critical Audit (When AI Fails)</li>
+          <li><strong>15:30–18:00:</strong> Stages 5–6 Methods + Oral Defense + Round Table</li>
+        </ul>
+      </div>
+      <div class="cockpit-card c-crimson">
+        <h3>Micro-Evidence #2 (Sem IA)</h3>
+        <ul>
+          <li><strong>Critical Defense (Stage 6):</strong> justify 1 pipeline choice &amp; 1 AI hallucination/omission you caught.</li>
+          <li>Captured at the end of Class 2 without AI assistance to counter <em>metacognitive laziness</em>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- STEP 1: PERSONALIZED OMICS PERSONAS & PROJECT FOLDER BRIEF -->
+    <section class="block" id="personas">
+      <div class="block-head">
+        <h2>Step 1 · Select Your Omics Scenario &amp; Personas</h2>
+        <span class="block-tag">Synced with your Personalized Pathway (or pick any scenario for your pair)</span>
+      </div>
+
+      <div class="pill-bar" id="scenarioPills">
+        <button class="pill" data-sc="oncology" type="button">Oncology (Bulk RNA-seq)</button>
+        <button class="pill" data-sc="infectious" type="button">Infectious (M. tuberculosis WGS)</button>
+        <button class="pill" data-sc="singlecell" type="button">Single-Cell (10x Neuro-Immuno)</button>
+        <button class="pill" data-sc="proteomics" type="button">Proteomics (Plasma DIA-MS)</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="card accent-top c-crimson">
+          <span class="kicker">Role A · Wet-Lab Scientist (Client)</span>
+          <h3 id="rpClientName">Loading persona...</h3>
+          <p id="rpClientBrief"></p>
+          <details class="pitfall-box" style="margin-top:0.8rem;">
+            <summary>Confidential Wet-Lab Notes (Click ONLY if you play the Wet-Lab Role!)</summary>
+            <p style="font-size:0.79rem;margin-top:0.4rem;color:var(--ink-muted);">Do <em>not</em> volunteer these immediately—reveal them only when the bioinformatician asks smart diagnostic questions!</p>
+            <ul id="rpPitfalls" style="margin:0.45rem 0 0 1.15rem;display:grid;gap:0.3rem;color:var(--ink);"></ul>
+          </details>
+        </div>
+
+        <div class="card accent-top c-teal">
+          <span class="kicker">Role B · New-Age Bioinformatician + AI</span>
+          <h3>Your Mission &amp; Project Folder Brief</h3>
+          <p id="rpBioinfBrief"></p>
+          <div style="margin-top:0.75rem;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.35rem;">
+              <strong style="font-size:0.78rem;text-transform:uppercase;color:var(--ink-faint);">Simulated Raw Data &amp; Papers Folder</strong>
+              <button class="btn" id="btnCopyFolder" type="button" style="padding:0.24rem 0.55rem;font-size:0.73rem;">Copy Folder Brief for LLM</button>
+            </div>
+            <pre class="code-block" id="rpFolderTree"></pre>
+          </div>
+          <p style="font-size:0.8rem;margin-top:0.6rem;"><strong>Gold-Standard Reference Stack (Instructor / Validation Key):</strong> <span id="rpGold" style="color:var(--accent);font-weight:600;"></span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: 6-STAGE ROLE-PLAY WORKFLOW + CONTEXTUAL PHASE TIMER -->
+    <section class="block" id="stages">
+      <div class="block-head">
+        <h2>Step 2 · 6-Stage Role-Play Workflow &amp; Classroom Phase Timer</h2>
+        <span class="block-tag">Structured AI / No-AI Cadence</span>
+      </div>
+
+      <div class="timer-box" style="margin-bottom:1.15rem;">
+        <div style="font-family:var(--font-mono);font-size:0.75rem;text-transform:uppercase;letter-spacing:0.09em;color:#5EEAD4;" id="rpTimerLabel">Stage 1 · Live Wet-Lab Consultation (No AI · 20:00)</div>
+        <div class="timer-clock" id="rpClock">20:00</div>
+        <div class="timer-bar"><div class="timer-fill" id="rpFill"></div></div>
+        <div style="display:flex;gap:0.4rem;flex-wrap:wrap;justify-content:center;">
+          <button class="cta-btn primary" id="rpStart" type="button">Start</button>
+          <button class="cta-btn" id="rpPause" type="button">Pause</button>
+          <button class="cta-btn" data-rp-stage="20|Stage 1 · Live Consultation (No AI · 20:00)" type="button">S1: Role-Play (20m)</button>
+          <button class="cta-btn" data-rp-stage="25|Stage 2 · Requirements &amp; Diagram (AI · 25:00)" type="button">S2: Reqs (25m)</button>
+          <button class="cta-btn" data-rp-stage="35|Stage 3 · 1-Sample Pilot + Parallel Agent (AI · 35:00)" type="button">S3: Pilot (35m)</button>
+          <button class="cta-btn" data-rp-stage="30|Stage 4 · Critical Validation &amp; Failure Hunt (30:00)" type="button">S4: Audit (30m)</button>
+          <button class="cta-btn" data-rp-stage="30|Stage 5 · Visualization &amp; Paper Methods (AI · 30:00)" type="button">S5: Methods (30m)</button>
+          <button class="cta-btn" data-rp-stage="25|Stage 6 · Oral Defense &amp; Micro-Evidence (No AI · 25:00)" type="button">S6: Defense (25m)</button>
+        </div>
+      </div>
+
+      <div style="display:grid;gap:0.9rem;">
+        <!-- STAGE 1 -->
+        <div class="stage-card c-crimson">
+          <div class="stage-head">
+            <div><span class="kicker">Stage 1 · 20 min</span> <strong style="margin-left:0.4rem;">Client Consultation Role-Play &amp; Audio Recording</strong></div>
+            <span class="ai-badge ai-no">Sem IA — Human Dialogue First</span>
+          </div>
+          <p style="margin:0;font-size:0.87rem;color:var(--ink-muted);">
+            Pair up: <strong>Wet-Lab Scientist</strong> vs. <strong>Bioinformatician</strong>. Run a 15-minute live consultation while recording the audio (phone voice memo, Teams/Zoom live transcript, or Whisper). Probe experimental design, sample QC, biological replicates, clinical data sensitivity, and expected figures.
+          </p>
+        </div>
+
+        <!-- STAGE 2 -->
+        <div class="stage-card c-ok">
+          <div class="stage-head">
+            <div><span class="kicker">Stage 2 · 25 min</span> <strong style="margin-left:0.4rem;">LLM Requirements Elicitation, Gold-Standard Methods &amp; Workflow Diagram</strong></div>
+            <span class="ai-badge ai-agentic">IA Agêntica · Agent 1</span>
+          </div>
+          <p style="margin:0;font-size:0.87rem;color:var(--ink-muted);">
+            Feed your <strong>consultation transcript + the Project Folder Brief</strong> into your LLM. Iterate 2–3 times to refine analytical requirements into bullet points, benchmark gold-standard tools, and generate a visual workflow diagram (Mermaid or ASCII).
+          </p>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:0.76rem;color:var(--ink-faint);">STARTER PROMPT — AGENT 1 (REQUIREMENTS &amp; ARCHITECTURE)</strong>
+            <button class="btn" data-copy-prompt="p1" type="button" style="padding:0.22rem 0.55rem;font-size:0.72rem;">Copy Prompt</button>
+          </div>
+          <div class="prompt-box" id="p1">You are a senior bioinformatics consultant. Below is (1) the transcript of my consultation with a wet-lab collaborator and (2) the project folder structure and reference papers.
+1. Draft structured analytical requirements (bullet points: Biological Question, Inputs, QC Gates, Statistical Model, Deliverables).
+2. Recommend gold-standard open-source tools/packages with justification and 1 alternative for each step.
+3. Generate a clear Mermaid flowchart of the end-to-end pipeline.
+4. List 5 critical clarifying questions I forgot to ask the wet-lab researcher.</div>
+        </div>
+
+        <!-- STAGE 3 -->
+        <div class="stage-card c-ok">
+          <div class="stage-head">
+            <div><span class="kicker">Stage 3 · 35 min</span> <strong style="margin-left:0.4rem;">1-Sample Pilot Script (Agent 1) + Parallel Non-Functional / Data-Model Audit (Agent 2)</strong></div>
+            <span class="ai-badge ai-agentic">IA Agêntica · Parallel Agents</span>
+          </div>
+          <p style="margin:0;font-size:0.87rem;color:var(--ink-muted);">
+            <strong>Agent 1 (Pilot Code):</strong> <span id="rpPilotTask"></span><br>
+            <strong>Agent 2 (Running in Parallel):</strong> While Agent 1 generates the 1-sample script, open a second chat tab to elicit <em>non-functional requirements</em> (reproducibility, container/conda versions, GDPR/clinical anonymization, compute/RAM limits, and expected file/metadata schema).
+          </p>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:0.76rem;color:var(--ink-faint);">STARTER PROMPT — AGENT 2 (PARALLEL NON-FUNCTIONAL &amp; GOVERNANCE AGENT)</strong>
+            <button class="btn" data-copy-prompt="p2" type="button" style="padding:0.22rem 0.55rem;font-size:0.72rem;">Copy Prompt</button>
+          </div>
+          <div class="prompt-box" id="p2">Act as a Bioinformatics Quality Assurance &amp; Data Governance Auditor. For this omics project:
+1. Identify non-functional requirements (reproducibility, software pinning, random seeds, GDPR/clinical de-identification, disk/RAM limits).
+2. Propose a clean tabular data model (sample metadata schema + QC pass/fail columns).
+3. Give me 5 tough questions to ask the wet-lab scientist about batch effects, controls, or outliers before scaling beyond 1 sample.</div>
+        </div>
+
+        <!-- STAGE 4 -->
+        <div class="stage-card c-amber" id="validation">
+          <div class="stage-head">
+            <div><span class="kicker">Stage 4 · 30 min (14:30–15:30)</span> <strong style="margin-left:0.4rem;">Critical Validation: When AI Fails &amp; Human-in-the-Loop Audit</strong></div>
+            <span class="ai-badge ai-assisted">Auditoria Humana Obrigatória</span>
+          </div>
+          <p style="margin:0;font-size:0.87rem;color:var(--ink-muted);">
+            Before scaling to all samples, audit your 1-sample pilot script and requirements against the <strong>4-Point BHS Verification Checklist</strong>:
+          </p>
+          <ul class="checklist">
+            <li><label><input type="checkbox" data-check-key="rp_v1"><span><strong>Code &amp; Parameter Reality Check:</strong> Confirmed every CLI flag, package version, and function argument actually exists (no hallucinated flags).</span></label></li>
+            <li><label><input type="checkbox" data-check-key="rp_v2"><span><strong>Biological &amp; Statistical Sanity:</strong> Checked for batch confounding, pseudoreplication, missing-value bias, or reference-genome mismatch.</span></label></li>
+            <li><label><input type="checkbox" data-check-key="rp_v3"><span><strong>1-Sample Dry Run:</strong> Verified exact input/output row counts and file formats on a tiny slice (<code class="inline">head -n 20</code>) by hand.</span></label></li>
+            <li><label><input type="checkbox" data-check-key="rp_v4"><span><strong>Data Governance Check:</strong> Confirmed no identifiable patient IDs or host human reads leave approved institutional storage.</span></label></li>
+          </ul>
+        </div>
+
+        <!-- STAGE 5 -->
+        <div class="stage-card c-ok">
+          <div class="stage-head">
+            <div><span class="kicker">Stage 5 · 30 min</span> <strong style="margin-left:0.4rem;">Publication Visualization Scripts &amp; Paper-Ready Methods Section</strong></div>
+            <span class="ai-badge ai-agentic">IA Agêntica · Reproducible Reporting</span>
+          </div>
+          <p style="margin:0;font-size:0.87rem;color:var(--ink-muted);">
+            Design clear, colorblind-safe visualization scripts (QC overview + main biological figure) and draft a <strong>journal-ready Methods subsection</strong> (software names, exact versions, QC cutoffs, statistical test, multiple-testing correction, and code availability statement).
+          </p>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:0.76rem;color:var(--ink-faint);">STARTER PROMPT — PAPER-READY METHODS &amp; VISUALIZATION</strong>
+            <button class="btn" data-copy-prompt="p3" type="button" style="padding:0.22rem 0.55rem;font-size:0.72rem;">Copy Prompt</button>
+          </div>
+          <div class="prompt-box" id="p3">Based ONLY on our validated 1-sample workflow and confirmed parameters below:
+1. Write a concise, publication-ready "Bioinformatics and Statistical Analysis" Methods paragraph suitable for Nature Methods / NAR (mark any unverified software versions as [VERIFY_VERSION] instead of inventing them).
+2. Write a clean Python (matplotlib/seaborn) script for 1 QC plot and 1 biological result figure using a colorblind-safe palette.</div>
+        </div>
+
+        <!-- STAGE 6 -->
+        <div class="stage-card c-crimson" id="defense">
+          <div class="stage-head">
+            <div><span class="kicker">Stage 6 · 15:30–18:00</span> <strong style="margin-left:0.4rem;">Critical Prototype Defense &amp; Round Table: Defining the Modern Bioinformatician</strong></div>
+            <span class="ai-badge ai-no">Sem IA — Oral Defense</span>
+          </div>
+          <p style="margin:0;font-size:0.87rem;color:var(--ink-muted);">
+            Close all LLM windows. Each pair has <strong>3 minutes</strong> to defend their pipeline architecture and Methods draft to the class—specifically answering: <em>(a) Which hidden wet-lab pitfall did you uncover (or miss)? (b) What exact error or shortcut did the AI suggest that you rejected? (c) Why can you stand behind these Methods in peer review?</em>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI-FREE MICRO-EVIDENCE #2 -->
+    <section class="block" id="micro">
+      <div class="micro-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+          <span class="ai-badge ai-no">Zona Sem IA &middot; Micro-Evidence #2 (End of Class 2)</span>
+          <span data-micro-status="me_day2" style="font-family:var(--font-mono);font-size:0.75rem;color:var(--ink-faint);">Not started yet</span>
+        </div>
+        <h3 style="margin-top:0.55rem;">AI Audit Log &amp; Epistemic Ownership</h3>
+        <p style="font-size:0.86rem;color:var(--ink-muted);margin-top:0.3rem;">
+          Without consulting any AI tool, document: (1) one concrete bug, hallucination, or statistical shortcut your LLM produced today and how you caught it; (2) one decision in your Methods section you modified after speaking with the wet-lab scientist.
+        </p>
+        <textarea data-micro-key="me_day2" placeholder="Record your AI failure audit &amp; human decision here (auto-saved)..."></textarea>
+        <div style="margin-top:0.75rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+          <a class="btn" href="day1.html">&larr; Previous: Class 1</a>
+          <a class="btn primary" href="day3.html">Next: Class 3 (Sequences &amp; Databases) &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <div>BHS 2027 (18th Edition) &middot; Room G2.02 (SR) &middot; Escola de Medicina, Universidade do Minho &middot; Nuno S. Osório &amp; Bruno Costa</div>
+    <div>
+      <a href="https://github.com/nunososorio/bhs2027" target="_blank" rel="noopener">GitHub Repo</a> &middot;
+      <a href="https://nunososorio.github.io/omics/">Omics Explorer</a> &middot;
+      <a href="https://nunososorio.github.io/dr/">Dimensionality Reduction</a> &middot;
+      <a href="https://nunososorio.github.io/">Main Catalog</a>
+    </div>
+  </div>
+</footer>
+<script src="assets/bhs.js"></script>
+<script>
+(() => {
+  let activeSc = window.getActivePathway().id;
+
+  function renderScenario(id) {
+    const pw = window.BHS_PATHWAYS[id] || window.BHS_PATHWAYS.oncology;
+    activeSc = pw.id;
+    const rp = pw.roleplay;
+    document.querySelectorAll("#scenarioPills .pill").forEach(b => b.classList.toggle("active", b.dataset.sc === pw.id));
+    document.getElementById("rpClientName").textContent = rp.client_name;
+    document.getElementById("rpClientBrief").textContent = rp.client_brief;
+    document.getElementById("rpPitfalls").innerHTML = rp.hidden_pitfalls.map(x => `<li>${x}</li>`).join("");
+    document.getElementById("rpBioinfBrief").textContent = rp.bioinf_brief;
+    document.getElementById("rpFolderTree").textContent = rp.folder_tree;
+    document.getElementById("rpGold").textContent = rp.gold_standards;
+    document.getElementById("rpPilotTask").textContent = rp.pilot_task;
+  }
+
+  document.querySelectorAll("#scenarioPills .pill").forEach(b => {
+    b.addEventListener("click", () => renderScenario(b.dataset.sc));
+  });
+  window.addEventListener("bhs:pathway-changed", e => renderScenario(e.detail.id));
+  renderScenario(activeSc);
+
+  document.getElementById("btnCopyFolder").addEventListener("click", async e => {
+    const pw = window.BHS_PATHWAYS[activeSc];
+    const txt = `Project Scenario: ${pw.label}\nClient Brief: ${pw.roleplay.client_brief}\n\nFolder Structure:\n${pw.roleplay.folder_tree}`;
+    try {
+      await navigator.clipboard.writeText(txt);
+      e.target.textContent = "Copied!";
+      setTimeout(() => { e.target.textContent = "Copy Folder Brief for LLM"; }, 1200);
+    } catch (_) {}
+  });
+
+  document.querySelectorAll("[data-copy-prompt]").forEach(btn => {
+    btn.addEventListener("click", async () => {
+      const el = document.getElementById(btn.dataset.copyPrompt);
+      if (!el) return;
+      try {
+        await navigator.clipboard.writeText(el.textContent.trim());
+        btn.textContent = "Copied!";
+        setTimeout(() => { btn.textContent = "Copy Prompt"; }, 1200);
+      } catch (_) {}
+    });
+  });
+
+  // ===== CLASS 2 PHASE TIMER =====
+  let totalSec = 20 * 60, remaining = totalSec, tid = null;
+  const clockEl = document.getElementById("rpClock"), fillEl = document.getElementById("rpFill"), lblEl = document.getElementById("rpTimerLabel");
+  function beep() {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.frequency.value = 640; g.gain.setValueAtTime(0.16, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.6);
+      o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 0.6);
+    } catch (_) {}
+  }
+  function paint() {
+    const abs = Math.abs(remaining);
+    const m = String(Math.floor(abs / 60)).padStart(2, "0"), s = String(abs % 60).padStart(2, "0");
+    clockEl.textContent = (remaining < 0 ? "-" : "") + `${m}:${s}`;
+    clockEl.className = "timer-clock" + (remaining <= 0 ? " over" : remaining <= 120 ? " warn" : "");
+    fillEl.style.width = `${Math.min(100, Math.max(0, ((totalSec - remaining) / totalSec) * 100))}%`;
+  }
+  document.getElementById("rpStart").addEventListener("click", () => {
+    if (tid) return;
+    tid = setInterval(() => { remaining -= 1; if (remaining === 0) beep(); paint(); }, 1000);
+  });
+  document.getElementById("rpPause").addEventListener("click", () => { clearInterval(tid); tid = null; });
+  document.querySelectorAll("[data-rp-stage]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const [mins, label] = btn.dataset.rpStage.split("|");
+      clearInterval(tid); tid = null;
+      totalSec = Number(mins) * 60; remaining = totalSec;
+      lblEl.textContent = label; paint();
+    });
+  });
+  paint();
+})();
+</script>
+</body>
+</html>
