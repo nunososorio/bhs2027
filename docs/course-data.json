@@ -4,6 +4,25 @@
   "code": "BHS 2027",
   "title": "Bioinformatics in Health Sciences",
   "institution": "Escola de Medicina · Universidade do Minho",
+  "room": "G2.02 (SR)",
+  "curricular_units": [
+    {
+      "code": "PHDBCS-EABICS",
+      "name": "Estudos Avançados em Bioinformática das Ciências da Saúde"
+    },
+    {
+      "code": "MBIOMED-BAB",
+      "name": "Bioinformática Aplicada à Biomedicina"
+    },
+    {
+      "code": "PEIB-BICS",
+      "name": "IB - Bioinformática em Ciências da Saúde (Major)"
+    },
+    {
+      "code": "PERIB-BICS",
+      "name": "IB - Bioinformática em Ciências da Saúde (Perfil)"
+    }
+  ],
   "repo": "nunososorio/bhs2027",
   "portal_url": "https://nunososorio.github.io/bhs2027/",
   "nar_issue": {
@@ -63,14 +82,19 @@
     "team_size": "4–5 members",
     "presentation_minutes": 15,
     "discussion_minutes": 15,
-    "presentation_date_label": "Day 8 · Feb 22, 2027 (provisional)",
+    "presentation_date_label": "22 Feb 2027 · 09:30–13:00 · Room G2.02 (SR)",
+    "work_sessions": [
+      "16 Feb 2027 (09:30–12:30 & 14:30–17:30)",
+      "18 Feb 2027 (09:30–12:30 & 14:30–17:30)"
+    ],
     "registration_mode": "github_issues",
     "optional_sheet_url": ""
   },
-  "dates_note": "Provisional Feb 2027 schedule mirroring the 2026 weekday structure — edit dates in docs/course-data.json once finalized.",
+  "dates_note": "Official Schedule · Room G2.02 (SR) · 20 Sessions (Feb 8–26, 2027) · PHDBCS-EABICS · MBIOMED-BAB · PEIB-BICS · PERIB-BICS",
   "chronogram": [
     {
-      "day": "Day 1",
+      "code": "AUBICS00001",
+      "day": "Mon · Day 1",
       "date": "2027-02-08",
       "date_label": "8 Feb 2027",
       "start": "09:30",
@@ -80,7 +104,8 @@
       "module_label": "Welcome Deck"
     },
     {
-      "day": "Day 1",
+      "code": "AUBICS00002",
+      "day": "Mon · Day 1",
       "date": "2027-02-08",
       "date_label": "8 Feb 2027",
       "start": "10:45",
@@ -90,7 +115,8 @@
       "module_label": "Linux & AI"
     },
     {
-      "day": "Day 1",
+      "code": "AUBICS00003",
+      "day": "Mon · Day 1",
       "date": "2027-02-08",
       "date_label": "8 Feb 2027",
       "start": "14:30",
@@ -100,9 +126,10 @@
       "module_label": "Linux & AI"
     },
     {
-      "day": "Day 2",
-      "date": "2027-02-09",
-      "date_label": "9 Feb 2027",
+      "code": "AUBICS00004",
+      "day": "Wed · Day 2",
+      "date": "2027-02-10",
+      "date_label": "10 Feb 2027",
       "start": "09:30",
       "end": "13:00",
       "title": "The AI Leap: Automating Code Writing with Basic Prompts",
@@ -110,17 +137,30 @@
       "module_label": "AI Lab"
     },
     {
-      "day": "Day 2",
-      "date": "2027-02-09",
-      "date_label": "9 Feb 2027",
+      "code": "AUBICS00005",
+      "day": "Wed · Day 2",
+      "date": "2027-02-10",
+      "date_label": "10 Feb 2027",
       "start": "14:30",
+      "end": "15:30",
+      "title": "Critical Reflection: When AI Fails and Why We Need Fundamentals",
+      "module": "linux-ai.html#ai-lab",
+      "module_label": "AI Audit"
+    },
+    {
+      "code": "AUBICS00006",
+      "day": "Wed · Day 2",
+      "date": "2027-02-10",
+      "date_label": "10 Feb 2027",
+      "start": "15:30",
       "end": "18:00",
-      "title": "Critical Reflection & Round Table: Defining the Modern Bioinformatician",
+      "title": "Round Table: Defining the Modern Bioinformatician",
       "module": "linux-ai.html#ai-lab",
       "module_label": "Round Table"
     },
     {
-      "day": "Day 3",
+      "code": "AUBICS00007",
+      "day": "Thu · Day 3",
       "date": "2027-02-11",
       "date_label": "11 Feb 2027",
       "start": "09:30",
@@ -130,7 +170,8 @@
       "module_label": "FASTQ Lab"
     },
     {
-      "day": "Day 3",
+      "code": "AUBICS00008",
+      "day": "Thu · Day 3",
       "date": "2027-02-11",
       "date_label": "11 Feb 2027",
       "start": "11:30",
@@ -140,7 +181,8 @@
       "module_label": "WS Project"
     },
     {
-      "day": "Day 4",
+      "code": "AUBICS00009",
+      "day": "Fri · Day 4",
       "date": "2027-02-12",
       "date_label": "12 Feb 2027",
       "start": "09:30",
@@ -150,7 +192,8 @@
       "module_label": "Omics & Colab"
     },
     {
-      "day": "Day 4",
+      "code": "AUBICS00010",
+      "day": "Fri · Day 4",
       "date": "2027-02-12",
       "date_label": "12 Feb 2027",
       "start": "12:30",
@@ -160,17 +203,19 @@
       "module_label": "Discussion"
     },
     {
-      "day": "Day 5",
+      "code": "AUBICS00011",
+      "day": "Mon · Day 5",
       "date": "2027-02-15",
       "date_label": "15 Feb 2027",
       "start": "09:30",
       "end": "12:30",
-      "title": "The Fundamentals: Python Language",
+      "title": "The Fundamentals: Python Language (Empowering your AI Prompts)",
       "module": "omics-python.html#colab-hub",
       "module_label": "Python Colab"
     },
     {
-      "day": "Day 5",
+      "code": "AUBICS00012",
+      "day": "Mon · Day 5",
       "date": "2027-02-15",
       "date_label": "15 Feb 2027",
       "start": "14:00",
@@ -180,7 +225,30 @@
       "module_label": "Game On!"
     },
     {
-      "day": "Day 6",
+      "code": "AUBICS00017",
+      "day": "Tue · Project",
+      "date": "2027-02-16",
+      "date_label": "16 Feb 2027",
+      "start": "09:30",
+      "end": "12:30",
+      "title": "Web Server Mini-project (Morning Work Session)",
+      "module": "webserver-project.html",
+      "module_label": "WS Registry"
+    },
+    {
+      "code": "AUBICS00018",
+      "day": "Tue · Project",
+      "date": "2027-02-16",
+      "date_label": "16 Feb 2027",
+      "start": "14:30",
+      "end": "17:30",
+      "title": "Web Server Mini-project (Afternoon Work Session)",
+      "module": "webserver-project.html",
+      "module_label": "WS Registry"
+    },
+    {
+      "code": "AUBICS00013",
+      "day": "Wed · Day 6",
       "date": "2027-02-17",
       "date_label": "17 Feb 2027",
       "start": "09:30",
@@ -190,7 +258,8 @@
       "module_label": "ICVS Cases"
     },
     {
-      "day": "Day 6",
+      "code": "AUBICS00014",
+      "day": "Wed · Day 6",
       "date": "2027-02-17",
       "date_label": "17 Feb 2027",
       "start": "14:30",
@@ -200,7 +269,30 @@
       "module_label": "Proteomics"
     },
     {
-      "day": "Day 7",
+      "code": "AUBICS00019",
+      "day": "Thu · Project",
+      "date": "2027-02-18",
+      "date_label": "18 Feb 2027",
+      "start": "09:30",
+      "end": "12:30",
+      "title": "Web Server Mini-project (Morning Work Session)",
+      "module": "webserver-project.html",
+      "module_label": "WS Registry"
+    },
+    {
+      "code": "AUBICS00020",
+      "day": "Thu · Project",
+      "date": "2027-02-18",
+      "date_label": "18 Feb 2027",
+      "start": "14:30",
+      "end": "17:30",
+      "title": "Web Server Mini-project (Afternoon Work Session)",
+      "module": "webserver-project.html",
+      "module_label": "WS Registry"
+    },
+    {
+      "code": "AUBICS00015",
+      "day": "Mon · Eval",
       "date": "2027-02-22",
       "date_label": "22 Feb 2027",
       "start": "09:30",
@@ -210,11 +302,12 @@
       "module_label": "Presentations"
     },
     {
-      "day": "Day 8",
+      "code": "AUBICS00016",
+      "day": "Fri · Eval",
       "date": "2027-02-26",
       "date_label": "26 Feb 2027",
-      "start": "09:30",
-      "end": "11:00",
+      "start": "10:00",
+      "end": "12:00",
       "title": "Final Exam",
       "module": "practice-quiz.html",
       "module_label": "Self-Check"
