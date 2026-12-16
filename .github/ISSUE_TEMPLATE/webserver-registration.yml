@@ -1,69 +1,22 @@
 name: Register Web Server Project Group
-description: Pick your NAR Vol. 54 Issue W1 (2026) Web Server and list your 4–5 group participants.
+description: Claim your NAR Vol. 54 Issue W1 (2026) Web Server and list your 4–5 group participants.
 title: "Web Server Claim"
 labels: ["webserver-claim"]
 body:
   - type: markdown
     attributes:
       value: |
-        ### BHS 2027 — Register Your Web Server Group
-        Just **choose your Web Server** and **list your 4–5 group participants** below, then click **Create**.
-        The paper title, NAR DOI link, live server URL, and issue title are **filled in automatically** by the course bot!
-        *(Tip: Check availability first on the [BHS 2027 Web Server Portal](https://nunososorio.github.io/bhs2027/webserver-project.html). Official issue: [NAR Vol. 54, Issue W1 (2026)](https://academic.oup.com/nar/issue/54/W1) — 46 web servers listed.)*
+        ### BHS 2027 — Confirm Your Web Server Registration
+        All fields below are **prefilled automatically** from the **[BHS 2027 Web Server Portal](https://nunososorio.github.io/bhs2027/webserver-project.html)**.
+        Just review and click the green **Create** button below!
+        *(Official issue: [NAR Vol. 54, Issue W1 (2026)](https://academic.oup.com/nar/issue/54/W1) — 46 web servers.)*
 
-  - type: dropdown
+  - type: input
     id: server_name
     attributes:
       label: Chosen Web Server
-      description: Select your group's paper from NAR Vol. 54, Issue W1 (2026). Paper & live server URLs are added automatically.
-      options:
-        - "AlphaFind v2"
-        - "ARTEM server"
-        - "Atomic Charge Calculator III"
-        - "BilboMD"
-        - "bio.tools"
-        - "Cancer epitope prediction tools and analysis pipelines in CEDAR"
-        - "CATVariant"
-        - "CB-Dock3"
-        - "ChEA-KG and ChEA-KG-TS"
-        - "ChIP-Atlas 2025 update"
-        - "ChromoMapperWeb"
-        - "COMMBAT"
-        - "Comparative structural analysis of protein complexes with SPICE"
-        - "DAVID"
-        - "DeepCYP"
-        - "DeepKinomeWeb"
-        - "DNAviWEB"
-        - "EnzymeMiner 2.0"
-        - "FABIAN-variant 2026"
-        - "FoldDelay web server"
-        - "Galaxy for accessible, reproducible, and collaborative data a..."
-        - "GEAR Genomics"
-        - "HERA"
-        - "HMMER web server"
-        - "i-gRINN"
-        - "Ligify 2.0"
-        - "LiMeNEx"
-        - "Microbe Decoder uncovers functional traits of microbes in mic..."
-        - "PEP-EDIT"
-        - "PhaBOX2"
-        - "PLATE-VS"
-        - "PockFlex"
-        - "PrimerWeaver"
-        - "PROPTIMUS LIVE"
-        - "ProteinNetworkSight"
-        - "PythiaStudio"
-        - "RegRegSEA"
-        - "RNA motifs, RNA structure, and motif context analyzed by RNAa..."
-        - "SGGly"
-        - "ShapeRNA"
-        - "SNPnexus"
-        - "SPSignal"
-        - "SynCraft"
-        - "T2T-Hub"
-        - "TridentSynth"
-        - "xBind"
-        - "Other (not in list)"
+      description: Prefilled automatically from the BHS 2027 portal dropdown.
+      placeholder: Pick from https://nunososorio.github.io/bhs2027/webserver-project.html
     validations:
       required: true
 
@@ -71,7 +24,7 @@ body:
     id: members
     attributes:
       label: Group Participants (4–5 members)
-      description: List one student per line using First Name + Last Initial (or @github-handle). Do not include student ID numbers or personal emails.
+      description: One student per line using First Name + Last Initial (or @github-handle). Do not include student IDs or personal emails.
       placeholder: |
         Ana M.
         João S.
@@ -80,13 +33,29 @@ body:
     validations:
       required: true
 
-  - type: dropdown
+  - type: input
     id: track
     attributes:
       label: Degree Track
-      options:
-        - Master (MSc)
-        - PhD
-        - Mixed (Master + PhD)
+      description: Master (MSc), PhD, or Mixed (Master + PhD). Prefilled automatically.
+      placeholder: Master (MSc)
+    validations:
+      required: false
+
+  - type: input
+    id: nar_url
+    attributes:
+      label: NAR Paper URL or DOI
+      description: Prefilled automatically from the official NAR Vol. 54 Issue W1 catalog.
+      placeholder: https://doi.org/10.1093/nar/...
+    validations:
+      required: false
+
+  - type: input
+    id: server_url
+    attributes:
+      label: Live Web Server URL
+      description: Prefilled automatically when listed in the paper abstract.
+      placeholder: https://...
     validations:
       required: false

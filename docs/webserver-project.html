@@ -415,6 +415,8 @@
     params.set("server_name", srv.name);
     if (members.length) params.set("members", members.join("\n"));
     if (quickTrack.value) params.set("track", quickTrack.value);
+    if (srv.paper_url) params.set("nar_url", srv.paper_url);
+    if (srv.server_url) params.set("server_url", srv.server_url);
     return `https://github.com/${REPO}/issues/new?${params.toString()}`;
   }
 

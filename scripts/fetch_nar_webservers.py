@@ -367,13 +367,11 @@ body:
         The paper title, NAR DOI link, live server URL, and issue title are **filled in automatically** by the course bot!
         *(Tip: Check availability first on the [BHS 2027 Web Server Portal](https://nunososorio.github.io/bhs2027/webserver-project.html). Official issue: [NAR Vol. {volume}, Issue {issue} ({year})]({issue_url}) — {len(servers)} web servers listed.)*
 
-  - type: dropdown
+  - type: input
     id: server_name
     attributes:
       label: Chosen Web Server
       description: Select your group's paper from NAR Vol. {volume}, Issue {issue} ({year}). Paper & live server URLs are added automatically.
-      options:
-{options_lines}
     validations:
       required: true
 
@@ -390,14 +388,11 @@ body:
     validations:
       required: true
 
-  - type: dropdown
+  - type: input
     id: track
     attributes:
       label: Degree Track
-      options:
-        - Master (MSc)
-        - PhD
-        - Mixed (Master + PhD)
+      description: Master (MSc), PhD, or Mixed (Master + PhD). Prefilled automatically.
     validations:
       required: false
 """
