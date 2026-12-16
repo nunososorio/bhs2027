@@ -1,0 +1,5 @@
+library_id,condition,mouse_id,dissociation_min,loaded_cells,estimated_cells,median_genes,median_mt_pct,doublet_est_pct
+WT1,WildType,Mouse_01,32,8000,5120,2450,5.8,3.9
+WT2,WildType,Mouse_02,35,8000,4980,2380,6.2,4.1
+DIS1,Neuroinflammation,Mouse_03,95,12000,7850,1420,24.5,7.2
+DIS2,Neuroinflammation,Mouse_04,38,12000,7410,2290,7.4,6.9

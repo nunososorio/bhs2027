@@ -1,0 +1,11 @@
+Wet-Lab Protocol Summary — Mouse Brain Immune 10x scRNA-seq (Synthetic Teaching Dataset)
+========================================================================================
+Principal Investigator: Dra. Ines Carvalho (Neuroimmunology)
+Assay: 10x Genomics Chromium 3' v3.1 (4 libraries: WT1, WT2, DIS1, DIS2; n=2 mice per condition)
+
+Lab & Statistical Notes:
+- Library DIS1 sat on ice for 95 min during enzymatic tissue dissociation (check pct_counts_mt!).
+- DIS1 and DIS2 were overloaded at 12,000 cells/lane (~7% expected doublet rate).
+- Statistical caution: n=2 biological replicates per group — treating thousands of cells as independent
+  samples causes severe pseudoreplication (inflated false-positive p-values).
+- Note: pilot_cells_qc.csv includes a last column 'true_state_hidden_key' for post-hoc verification in Stage 4!

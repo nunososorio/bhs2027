@@ -1,0 +1,11 @@
+Wet-Lab Protocol Summary — Plasma DIA-NN Clinical Proteomics (Synthetic Teaching Dataset)
+=========================================================================================
+Principal Investigator: Dr. Ricardo Lopes (Clinical Proteomics)
+Instrument: Orbitrap Exploris 480 · Library-free DIA-NN v1.8.1 (40 human plasma samples)
+
+Critical Methodological Notes:
+1. Values in diann_pg_matrix.tsv are RAW linear intensities (must log2-transform before t-test/PCA!).
+2. Missing values ('NA') occur mostly in low-abundance proteins (left-censored MNAR, not random) —
+   replacing NA with 0 or protein mean biases fold changes!
+3. Check erythrocyte hemolysis markers (HBA1, HBB, CA1) across all 40 samples (suspect tubes: check QC!).
+4. Avoid data leakage: perform feature selection (top 5 proteins) strictly INSIDE cross-validation folds.

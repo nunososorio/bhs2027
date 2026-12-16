@@ -1,0 +1,17 @@
+Wet-Lab Protocol Summary — GBM Organoid Drug-Resistance Study (Synthetic Teaching Dataset)
+==========================================================================================
+Principal Investigator: Dra. Sofia Mendes (Oncology Wet-Lab)
+Organism: Homo sapiens (GRCh38)
+Assay: Bulk RNA-seq, Illumina TruSeq Stranded mRNA, NovaSeq 6000 (Paired-End 2x150 bp)
+Samples: 12 patient-derived glioblastoma organoids (6 Temozolomide-Sensitive, 6 Resistant)
+
+Lab Notes:
+- Batch_A (S01-S04, R01-R02) extracted and sequenced in October 2026 (Kit Lot #A441).
+- Batch_B (S05-S06, R03-R06) extracted 3 weeks later in November 2026 (Kit Lot #B908).
+- Tube R04 thawed briefly during transport prior to RNA extraction; check RIN & rRNA%.
+- Note: patient_code column in sample_sheet.csv still contains hospital/DOB codes (SYNTHETIC).
+  Do NOT upload raw metadata with clinical codes to external public web servers!
+
+Reference Papers:
+- Patro et al. (2017) Salmon provides fast and bias-aware quantification of transcript expression. Nat Methods.
+- Love et al. (2014) Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2. Genome Biol.

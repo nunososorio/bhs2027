@@ -1,0 +1,11 @@
+Wet-Lab Protocol Summary — Clinical Mycobacterium tuberculosis WGS (Synthetic Teaching Dataset)
+===============================================================================================
+Principal Investigator: Dr. Miguel Ferreira (Clinical Microbiology)
+Reference Genome: Mycobacterium tuberculosis H37Rv (NC_000962.3)
+Assay: Illumina MiSeq PE 2x250 bp (16 clinical isolates from Northern Portugal)
+
+Key Clinical & Technical Questions:
+1. Detect rifampicin (rpoB) and isoniazid (katG / inhA promoter) resistance mutations.
+2. Check minor-allele heteroresistance (allele frequency >= 10%, depth >= 20x) — do NOT drop AF=0.18!
+3. Mask repetitive PE/PPE loci (pe_ppe_mask.bed) before SNP distance & phylogenetic clustering.
+4. Deplete human host DNA reads before depositing FASTQs to public repositories (ENA/SRA).

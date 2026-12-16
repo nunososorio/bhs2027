@@ -1,0 +1,17 @@
+isolate_id	collection_date	region	DST_RIF	DST_INH	mean_depth_x	human_reads_pct	notes
+MTB01	2026-01-14	Braga	R	R	68.4	12.4	Sputum direct WGS; elevated human host reads
+MTB02	2026-01-19	Braga	S	S	74.1	1.2	MGIT culture
+MTB03	2026-02-02	Porto	S	R	62.5	2.1	MGIT culture
+MTB04	2026-02-11	Braga	R	R	71.0	1.8	Suspected link to MTB01
+MTB05	2026-02-20	Guimaraes	S	S	58.3	14.1	Sputum direct WGS; elevated human host reads
+MTB06	2026-03-01	Porto	S	S	81.2	0.9	MGIT culture
+MTB07	2026-03-10	Braga	R	R	69.8	1.5	Suspected link to MTB01/MTB04
+MTB08	2026-03-15	Viana	S	S	64.0	2.4	MGIT culture
+MTB09	2026-03-22	Porto	R	S	85.0	1.6	Phenotypic RIF-R; possible mixed/heteroresistant infection
+MTB10	2026-04-03	Braga	R	R	73.2	1.1	Suspected link to MTB01/MTB04/MTB07
+MTB11	2026-04-12	Aveiro	S	S	66.7	1.9	MGIT culture
+MTB12	2026-04-21	Porto	S	R	70.4	0.8	MGIT culture
+MTB13	2026-05-05	Braga	S	S	59.1	2.8	MGIT culture
+MTB14	2026-05-14	Viana	S	S	77.6	1.0	MGIT culture
+MTB15	2026-05-26	Porto	S	S	63.8	1.7	MGIT culture
+MTB16	2026-06-04	Braga	S	S	72.9	1.3	MGIT culture

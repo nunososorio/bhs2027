@@ -24,6 +24,13 @@
         bioinf_brief: "Act as a Next-Gen Bioinformatician partnering with AI. Interview Sofia first (no AI yet!) to uncover batch design, RIN/QC flags, and clinical privacy rules before designing a reproducible STAR/Salmon → DESeq2 pipeline.",
         folder_tree: `project_gbm_rnaseq/\n├── raw_data/\n│   ├── S01_R1.fastq.gz ... R06_R2.fastq.gz   # 12 paired-end samples (Batch A & B)\n├── metadata/\n│   ├── sample_sheet.csv                      # sample_id, condition, batch, RIN, patient_code\n├── lab_methods/\n│   ├── wetlab_extraction_protocol.txt        # TruSeq Stranded mRNA, NovaSeq 6000\n└── reference_papers/\n    ├── Love_2014_DESeq2_GenomeBiol.pdf\n    └── Patro_2017_Salmon_NatMethods.pdf`,
         gold_standards: "FastQC + MultiQC → fastp → Salmon/STAR → tximport → DESeq2 (~ batch + condition) → fgsea / clusterProfiler",
+        bundle_zip: "data/roleplay/oncology/oncology_roleplay_data.zip",
+        data_files: [
+          { name: "sample_sheet.csv", path: "data/roleplay/oncology/sample_sheet.csv", note: "12 samples (batch, RIN, clinical IDs)" },
+          { name: "pilot_counts_matrix.csv", path: "data/roleplay/oncology/pilot_counts_matrix.csv", note: "30 GBM genes × 12 samples" },
+          { name: "S01_pilot_reads.fastq", path: "data/roleplay/oncology/S01_pilot_reads.fastq", note: "40 pilot reads (3' tail QC)" },
+          { name: "wetlab_extraction_protocol.txt", path: "data/roleplay/oncology/wetlab_extraction_protocol.txt", note: "Lab protocol & batch notes" }
+        ],
         pilot_task: "Generate a Bash/Python pilot script for 1 sample (S01) running QC + pseudo-alignment summary, plus a Python script checking sample_sheet.csv for RIN < 6 and batch imbalance."
       }
     },
@@ -47,6 +54,13 @@
         bioinf_brief: "Act as a Next-Gen Bioinformatician partnering with AI. Interview Miguel to clarify reference genome (H37Rv), heteroresistance thresholds, host depletion, and clinical turnaround requirements before scripting.",
         folder_tree: `project_mtb_amr/\n├── raw_data/\n│   ├── MTB01_R1.fastq.gz ... MTB16_R2.fastq.gz\n├── reference/\n│   ├── H37Rv.fasta & pe_ppe_mask.bed\n├── metadata/\n│   ├── isolates_phenotypes.tsv               # isolate_id, DST_RIF, DST_INH, collection_date\n└── reference_papers/\n    ├── WHO_2023_MTB_Mutation_Catalogue.pdf\n    └── Phelan_2019_TBProfiler_GenomeMed.pdf`,
         gold_standards: "FastQC + fastp → Host depletion (Kraken2/Bowtie2) → BWA-MEM2 → Samtools/BCFtools or TB-Profiler → PE/PPE masking → IQ-TREE2",
+        bundle_zip: "data/roleplay/infectious/infectious_roleplay_data.zip",
+        data_files: [
+          { name: "isolates_phenotypes.tsv", path: "data/roleplay/infectious/isolates_phenotypes.tsv", note: "16 isolates (DST, depth, host DNA%)" },
+          { name: "MTB01_pilot_variants.vcf", path: "data/roleplay/infectious/MTB01_pilot_variants.vcf", note: "H37Rv VCF (rpoB, katG, AF=0.18, PE/PPE)" },
+          { name: "pe_ppe_mask.bed", path: "data/roleplay/infectious/pe_ppe_mask.bed", note: "Repetitive PE/PPE mask regions" },
+          { name: "lab_sequencing_notes.txt", path: "data/roleplay/infectious/lab_sequencing_notes.txt", note: "MiSeq & WHO catalogue notes" }
+        ],
         pilot_task: "Generate a reproducible pilot script for 1 isolate (MTB01) to check read quality, map to H37Rv, and flag variants in rpoB with depth ≥ 20x and allele frequency ≥ 10%."
       }
     },
@@ -70,6 +84,12 @@
         bioinf_brief: "Act as a Next-Gen Bioinformatician partnering with AI. Interview Inês to uncover dissociation quality, mitochondrial % cutoffs, doublet detection, and why biological replicates (n=2 per group) limit statistical claims.",
         folder_tree: `project_neuro_scrna/\n├── cellranger_outputs/\n│   ├── WT1/filtered_feature_bc_matrix.h5 ... DIS2/\n│   └── WT1/web_summary.html\n├── metadata/\n│   ├── library_qc_notes.csv                  # lib_id, condition, dissociation_min, loaded_cells\n└── reference_papers/\n    ├── Heumos_2023_scBestPractices_NatRevGenet.pdf\n    └── Wolf_2018_Scanpy_GenomeBiol.pdf`,
         gold_standards: "Cell Ranger QC → Scanpy/AnnData QC (MT%, n_genes, Scrublet doublets) → Normalize + HVG → PCA → Harmony/scVI → Leiden + UMAP → Marker annotation & Pseudobulk DE",
+        bundle_zip: "data/roleplay/singlecell/singlecell_roleplay_data.zip",
+        data_files: [
+          { name: "library_qc_notes.csv", path: "data/roleplay/singlecell/library_qc_notes.csv", note: "4 libraries (dissociation time, MT%, doublets)" },
+          { name: "pilot_cells_qc.csv", path: "data/roleplay/singlecell/pilot_cells_qc.csv", note: "200 cells (WT1 vs DIS1 QC + markers)" },
+          { name: "experiment_summary.txt", path: "data/roleplay/singlecell/experiment_summary.txt", note: "10x v3.1 & replicate notes" }
+        ],
         pilot_task: "Generate a Scanpy/Python pilot script for 1 sample (WT1) computing QC metrics (pct_counts_mt, total_counts), filtering low-quality droplets, and justifying thresholds."
       }
     },
@@ -93,6 +113,12 @@
         bioinf_brief: "Act as a Next-Gen Bioinformatician partnering with AI. Interview Ricardo to clarify missingness mechanisms (MNAR vs MAR), hemolysis QC markers, log2 normalization, and strict train/test separation to avoid overfitting.",
         folder_tree: `project_plasma_dia/\n├── processed_ms/\n│   ├── diann_pg_matrix.tsv                   # 850 protein groups × 40 samples\n├── metadata/\n│   ├── clinical_cohort.csv                   # sample_id, response, age, sex, hemolysis_flag\n└── reference_papers/\n    ├── Demichev_2020_DIANN_NatMethods.pdf\n    └── Lazar_2016_MissingValues_JProteomeRes.pdf`,
         gold_standards: "Contaminant/hemolysis QC → log2 transform → Median/VSN normalization → Left-censored imputation (MinProb/QRILC) → limma empirical Bayes + FDR → Nested CV biomarker validation",
+        bundle_zip: "data/roleplay/proteomics/proteomics_roleplay_data.zip",
+        data_files: [
+          { name: "clinical_cohort.csv", path: "data/roleplay/proteomics/clinical_cohort.csv", note: "40 patients (response, hemolysis)" },
+          { name: "diann_pg_matrix.tsv", path: "data/roleplay/proteomics/diann_pg_matrix.tsv", note: "50 proteins × 40 samples (raw linear + MNAR NA)" },
+          { name: "ms_acquisition_notes.txt", path: "data/roleplay/proteomics/ms_acquisition_notes.txt", note: "DIA-NN & leakage notes" }
+        ],
         pilot_task: "Generate a Python/Pandas pilot script inspecting missingness per protein/sample, flagging HBA1/HBB hemolysis outliers, and comparing raw vs. log2 intensity distributions."
       }
     }

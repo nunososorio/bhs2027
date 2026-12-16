@@ -1,0 +1,13 @@
+sample_id,condition,batch,RIN,rRNA_pct,patient_code,total_reads_M
+S01,Sensitive,Batch_A,9.2,1.4,HOSP_BRAGA_19680412_M,38.4
+S02,Sensitive,Batch_A,8.9,1.8,HOSP_BRAGA_19751103_F,41.2
+S03,Sensitive,Batch_A,9.1,1.2,HOSP_BRAGA_19810227_M,36.7
+S04,Sensitive,Batch_A,8.6,2.1,HOSP_BRAGA_19620915_F,39.5
+S05,Sensitive,Batch_B,8.8,1.9,HOSP_PORTO_19700622_M,42.0
+S06,Sensitive,Batch_B,9.0,1.6,HOSP_PORTO_19790108_F,37.9
+R01,Resistant,Batch_A,8.7,2.0,HOSP_BRAGA_19650319_M,40.1
+R02,Resistant,Batch_A,9.3,1.3,HOSP_BRAGA_19731204_F,38.8
+R03,Resistant,Batch_B,8.5,2.4,HOSP_PORTO_19690830_M,41.5
+R04,Resistant,Batch_B,4.1,28.4,HOSP_PORTO_19770514_F,9.2
+R05,Resistant,Batch_B,8.9,1.7,HOSP_PORTO_19820711_M,39.3
+R06,Resistant,Batch_B,8.4,2.5,HOSP_PORTO_19641025_F,40.6

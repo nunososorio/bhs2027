@@ -170,7 +170,17 @@
             </div>
             <pre class="code-block" id="rpFolderTree"></pre>
           </div>
-          <p style="font-size:0.8rem;margin-top:0.6rem;"><strong>Gold-Standard Reference Stack (Instructor / Validation Key):</strong> <span id="rpGold" style="color:var(--accent);font-weight:600;"></span></p>
+          <div style="margin-top:0.8rem;padding:0.8rem 0.9rem;border-radius:10px;background:var(--surface-subtle);border:1px solid var(--rule);display:grid;gap:0.55rem;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.45rem;">
+              <strong style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--accent);">Real Executable Pilot Dataset (Synthetic)</strong>
+              <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+                <a class="btn primary" id="btnDlBundle" href="#" download style="padding:0.26rem 0.65rem;font-size:0.75rem;">Download Scenario .zip</a>
+                <button class="btn" id="btnCopyWget" type="button" style="padding:0.26rem 0.6rem;font-size:0.74rem;">Copy Colab !wget</button>
+              </div>
+            </div>
+            <div id="rpFilesList" style="display:grid;gap:0.32rem;font-size:0.79rem;"></div>
+          </div>
+          <p style="font-size:0.8rem;margin-top:0.65rem;"><strong>Gold-Standard Reference Stack (Instructor / Validation Key):</strong> <span id="rpGold" style="color:var(--accent);font-weight:600;"></span></p>
         </div>
       </div>
     </section>
@@ -348,6 +358,20 @@
     document.getElementById("rpFolderTree").textContent = rp.folder_tree;
     document.getElementById("rpGold").textContent = rp.gold_standards;
     document.getElementById("rpPilotTask").textContent = rp.pilot_task;
+    const dlBtn = document.getElementById("btnDlBundle");
+    if (dlBtn && rp.bundle_zip) {
+      dlBtn.href = rp.bundle_zip;
+      dlBtn.setAttribute("download", rp.bundle_zip.split("/").pop());
+    }
+    const filesEl = document.getElementById("rpFilesList");
+    if (filesEl && rp.data_files) {
+      filesEl.innerHTML = rp.data_files.map(f => `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+          <a href="${f.path}" download style="font-family:var(--font-mono);color:var(--accent);font-weight:600;text-decoration:none;">${f.name} &darr;</a>
+          <span style="color:var(--ink-faint);font-size:0.75rem;">${f.note}</span>
+        </div>
+      `).join("");
+    }
   }
 
   document.querySelectorAll("#scenarioPills .pill").forEach(b => {
@@ -355,6 +379,18 @@
   });
   window.addEventListener("bhs:pathway-changed", e => renderScenario(e.detail.id));
   renderScenario(activeSc);
+
+  document.getElementById("btnCopyWget").addEventListener("click", async e => {
+    const pw = window.BHS_PATHWAYS[activeSc];
+    const zipRel = pw.roleplay.bundle_zip;
+    const fname = zipRel.split("/").pop();
+    const cmd = `!wget -q https://nunososorio.github.io/bhs2027/${zipRel} && unzip -qo ${fname} && ls -lh ${pw.id}_roleplay/`;
+    try {
+      await navigator.clipboard.writeText(cmd);
+      e.target.textContent = "Copied !wget";
+      setTimeout(() => { e.target.textContent = "Copy Colab !wget"; }, 1300);
+    } catch (_) {}
+  });
 
   document.getElementById("btnCopyFolder").addEventListener("click", async e => {
     const pw = window.BHS_PATHWAYS[activeSc];
